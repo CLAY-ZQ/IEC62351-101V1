@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_layout_file>
+	<FileVersion major="1" minor="0" />
+	<ActiveTarget name="Debug" />
+	<File name="..\..\..\com_app\FuncTcp.c" open="1" top="0" tabpos="12" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="6852" topLine="192" />
+		</Cursor>
+	</File>
+	<File name="..\..\src\ModBackDoor.c" open="1" top="0" tabpos="2" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="1442" topLine="55" />
+		</Cursor>
+	</File>
+	<File name="..\..\inc\ModProtocal_101S.h" open="1" top="0" tabpos="14" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="370" topLine="1" />
+		</Cursor>
+	</File>
+	<File name="..\..\src\ModDataManage_60870.c" open="1" top="1" tabpos="7" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="195744" topLine="5024" />
+		</Cursor>
+		<Folding>
+			<Collapse line="5766" />
+		</Folding>
+	</File>
+	<File name="..\..\..\com_app\FuncClock.c" open="1" top="0" tabpos="4" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="5105" topLine="209" />
+		</Cursor>
+	</File>
+	<File name="..\..\..\com_app\FuncNorm.h" open="1" top="0" tabpos="10" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="1855" topLine="0" />
+		</Cursor>
+	</File>
+	<File name="..\..\src\uart.c" open="1" top="0" tabpos="3" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="6938" topLine="243" />
+		</Cursor>
+		<Folding>
+			<Collapse line="67" />
+		</Folding>
+	</File>
+	<File name="..\..\inc\uart.h" open="1" top="0" tabpos="9" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="321" topLine="0" />
+		</Cursor>
+	</File>
+	<File name="..\..\..\slave\INC\SyncTime.h" open="1" top="0" tabpos="13" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="5551" topLine="134" />
+		</Cursor>
+	</File>
+	<File name="..\..\inc\ModDataManage_60870.h" open="1" top="0" tabpos="6" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="25808" topLine="542" />
+		</Cursor>
+	</File>
+	<File name="..\..\..\com_app\FuncNorm.c" open="1" top="0" tabpos="8" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="11187" topLine="426" />
+		</Cursor>
+	</File>
+	<File name="..\..\inc\libxml\list.h" open="1" top="0" tabpos="11" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="1688" topLine="29" />
+		</Cursor>
+	</File>
+	<File name="..\..\..\com_app\TypeDefine.h" open="1" top="0" tabpos="5" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="6099" topLine="293" />
+		</Cursor>
+	</File>
+	<File name="..\..\src\ModProtocal_101S.c" open="1" top="0" tabpos="15" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="24393" topLine="703" />
+		</Cursor>
+		<Folding>
+			<Collapse line="725" />
+		</Folding>
+	</File>
+	<File name="..\..\src\AppInit.c" open="1" top="0" tabpos="1" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+		<Cursor>
+			<Cursor1 position="2601" topLine="94" />
+		</Cursor>
+	</File>
+</CodeBlocks_layout_file>

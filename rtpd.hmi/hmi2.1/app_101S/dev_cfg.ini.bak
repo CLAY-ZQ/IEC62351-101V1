@@ -1,0 +1,1933 @@
+[FORMAT=V1.5]
+[FILE VERSION=R1.00..1.0_00000000 DATE=2021-09-22 TIME=14:52:00]
+[DEVICE TYPE=PDR-100HD1.0__D75AC6D2 NAME=环网柜保护 PCS INSTANCE=PDR-100  PDR-100 ]
+[TASK LEVEL1=208.325 LEVEL2=833.33333 LEVEL3=5000 LEVEL4=20000]
+[RACK NUM=1 MCPU=1]
+[CARD NUM=9 MDSP=1]
+ADDR=0 TYPE=#RT5801A
+ADDR=1 TYPE=RT5101A COMP_NUM=7
+    mcputask    Goose    :  1024:64:args
+    hmilcd      Lcd         :  args
+    comm103     Iec103      :  args
+    comm61850   Iec61850    :  check2
+    SOCDSP      Socdsp      :  0
+    MODBUS      Modbus      :  args
+    comm101S   comm101S   :  args
+ADDR=5 TYPE=@RT5421A
+ADDR=6 TYPE=@RT5421A
+ADDR=7 TYPE=@RT5421A
+ADDR=8 TYPE=@RT5421A
+ADDR=9 TYPE=@RT5421A
+ADDR=10 TYPE=@RT5421A
+ADDR=11 TYPE=@RT5421A
+
+[MACRO CONFIG NUM=1]
+OVERSEA = 0
+
+
+[MACRO PARAMETER CONFIG NUM=2]
+B01.MACRO_SECTION type=c
+B01.MACRO_OUT1 type=c
+
+
+[SIGNAL CONFIG NUM=159]
+B01.BOModule.setswit_testbo_signal      ->  B01.GVIO01.in_test_bo_enable
+B01.DataPP.bit_zero      ->  B01.GVIO01.in_keep_val_enable
+B01.DataPP.bit_zero       ->  B01.GVIO01.in_keep_val_reset    
+B01.DataPP.bit_one        ->  B01.DigitalOrder01.in_unlock
+B01.BOModule.setswit_testbo_signal      ->  B01.Lcd.examine_status
+B01.DataPP.bit_one      ->  B01.Lcd.download_input
+B01.DataPP.bit_zero ->  B01.Iec61850.test
+B01.DataPP.bit_one ->  B01.Iec61850.remote_control_input
+B01.DataPP.bit_zero ->  B01.Iec103.opt_moniblk_input
+B01.DataPP.bit_one ->  B01.Iec103.remote_control_input
+B01.DataPP.bit_zero ->  B01.Modbus.remote_control_input
+B01.BISmpl.bi_soe09   ->  B01.Data60870.in_remote_ctrl
+B01.DataPP.bit_one      ->  B01.Data60870.extern_set_time_enable
+B01.BISmpl.bi_soe09             -> B01.Lcd.remote_control_input
+B01.BISmpl.bi_soe10             -> B01.ARLogic.orig_bi_bc
+B01.BISmpl.bi_soe11   ->  B01.opt_signal_rst
+B01.CalcFV.freq  ->  B01.General.freq
+B01.TripLogic.flg_trip_out_ck ->  B01.BOModule.flg_tj
+B01.ARLogic.op_ar ->  B01.BOModule.flg_hj
+B01.Lcd.export_test_enter ->  B01.BOModule.export_lcd_enable
+B01.DataPP.bit_zero ->  B01.BOModule.export_103_enable
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in01
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in02
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in03
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in04
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in05
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in06
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in07
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in08
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in09
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in10
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in11
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in12
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in13
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in14
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in15
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in16
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in17
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in18
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in19
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in20
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in21
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in22
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in23
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in24
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in25
+B01.DataPP.bit_zero ->  B01.BOModule.bo_cpu_in26
+B01.DataPP.bit_one ->  B01.BISmpl.bi_opt_superv
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_outchk
+B01.Cur.chk_smpl_i_abn ->  B01.SelfCheck.chk_smpl_i_abn1
+B01.Cur.chk_smpl_i_abn ->  B01.SelfCheck.chk_smpl_i_abn2
+B01.DataPP.bit_zero ->  B01.SelfCheck.chk_smpl_i_abn3
+B01.DataPP.bit_zero ->  B01.SelfCheck.chk_smpl_i_abn4
+B01.Vol.chk_smpl_u_abn ->  B01.SelfCheck.chk_smpl_u_abn1
+B01.DataPP.bit_zero ->  B01.SelfCheck.chk_smpl_u_abn2
+B01.DataPP.bit_zero ->  B01.SelfCheck.chk_smpl_u_abn3
+B01.DataPP.bit_zero ->  B01.SelfCheck.chk_smpl_u_abn4
+B01.DataPP.bit_zero ->  B01.SelfCheck.other_app_abn1
+B01.DataPP.bit_zero ->  B01.SelfCheck.other_app_abn2
+B01.DataPP.bit_zero ->  B01.SelfCheck.other_app_abn3
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt01
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt02
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt03
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt04
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt05
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt06
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt07
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt08
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt09
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt10
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt11
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt12
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt13
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt14
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt15
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt16
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt17
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt18
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt19
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt20
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt21
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt22
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt23
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt24
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt25
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt26
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt27
+B01.DataPP.bit_zero ->  B01.BISmpl.bi_opt28
+B01.BISmpl.bi_soe09   ->  B01.DigitalOrder01.in_remote
+B01.BISmpl.bi_soe09  ->  B01.DigitalOrder01.in_remote_hmi
+B01.DataPP.bit_zero ->  B01.DigitalOrder01.in_test
+B01.DataPP.bit_one ->  B01.DigitalOrder01.in_permit_open
+B01.DataPP.bit_one ->  B01.DigitalOrder01.in_permit_close
+B01.CTRL01.add_cause  ->  B01.DigitalOrder01.in_add_cause
+B01.DigitalOrder01.yk_ena  ->  B01.CTRL01.in_yk
+B01.DigitalOrder01.select  ->  B01.CTRL01.in_select
+B01.DigitalOrder01.cancel  ->  B01.CTRL01.in_cancel
+B01.DigitalOrder01.operate ->  B01.CTRL01.in_operate
+B01.DigitalOrder01.reset   ->  B01.CTRL01.in_reset
+B01.DigitalOrder01.enaopn  ->  B01.CTRL01.in_enaopn
+B01.DigitalOrder01.enacls  ->  B01.CTRL01.in_enacls
+B01.DataPP.bit_zero        ->  B01.CTRL01.in_tyl
+B01.DataPP.bit_zero        ->  B01.CTRL01.in_hyl
+B01.DataPP.bit_zero        ->  B01.CTRL01.in_twj
+B01.DataPP.bit_zero        ->  B01.CTRL01.in_hwj
+B01.Lcd.export_test_value     ->  B01.GVIO01.in_test_value
+B01.BOModule.test_bo_enable       ->  B01.GVIO01.in_test
+B01.CTRL01.flg_cls ->  B01.GVIO01.in_vio1
+B01.CTRL01.flg_opn ->  B01.GVIO01.in_vio2
+B01.ARLogic.op_ar ->  B01.GVIO01.in_vio3
+B01.TripLogic.flg_trip_out_ck ->  B01.GVIO01.in_vio4
+B01.DataPP.bit_zero ->  B01.GVIO01.in_vio5
+B01.DataPP.bit_zero ->  B01.GVIO01.in_vio6
+B01.DataPP.bit_zero ->  B01.GVIO01.in_vio7
+B01.DataPP.bit_zero ->  B01.GVIO01.in_vio8
+B01.DataPP.bit_zero ->  B01.GVIO01.in_vio9
+B01.DataPP.bit_zero ->  B01.GVIO01.in_vio10
+B01.DataPP.bit_zero ->  B01.GVIO01.in_vio11
+B01.GVIO01.vio1    ->  B01.BOModule.bo_dir_in01
+B01.GVIO01.vio2  ->  B01.BOModule.bo_dir_in02
+B01.GVIO01.vio3   ->  B01.BOModule.bo_dir_in03
+B01.GVIO01.vio4   ->  B01.BOModule.bo_dir_in04
+B01.GVIO01.vio5    ->  B01.BOModule.bo_dir_in05
+B01.GVIO01.vio6  ->  B01.BOModule.bo_dir_in06
+B01.GVIO01.vio7   ->  B01.BOModule.bo_dir_in07
+B01.GVIO01.vio8   ->  B01.BOModule.bo_dir_in08
+B01.GVIO01.vio9   ->  B01.BOModule.bo_dir_in09
+B01.GVIO01.vio10   ->  B01.BOModule.bo_dir_in10
+B01.GVIO01.vio11   ->  B01.BOModule.bo_dir_in11
+B01.DataPP.bit_one ->  B01.OverLoad.orig_bi_ol
+B01.DataPP.bit_one -> B01.phOC01.orig_bi_oc
+B01.DataPP.bit_one -> B01.phOC02.orig_bi_oc
+B01.DataPP.bit_one -> B01.phOC03.orig_bi_oc
+B01.DataPP.bit_one -> B01.ROC01.orig_bi_oc
+B01.DataPP.bit_one -> B01.ROC02.orig_bi_oc
+B01.DataPP.bit_one -> B01.SotfPHOC.orig_bi_sotf_oc
+B01.DataPP.bit_one -> B01.SotfROC.orig_bi_sotf_oc
+B01.ARLogic.flg_chqd -> B01.OpenPole.flg_chqd
+B01.SotfPHOC.op_sotf_oc -> B01.OpenPole.flg_ocjs
+B01.SotfROC.op_sotf_oc -> B01.OpenPole.flg_l0js
+B01.DataPP.bit_zero -> B01.OpenPole.flg_cfp1_js
+B01.ARLogic.flg_chcd -> B01.OpenPole.flg_chcd
+B01.ARLogic.op_ar -> B01.OpenPole.flg_chdz
+B01.BOModule.test_bo -> B01.ARLogic.flg_bc_con1
+B01.TripLogic.flg_bc -> B01.ARLogic.flg_bc_con2
+B01.TripLogic.flg_i_over_bc -> B01.ARLogic.flg_bc_con3
+B01.SotfPHOC.op_sotf_oc -> B01.ARLogic.flg_bc_con4
+B01.SotfROC.op_sotf_oc -> B01.ARLogic.flg_bc_con5
+B01.DataPP.bit_zero -> B01.ARLogic.flg_bc_con6
+B01.TripLogic.flg_fault_info_rec -> B01.Wave.fault_info_finish
+B01.DataPP.bit_zero -> B01.BOModule.in_led_hwj
+B01.DataPP.bit_zero -> B01.BOModule.in_led_twj
+B01.DataPP.bit_zero -> B01.BOModule.in_led_remote
+B01.DataPP.bit_zero -> B01.BOModule.in_led_fault
+B01.DataPP.bit_one -> B01.CalcSPeth.orig_bi_speth
+B01.signal_reset -> B01.ARLogic.bi_reset
+B01.signal_reset -> B01.TripLogic.bi_reset
+B01.Lcd.clear_stat_cmd -> B01.ARLogic.clear_stat
+B01.Lcd.clear_stat_cmd -> B01.TripLogic.clear_stat
+
+
+[SIGNAL DESC NUM=520]
+B01.Adc.AI1           AI1        AI1   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Adc.AI2           AI2        AI2   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Adc.AI3           AI3        AI3   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Adc.AI4           AI4        AI4   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Adc.AI5           AI5        AI5   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Adc.AI6           AI6        AI6   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Adc.AI7           AI7        AI7   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Adc.AI8           AI8        AI8   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Adc.AI1_wr           AI1wr      AI1   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Adc.AI2_wr           AI2wr      AI2   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Adc.AI3_wr           AI3wr      AI3   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Adc.AI4_wr           AI4wr      AI4   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Adc.AI5_wr           AI5wr      AI5   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Adc.AI6_wr           AI6wr      AI6   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Adc.AI7_wr           AI7wr      AI7   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Adc.AI8_wr           AI8rd        AI8   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Adc.AI1_rd           Ua        Ua   15  %.3f    xxxx    200.0     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Adc.AI2_rd           Ica        Ica   15  %.3f    xxxx    200.0    B01.MeasData.sys_in_prim:B01.MeasData.sys_in_snd      1
+B01.Adc.AI3_rd           Ub        Ub   15  %.3f    xxxx    200.0     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Adc.AI4_rd           Icb        3U0   15  %.3f    xxxx    200.0    B01.MeasData.sys_in_prim:B01.MeasData.sys_in_snd       1
+B01.Adc.AI5_rd           Uc        Uc   15  %.3f    xxxx    100.0     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100   1
+B01.Adc.AI6_rd           Icc        Ib   15  %.3f    xxxx    100.0    B01.MeasData.sys_in_prim:B01.MeasData.sys_in_snd       1
+B01.Adc.AI7_rd           U0        U0   15  %.3f    xxxx    100.0     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100   1
+B01.Adc.AI8_rd           bak        bak   15  %.3f    xxxx    100.0    B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Adc.AI9_rd           Ia        Ia   15  %.3f    xxxx    100.0    B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Adc.AI10_rd           bak        bak   15  %.3f    xxxx    100.0    B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Adc.AI11_rd           Ib        Ib   15  %.3f    xxxx    100.0    B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Adc.AI12_rd           bak        bak   15  %.3f    xxxx    100.0    B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Adc.AI13_rd           Ic        Ic   15  %.3f    xxxx    100.0    B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Adc.AI14_rd           bak        bak   15  %.3f    xxxx    100.0    B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Adc.AI15_rd           I0        I0   15  %.3f    xxxx    100.0    B01.CurSgl.sys_in_prim:B01.CurSgl.sys_in_snd     1
+B01.Adc.ptr_rd_adc           ptr_rd_adc        ptr_rd_adc   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Adc.ptr_wr_adc           ptr_wr_adc        ptr_wr_adc   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Adc.ptr_delay_adc           ptr_delay_adc        ptr_wr_adc   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.MeasData.org_ia                    A相电流标准值1                  K_Ref_Ia                     15      %7.3f   0       6.000   1           1
+B01.MeasData.org_ib                    B相电流标准值1                  K_Ref_Ib                     15      %7.3f   0       6.000   1           1
+B01.MeasData.org_ic                    C相电流标准值1                  K_Ref_Ic                     15      %7.3f   0       6.000   1           1
+B01.MeasData.org_ua                    A相电压标准值1                  K_Ref_Ua                     15      %7.3f   0       63.50   1           1 
+B01.MeasData.org_ub                    B相电压标准值1                  K_Ref_Ub                     15      %7.3f   0       63.50   1           1 
+B01.MeasData.org_uc                    C相电压标准值1                  K_Ref_Uc                     15      %7.3f   0       63.50   1           1 
+B01.MeasData.org_uab                   AB线电压标准值1                 K_Ref_Uab                    15      %7.3f   0       110.0   1           1 
+B01.MeasData.org_ubc                   BC线电压标准值1                 K_Ref_Ubc                    15      %7.3f   0       110.0   1           1 
+B01.MeasData.org_uca                   CA线电压标准值1                 K_Ref_Uca                    15      %7.3f   0       110.0   1           1 
+B01.MeasData.org_pa                    A相有功标准值1                  K_Ref_Pa                     15      %7.3f   0       866.0   1           1             
+B01.MeasData.org_qa                    A相无功标准值1                  K_Ref_Qa                     15      %7.3f   0       866.0   1           1             
+B01.MeasData.org_pb                    B相有功标准值1                  K_Ref_Pb                     15      %7.3f   0       866.0   1           1             
+B01.MeasData.org_qb                    B相无功标准值1                  K_Ref_Qb                     15      %7.3f   0       866.0   1           1             
+B01.MeasData.org_pc                    C相有功标准值1                  K_Ref_Pc                     15      %7.3f   0       866.0   1           1             
+B01.MeasData.org_qc                    C相无功标准值1                  K_Ref_Qc                     15      %7.3f   0       866.0   1           1             
+B01.MeasData.org_pab                   AB相有功标准值1                 K_Ref_Pab                    15*B01.MeasData.setswit_twophase      %7.3f   0       866.0   1           1             
+B01.MeasData.org_qab                   AB相无功标准值1                 K_Ref_Qab                    15*B01.MeasData.setswit_twophase      %7.3f   0       866.0   1           1             
+B01.MeasData.org_pbc                   BC相有功标准值1                 K_Ref_Pbc                    15*B01.MeasData.setswit_twophase      %7.3f   0       866.0   1           1             
+B01.MeasData.org_qbc                   BC相无功标准值1                 K_Ref_Qbc                    15*B01.MeasData.setswit_twophase      %7.3f   0       866.0   1           1             
+B01.ISForm.swi_kkj           合后位置        KKJ   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ISForm.swi_twj           跳闸位置        TWJ   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ISForm.swi_hwj          合闸位置        HWJ   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ISForm.swi_tyj           跳闸压力低     TY     0   %d    xxxx    xxxx    xxxx     xxxx
+B01.ISForm.swi_hyj           弹簧未储能     BI_spring   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ISForm.swi_tjr            TJR           TJR     0   %d    xxxx    xxxx    xxxx     xxxx
+B01.ISForm.alarm_spring      弹簧未储能告警 Alm_Spring   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ISForm.alarm_cjj        事故总告警       Alm_CJJ   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ISForm.alarm_twj        跳闸位置异常告警 Alm_52b   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ISForm.alarm_thwj      控制回路断线告警  Abn_52b   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CTFail.alm_ctdx     CT断线告警 Alm_CTS   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Cur.fourier_ia  Ia Ia   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.fourier_ib Ib   Ib   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.fourier_ic Ic  Ic   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.fourier_a_ia  Ia Ia   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.fourier_a_ib Ib   Ib   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.fourier_a_ic Ic  Ic   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.fourier_ia_2  Ia二次谐波 Ia二次谐波   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.fourier_ib_2 Ib二次谐波   Ib二次谐波    15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.fourier_ic_2 Ic二次谐波  Ic二次谐波    15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.CalcSPeth.smpl_ptr_96d smpl_ptr_96d   smpl_ptr_96d   15    %d   xxxx    xxxx     xxxx     xxxx
+B01.CalcSPeth.amp_dia   dIa_h   Ia_h   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.CalcSPeth.amp_dib   dIb_h   Ib_h   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.CalcSPeth.amp_dic   dIc_h   Ic_h   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.CalcSPeth.amp_d3i0  d3i0_h  Ia_h   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.CalcSPeth.amp_diab  dIab_h  Iab_h   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.CalcSPeth.amp_dibc  dIbc_h  Ibc_h   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.CalcSPeth.amp_dica  dIca_h  Ica_h   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.CalcSPeth.amp_d3u0  d3u0_h  d3u0_h  15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.CalcSPeth.fourier_3i0       3I0_SPeth       3I0_SPeth     15  %.3f    xxxx    xxxx      B01.Cur.sys_in_prim:B01.Cur.sys_in_snd               1
+B01.CalcSPeth.fourier_3u0       3U0_SPeth       3U0_SPeth     15  %.3f    xxxx    xxxx      B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.CalcSPeth.d3u0_thresh       d3u0_thresh     d3u0_thresh   15  %.3f    xxxx    200.0     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.CalcSPeth.dit_3u0           dit_3u0         dit_3u0       15  %.3f    xxxx    200.0     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.CalcSPeth.smpl_3u0_hp       smpl_3u0_hp     smpl_3u0_hp   15  %.3f    xxxx    200.0     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.CalcSPeth.smpl_3du0dt_hp    smpl_3du0dt_hp  smpl_3du0dt_hp   15  %.3f    xxxx    200.0     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.CalcSPeth.smp_p0_cal        smp_p0_cal      smp_p0_cal    15  %.3f    xxxx    xxxx     B01.Cur.sys_in_prim*B01.Vol.sys_unn_prim/100:B01.Cur.sys_in_snd*B01.Vol.sys_unn_snd/100     1
+B01.CalcSPeth.smp_p0_sum        smp_p0_sum      smp_p0_sum    15  %.3f    xxxx    xxxx     B01.Cur.sys_in_prim*B01.Vol.sys_unn_prim/100:B01.Cur.sys_in_snd*B01.Vol.sys_unn_snd/100     1
+B01.CalcSPeth.smpl_3i0_hp       3i0_hp          3i0_hp   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.CalcSPeth.smpl_ia_hp         ia_hp           ia_hp   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.CalcSPeth.smpl_ib_hp         ib_hp           ib_hp   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.CalcSPeth.smpl_ic_hp         ic_hp           ic_hp   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.CalcSPeth.amp_data_ia        Ia_hw           Ia_hw   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.CalcSPeth.amp_data_ib        Ib_hw           Ib_hw   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.CalcSPeth.amp_data_ic        Ic_hw           Ic_hw   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.CalcSPeth.flg_d3u0qd           flg_d3u0qd        flg_d3u0qd   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_speth_p0qd       flg_speth_p0qd   flg_speth_p0qd   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_dia_dib           flg_dia_dib        flg_dia_dib   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_dia_dic           flg_dia_dic        flg_dia_dic   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_dia_dibc           flg_dia_dibc        flg_dia_dibc   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_dib_dia           flg_dib_dia        flg_dib_dia   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_dib_dic           flg_dib_dic        flg_dib_dic   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_dib_diac           flg_dib_diac        flg_dib_diac   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_dic_dia           flg_dic_dia        flg_dic_dia   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_dic_dib           flg_dic_dib        flg_dic_dib   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_dic_diab           flg_dic_diab        flg_dic_diab   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_ia_ib_h           flg_ia_ib_h        flg_ia_ib_h   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_ia_ic_h           flg_ia_ic_h        flg_ia_ic_h   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_ib_ia_h           flg_ib_ia_h        flg_ib_ia_h   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_ib_ic_h           flg_ib_ic_h        flg_ib_ic_h   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_ic_ia_h           flg_ic_ia_h        flg_ic_ia_h   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_ic_ib_h           flg_ic_ib_h        flg_ic_ib_h   15  %d    xxxx    xxxx     xxxx      xxxx
+B01.CalcSPeth.flg_di_di_conA       flg_di_di_conA        flg_di_di_conA   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_di_di_conB       flg_di_di_conB        flg_di_di_conB   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_di_di_conC       flg_di_di_conC        flg_di_di_conC   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_i_i_h_conA           flg_i_i_h_conA        flg_i_i_h_conA   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_i_i_h_conB           flg_i_i_h_conB        flg_i_i_h_conB   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_i_i_h_conC           flg_i_i_h_conC        flg_i_i_h_conC   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_di_gt_01in           flg_di_gt_01in        flg_di_gt_01in   15  %d    xxxx    xxxx     xxxx      xxxx 
+B01.CalcSPeth.flg_speth_3U0qd   flg_speth_3U0qd           flg_speth_3U0qd    15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcSPeth.flg_speth_3I0qd   flg_speth_3I0qd           flg_speth_3I0qd    15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcSPeth.op_speth_alm_soe  小电流接地告警            op_speth_alm       15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcSPeth.op_speth_trip_soe 小电流接地跳闸            op_speth_trip      15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcSPeth.op_speth_alm      小电流接地告警            op_speth_alm       15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcSPeth.op_speth_trip     小电流接地跳闸            op_speth_trip      15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcSPeth.op_speth_trip_sgn  小电流接地出口/告警  op_speth_trip_sgn   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcSPeth.flg_speth_qd      小电流接地启动            flg_speth_qd       15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcSPeth.op_speth_alm_eve  小电流接地告警触发事故总  op_speth_alm_eve   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcSPeth.flg_speth_con1A    flg_speth_con1A    flg_speth_con1A     15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcSPeth.flg_speth_con1B    flg_speth_con1B    flg_speth_con1B     15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcSPeth.flg_speth_con1C    flg_speth_con1C    flg_speth_con1C     15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcSPeth.flg_speth_delay1A  flg_speth_delay1A  flg_speth_delay1A   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcSPeth.flg_speth_delay1B  flg_speth_delay1B  flg_speth_delay1B   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcSPeth.flg_speth_delay1C  flg_speth_delay1C  flg_speth_delay1C   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcSPeth.flg_speth_op1A     flg_speth_op1A     flg_speth_op1A      15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcSPeth.flg_speth_op1B     flg_speth_op1B     flg_speth_op1B      15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcSPeth.flg_speth_op1C     flg_speth_op1C     flg_speth_op1C      15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcSPeth.flg_lp_hwA     flg_lp_hwA     flg_lp_hwA      15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcSPeth.flg_lp_hwB     flg_lp_hwB     flg_lp_hwB      15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcSPeth.flg_lp_hwC     flg_lp_hwC     flg_lp_hwC      15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Cur.fourier_3i0 3I0  3I0   15    %.3f    xxxx    xxxx     B01.CurSgl.sys_in_prim:B01.CurSgl.sys_in_snd     1
+B01.Cur.fourier_i1  I1  I1   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.fourier_i2 I2  I2   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.fourier_a_3i0 3I0  3I0   15    %.3f    xxxx    xxxx     B01.CurSgl.sys_in_prim:B01.CurSgl.sys_in_snd     1
+B01.Cur.fourier_a_i1  I1  I1   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.fourier_a_i2 I2  I2   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.amp_ia   Ia 15   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.smpl_ia    Ia Ia   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.smpl_ib  Ib Ib   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.smpl_ic  Ic Ic   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.smpl_3i0  3I0 3I0   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.amp_ib   Ib  15 15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.amp_ic   Ic  15  15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.amp_3i0   3I0 15  15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.amp_i1   I1 15   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.amp_i2   I2 15  15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.Cur.flg_lp  flg_lp flg_lp   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Cur.chk_smpl_i_abn 电流采样异常告警  chk_smpl_i_abn   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Cur.smpl_abn_blk_i  smpl_abn_blk_i smpl_abn_blk_i   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CurSgl.smpl_i  I_Sgl I_Sgl   15    %.3f    xxxx    xxxx     B01.CurSgl.sys_in_prim:B01.CurSgl.sys_in_snd     1
+B01.CurSgl.fourier_i  3I0外接 I0   15    %.3f    xxxx    xxxx     B01.CurSgl.sys_in_prim:B01.CurSgl.sys_in_snd     1
+B01.CurSgl.fourier_a_abs_i 3I0外接 I0   15    %.3f    xxxx    xxxx     B01.CurSgl.sys_in_prim:B01.CurSgl.sys_in_snd     1
+B01.CurSgl.amp_i I_Sgl  I_Sgl   15    %.3f    xxxx    xxxx     B01.CurSgl.sys_in_prim:B01.CurSgl.sys_in_snd     1
+B01.GetAngle.angle_array01  Ang(Ua-Ub)  Ang(Ua-Ub)   15   %.2f    xxxx    xxxx    xxxx     xxxx
+B01.GetAngle.angle_array02 Ang(Ub-Uc)  Ang(Ub-Uc)   15   %.2f    xxxx    xxxx    xxxx     xxxx
+B01.GetAngle.angle_array03 Ang(Uc-Ua)  Ang(Uc-Ua)   15   %.2f    xxxx    xxxx    xxxx     xxxx
+B01.GetAngle.angle_array04  Ang(Usyn-Ua)  Ang(Usyn-Ua)   0   %.2f    xxxx    xxxx    xxxx     xxxx
+B01.GetAngle.angle_array05  Ang(Ua-Ia) Ang(Ua-Ia)   15   %.2f    xxxx    xxxx    xxxx     xxxx
+B01.GetAngle.angle_array06 Ang(Ub-Ib)  Ang(Ub-Ib)   15   %.2f    xxxx    xxxx    xxxx     xxxx
+B01.GetAngle.angle_array07 Ang(Uc-Ic)  Ang(Uc-Ic)   15   %.2f    xxxx    xxxx    xxxx     xxxx
+B01.GetAngle.angle_array08  Ang(U0-I0)  Ang(U0-I0)   15   %.2f    xxxx    xxxx    xxxx     xxxx
+B01.GetAngle.angle_array09  Ang(U2-I2) Ang(U2-I2)     0    %.2f    xxxx    xxxx    xxxx     xxxx
+B01.GetAngle.angle_array10  Ang(Uab-Ubc)  Ang(Uab-Ubc)   15   %.2f    xxxx    xxxx    xxxx     xxxx
+B01.GetAngle.angle_array11  Ang(Ubc-Uca)  Ang(Ubc-Uca)   15   %.2f    xxxx    xxxx    xxxx     xxxx
+B01.GetAngle.angle_array12  Ang(Uca-Uab)  Ang(Uca-Uab)   15   %.2f    xxxx    xxxx    xxxx     xxxx
+B01.GetAngle.angle_array13  Ang(Uab-Ia)   Ang(Uab-Ia)    15   %.2f    xxxx    xxxx    xxxx     xxxx
+B01.OpenPole.flg_cfp flg_cfp  flg_cfp   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.OpenPole.flg_cfp1 flg_cfp1   flg_cfp1   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.PickUp.flg_component_qd  flg_component_qd flg_component_qd   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.PickUp.flg_cpu_qd 启动继电器开放  Pkp_FD_QDJ   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.PickUp.flg_cpu_qd_24v   flg_cpu_qd_24v flg_cpu_qd_24v   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.PickUp.flg_qd24_bj 装置长期启动告警  Alm_PersistFD   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.PTFail.alm_ptdx PT断线告警  Alm_VTS   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.LogicFuncs.alm_ptdx PT断线告警  Alm_VTS   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.fault_ip 最大故障相电流  fault_ipmax   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.TripLogic.fault_ia 最大A相电流  fault_iamax   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.TripLogic.fault_ib 最大B相电流  fault_ibmax   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.TripLogic.fault_ic 最大C相电流  fault_icmax   15    %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.TripLogic.fault_i0  故障零序电流 fault_i0   15    %.3f    xxxx    xxxx     B01.CurSgl.sys_in_prim:B01.CurSgl.sys_in_snd     1
+B01.TripLogic.fault_ua 最大A相电压  fault_ua   15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.TripLogic.fault_ub 最大B相电压  fault_ub   15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.TripLogic.fault_uc 最大C相电压  fault_uc   15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.TripLogic.fault_uab 最大AB相电压  fault_uab   15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.TripLogic.fault_ubc 最大BC相电压  fault_ubc   15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.TripLogic.fault_uca 最大CA相电压  fault_uca   15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.TripLogic.fault_u0 最大零序电压  fault_u0   15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.TripLogic.fault_i0l   故障低压侧零流 fault_i0l     0     %.3f   xxxx    xxxx     B01.Cur.sys_in_prim:B01.Cur.sys_in_snd     1
+B01.TripLogic.fault_uppmin 最小故障线电压  fault_uppmin   15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.TripLogic.fault_uppmax 最大故障线电压  fault_uppmax   15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.TripLogic.fault_freq  故障频率 fault_freq   15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_sp 故障相别  flg_sp   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.fault_sp  故障相别 fault_sp   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_tg  flg_tg flg_tg   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_trip_out  跳闸 BO_Trp   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_trip_out_ck  跳闸 BO_Trp   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_trip_out_led  跳闸灯 flg_trip_out_led   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_bc flg_bc  flg_bc   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.sum_tr_matrix  sum_tr_matrix sum_tr_matrix   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.trigger_tr_matrix  trigger_tr_matrix trigger_tr_matrix   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_i_over_bc 大电流闭锁重合闸  Flag_Big_I_BC   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_i_over_fc  非遮断电流闭锁 Flag_Big_I_FC   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_trip_failed  跳闸失灵 flg_trip_failed   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_out_01 BO_Trp_01   BO_Trp_01   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_out_02 BO_Trp_02   BO_Trp_02  15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_out_03 BO_Trp_03   BO_Trp_03   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_out_04 BO_Trp_04   BO_Trp_04   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_out_05 BO_Trp_05   BO_Trp_05   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_out_06 BO_Trp_06   BO_Trp_06   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_out_07 BO_Trp_07   BO_Trp_07   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_out_08 BO_Trp_08   BO_Trp_08   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_out_09 BO_Trp_09   BO_Trp_09   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_out_10 BO_Trp_10   BO_Trp_10   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_out_11 BO_Trp_11   BO_Trp_11   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_out_12 BO_Trp_12   BO_Trp_12   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_out_13 BO_Trp_13   BO_Trp_13   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_out_14 BO_Trp_14   BO_Trp_14   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_out_15 BO_Trp_15   BO_Trp_15   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.flg_out_16 BO_Trp_16   BO_Trp_16   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.fault_a  A相过流出口/告警    fault_a    15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.fault_b  B相过流出口/告警     fault_b    15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.fault_c  C相过流出口/告警   fault_c    15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.fault_dx  单相故障    fault_dx    15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.fault_xj  相间故障    fault_xj    15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.fault_dx_led  单相故障灯    fault_dx_led    15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.fault_xj_led  相间故障灯    fault_xj_led    15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Vol.smpl_ua   Ua   Ua 15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.smpl_ub   Ub   Ub 15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.smpl_uc   Uc   Uc 15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.smpl_3u0   3U0_Cal 3U0_Cal  15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.fourier_ua   Ua   Ua 15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.fourier_ub   Ub   Ub 15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.fourier_uc   Uc   Uc 15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.fourier_uab   Uab   Uab 15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.fourier_ubc   Ubc   Ubc 15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.fourier_uca   Uca   Uca 15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.fourier_3u0   3U0_Cal 3U0_Cal  15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.fourier_u1   U1 U1  15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.fourier_u2   U2 U2  15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.amp_ua   Ua Ua  15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.amp_ub   Ub Ub  15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.amp_uc   Uc Uc  15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.amp_uab   Uab  Uab  15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.amp_ubc   Ubc  Ubc  15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.amp_uca   Uca  Uca  15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.amp_3u0   3U0_Cal 3U0_Cal  15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.amp_u1   U1  U1  15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.amp_u2   U2  U2  15    %.3f   xxxx    xxxx     B01.Vol.sys_unn_prim/100:B01.Vol.sys_unn_snd/100     1
+B01.Vol.chk_smpl_u_abn   chk_smpl_u_abn  chk_smpl_u_abn 15  %d    xxxx    xxxx    xxxx     xxxx
+B01.Vol.smpl_abn_blk_u   smpl_abn_blk_u  smpl_abn_blk_u 15  %d    xxxx    xxxx    xxxx     xxxx
+B01.VolSgl.smpl_u   3U0外接 3U0外接   15    %.3f   xxxx    xxxx     B01.VolSgl.sys_un_prim/100:B01.VolSgl.sys_un_snd/100     1
+B01.VolSgl.fourier_u   3U0外接  3U0外接 15    %.3f   xxxx    xxxx     B01.VolSgl.sys_un_prim/100:B01.VolSgl.sys_un_snd/100     1
+B01.VolSgl.amp_u   3U0外接 3U0外接  15    %.3f   xxxx    xxxx     B01.VolSgl.sys_un_prim/100:B01.VolSgl.sys_un_snd/100     1
+B01.VolSgl.chk_smpl_u_abn   chk_smpl_u_sgl_abn  chk_smpl_u_sgl_abn 15  %d    xxxx    xxxx    xxxx     xxxx
+B01.VolSgl.smpl_abn_blk_u   smpl_abn_blk_usgl  smpl_abn_blk_usgl  15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcFV.alarm_freq  频率异常告警 Alm_Freq   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcFV.freq  F F   15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.CalcFV.flg_u1_lt flg_u1_lt  flg_u1_lt   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcFV.get_last_freq get_last_freq  get_last_freq   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcFV.dfreq_foruse dfreq_foruse   dfreq_foruse   15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.CalcFV.dfreq_dtime  dfreq_dtime dfreq_dtime   15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.CalcFV.dfdt_time dfdt_time  dfdt_time   15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.CalcFV.dfreq   dfreq dfreq   15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.CalcFV.dvolt_dtime dvolt_dtime  dvolt_dtime   15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.CalcFV.dvdt_time  dvdt_time dvdt_time   15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.CalcFV.dvolt  dvolt dvolt   15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.CalcFV.volt volt  volt   15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.ARLogic.bi_bc  闭锁重合闸 BI_Lockout_GW   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ARLogic.ovbi_bc 停用重合闸软压板  VBI_Lockout     0   %d    xxxx    xxxx    xxxx     xxxx
+B01.ARLogic.op_ar  合闸 BO_Rcls   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ARLogic.op_ar_soe  重合闸动作 Op_AR   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ARLogic.op_ar_led  合闸灯 op_ar_led   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ARLogic.flg_chcd  重合闸充电 BO_Charge_AR   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ARLogic.flg_chqd  Pkp_FD_AR  Pkp_FD_AR   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ARLogic.flg_ch24v  flg_ch24v flg_ch24v   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ARLogic.flg_usyn_abn 同期电压异常  Alm_volt_Syn   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ARLogic.flg_hyj_bc  flg_hyj_bc flg_hyj_bc   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ARLogic.flg_ar_fail_fd flg_ar_fail_fd  flg_ar_fail_fd   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ARLogic.flg_clr_chqd  flg_clr_chqd flg_clr_chqd   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ARLogic.cnt_op_ar_day  当日重合闸动作次数 cnt_op_ar   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ARLogic.cnt_op_ar_total  累计重合闸动作次数 cnt_op_ar_total   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ARLogic.cnt_op_ar_succ_day  当日重合闸动作且开关由分变合次数 cnt_op_ar   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ARLogic.cnt_op_ar_succ_total  累计重合闸动作开关由分变合次数 cnt_op_ar_total   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.cnt_trip_day  当日跳闸动作次数 cnt_trip   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.cnt_trip_total  累计跳闸动作次数 cnt_trip_total   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.cnt_trip_succ_day  当日跳闸动作且开关由合变分次数 cnt_trip   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.TripLogic.cnt_trip_succ_total  累计跳闸动作且开关由合变分次数 cnt_trip_total   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ETHAlarm.alarm_ov  接地告警 flg_oc_ov_qd   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.OverLoad.bi_ol  过负荷保护投入 BI_OL     0   %d    xxxx    xxxx    xxxx     xxxx
+B01.OverLoad.ovbi_ol  过负荷保护软压板 VBI_OL     0   %d    xxxx    xxxx    xxxx     xxxx
+B01.OverLoad.op_ol1  过负荷动作 Op_OverLoad     0   %d    xxxx    xxxx    xxxx     xxxx
+B01.OverLoad.op_ol2  过负荷告警 En_OLALM   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.OverLoad.op_ol1_soe  过负荷动作 Op_OverLoad     0   %d    xxxx    xxxx    xxxx     xxxx
+B01.OverLoad.op_ol_qd  OP_ol_qd OP_ol_qd   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.OverLoad.op_ol_qd24v OP_ol_qd24v  OP_ol_qd24v   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.OverLoad.op_ol_qd_rpt OP_ol_qd_rpt  OP_ol_qd_rpt   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.CalcOC.flg_hmc2    涌流开放  flg_hmc2     15   %d    xxxx    xxxx    xxxx     xxxx
+B01.phOC01.ovbi_oc  过电流Ⅰ段软压板 VBI_OC1     0   %d    xxxx    xxxx    xxxx     xxxx
+B01.phOC02.ovbi_oc 过电流Ⅱ段软压板  VBI_OC2     0   %d    xxxx    xxxx    xxxx     xxxx
+B01.phOC03.ovbi_oc  过电流Ⅲ段软压板 VBI_OC3     0   %d    xxxx    xxxx    xxxx     xxxx
+B01.phOC01.op_oc_bc  过电流Ⅰ段动作保持 op_oc1   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.phOC02.op_oc_bc  过电流ⅠⅠ段动作保持 op_oc2   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.phOC03.op_oc_bc  过电流Ⅲ段动作保持 op_oc3   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.phOC01.op_oc  过流Ⅰ段出口/告警 op_oc1   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.phOC02.op_oc   过流Ⅱ段出口/告警 op_oc2   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.phOC03.op_oc  过流Ⅲ段出口/告警 op_oc3   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.phOC01.op_oc_soe 过流Ⅰ段出口/告警  Op_OC1   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.phOC02.op_oc_soe  过流Ⅱ段出口/告警 Op_OC2   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.phOC03.op_oc_soe  过流Ⅲ段出口/告警 Op_OC3   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.phOC01.flg_oc_with_ph  flg_oc_with_ph01 flg_oc_with_ph01   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.phOC02.flg_oc_with_ph  flg_oc_with_ph02 flg_oc_with_ph02   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.phOC03.flg_oc_with_ph  flg_oc_with_ph03 flg_oc_with_ph03   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.phOC01.oc_on_with_volt  oc_on_with_volt01 oc_on_with_volt01   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.phOC02.oc_on_with_volt oc_on_with_volt02  oc_on_with_volt02   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.phOC03.oc_on_with_volt oc_on_with_volt03   oc_on_with_volt03   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ROC01.bi_oc 零序过流Ⅰ段投入  BI_ROC1     0   %d    xxxx    xxxx    xxxx     xxxx
+B01.ROC01.ovbi_oc  零序过流Ⅰ段软压板 VBI_ROC1     0   %d    xxxx    xxxx    xxxx     xxxx
+B01.ROC01.flg_oc_qd Op_ROC1_QD  Op_ROC1_QD   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ROC01.flg_oc_val Op_ROC1_Val  Op_ROC1_Val   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ROC01.op_oc  零序Ⅰ段出口/告警 Op_ROC   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ROC01.op_oc_soe 零序Ⅰ段出口/告警  Op_ROC1   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ROC01.op_oc_bc  零序过流Ⅰ段动作保持 op_oc_bc   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ROC01.flg_oc_con Flg_ROC1_con  Flg_ROC1_con   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ROC02.bi_oc  零序过流Ⅱ段投入 BI_ROC2     0   %d    xxxx    xxxx    xxxx     xxxx
+B01.ROC02.ovbi_oc 零序过流Ⅱ段软压板  VBI_ROC2     0   %d    xxxx    xxxx    xxxx     xxxx
+B01.ROC02.flg_oc_qd  Op_ROC2_QD Op_ROC2_QD   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ROC02.flg_oc_val  Op_ROC2_Val Op_ROC2_Val   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ROC02.op_oc   零序Ⅱ段出口/告警 Op_ROC   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ROC02.op_oc_soe 零序Ⅱ段出口/告警 Op_ROC2   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ROC02.op_oc_bc  零序过流Ⅱ段动作保持 op_oc_bc   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ROC02.flg_oc_con  Flg_ROC2_con Flg_ROC2_con   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.SotfPHOC.bi_sotf_oc  过电流加速投入 BI_OC_SOTF     0   %d    xxxx    xxxx    xxxx     xxxx
+B01.SotfPHOC.ovbi_sotf_oc 过电流加速软压板  VBI_OC_SOTF     0   %d    xxxx    xxxx    xxxx     xxxx
+B01.SotfPHOC.flg_sotf_oc_qd 过流加速启动  flg_sotf_oc_qd   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.SotfPHOC.op_sotf_oc 过流加速动作  op_sotf_oc   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.SotfPHOC.op_sotf_oc_soe  加速过电流动作 Op_OC_SOTF   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.SotfPHOC.flg_sotf_oc_con  flg_sotf_oc_con flg_sotf_oc_con   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.SotfROC.bi_sotf_oc  零序过流加速投入 BI_ROC_SOTF     0   %d    xxxx    xxxx    xxxx     xxxx
+B01.SotfROC.ovbi_sotf_oc 零序过流加速软压板  VBI_ROC_SOTF     0   %d    xxxx    xxxx    xxxx     xxxx
+B01.SotfROC.flg_sotf_oc_qd  零序加速启动 flg_sotf_oc_qd   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.SotfROC.op_sotf_oc 零序加速动作   op_sotf_oc   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.SotfROC.op_sotf_oc_soe  零序加速过流动作 Op_ROC_SOTF   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.SotfROC.flg_sotf_oc_con flg_sotf_oc_con  flg_sotf_oc_con   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.LogicFuncs.hjsdz  后加速动作 hjsdz   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.LogicFuncs.xdljd  小电流接地出口/告警 xdljd   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.LogicFuncs.flg_trip_out  事故总 flg_trip_out   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.BVAlarm.alarm_bv 低/失压告警 alarm_bv   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.ROVAlarm.alarm_ov 零序电压越限告警 alarm_ov   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.OVAlarm.alarm_ov 过压告警 alarm_ov   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.LogicFuncs.alarm_bv 低/失压告警 alarm_bv   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.LogicFuncs.rov_alarm_ov 零序电压越限告警 alarm_ov   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.LogicFuncs.ov_alarm_ov 过压告警 alarm_ov   15  %d    xxxx    xxxx    xxxx     xxxx
+B01.MeasData.smpl_iam   Ia       Ia        15    %.3f xxxx             xxxx             B01.MeasData.sys_in_prim:B01.MeasData.sys_in_snd             1                  
+B01.MeasData.smpl_ibm   Ib       Ib        15    %.3f xxxx             xxxx             B01.MeasData.sys_in_prim:B01.MeasData.sys_in_snd             1                  
+B01.MeasData.smpl_icm   Ic       Ic        15    %.3f xxxx             xxxx             B01.MeasData.sys_in_prim:B01.MeasData.sys_in_snd             1                  
+B01.MeasData.smpl_3i0m   3I0      3I0        15    %.3f xxxx             xxxx             B01.MeasData.sys_in_prim:B01.MeasData.sys_in_snd             1                  
+B01.MeasData.smpl_uam   Ua       Ua        15    %.3f  xxxx             xxxx             B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_unn_snd/100     1                        
+B01.MeasData.smpl_ubm   Ub       Ub        15    %.3f  xxxx             xxxx             B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_unn_snd/100     1                   
+B01.MeasData.smpl_ucm   Uc       Uc        15    %.3f  xxxx             xxxx             B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_unn_snd/100     1                  
+B01.MeasData.smpl_usglm   3U0外接  3U0外接    15    %.3f  xxxx             xxxx             B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_unn_snd/100     1                
+B01.MeasData.amp_iam   Ia        Ia       15    %.3f xxxx             xxxx             B01.MeasData.sys_in_prim:B01.MeasData.sys_in_snd             1                  
+B01.MeasData.amp_ibm   Ib        Ib       15    %.3f xxxx             xxxx             B01.MeasData.sys_in_prim:B01.MeasData.sys_in_snd             1                  
+B01.MeasData.amp_icm   Ic        Ic       15    %.3f xxxx             xxxx             B01.MeasData.sys_in_prim:B01.MeasData.sys_in_snd             1                  
+B01.MeasData.amp_3i0m   3I0       3I0       15    %.3f xxxx             xxxx             B01.MeasData.sys_in_prim:B01.MeasData.sys_in_snd             1    
+B01.MeasData.amp_uam   Ua        Ua       15    %.3f  xxxx             xxxx             B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_unn_snd/100     1                     
+B01.MeasData.amp_ubm   Ub        Ub       15    %.3f  xxxx             xxxx             B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_unn_snd/100     1                     
+B01.MeasData.amp_ucm   Uc        Uc            15    %.3f  xxxx             xxxx             B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_unn_snd/100     1                 
+B01.MeasData.amp_usglm   3U0外接  3U0外接       15    %.3f  xxxx             xxxx             B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_unn_snd/100     1                   
+B01.MeasData.amp_3u0m   3U0_Cal 3U0_Cal       15    %.3f  xxxx             xxxx             B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_unn_snd/100     1                  
+B01.MeasData.amp_uabm   Uab     Uab        15    %.3f  xxxx             xxxx             B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_unn_snd/100     1                      
+B01.MeasData.amp_ubcm   Ubc     Ubc        15    %.3f  xxxx             xxxx             B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_unn_snd/100     1                      
+B01.MeasData.amp_ucam   Uca     Uca        15    %.3f  xxxx             xxxx             B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_unn_snd/100     1                      
+B01.MeasData.pa   Pa          Pa         15    %.3f  xxxx             xxxx           B01.MeasData.sys_in_prim*B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_in_snd*B01.MeasData.sys_unn_snd/100            1             
+B01.MeasData.pb   Pb          Pb         15    %.3f  xxxx             xxxx           B01.MeasData.sys_in_prim*B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_in_snd*B01.MeasData.sys_unn_snd/100            1             
+B01.MeasData.pc   Pc          Pc         15    %.3f  xxxx             xxxx           B01.MeasData.sys_in_prim*B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_in_snd*B01.MeasData.sys_unn_snd/100            1             
+B01.MeasData.qa   Qa          Qa         15    %.3f  xxxx             xxxx           B01.MeasData.sys_in_prim*B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_in_snd*B01.MeasData.sys_unn_snd/100            1             
+B01.MeasData.qb   Qb          Qb         15    %.3f  xxxx             xxxx           B01.MeasData.sys_in_prim*B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_in_snd*B01.MeasData.sys_unn_snd/100            1             
+B01.MeasData.qc   Qc          Qc         15    %.3f  xxxx             xxxx           B01.MeasData.sys_in_prim*B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_in_snd*B01.MeasData.sys_unn_snd/100            1             
+B01.MeasData.p   P          P         15    %.3f  xxxx             xxxx           B01.MeasData.sys_in_prim*B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_in_snd*B01.MeasData.sys_unn_snd/100            1             
+B01.MeasData.q   Q          Q         15    %.3f  xxxx             xxxx           B01.MeasData.sys_in_prim*B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_in_snd*B01.MeasData.sys_unn_snd/100            1             
+B01.MeasData.cos   cos         cos      15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.MeasData.freq_bus   F_Bus    F_Bus     15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.MeasData.freq_sgl   F_Line   F_Line     15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.MeasData.psum_pos   psum_pos  psum_pos  15    %.3f  xxxx             xxxx           B01.MeasData.sys_in_prim*B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_in_snd*B01.MeasData.sys_unn_snd/100            1             
+B01.MeasData.qsum_pos   qsum_pos  qsum_pos  15    %.3f  xxxx             xxxx           B01.MeasData.sys_in_prim*B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_in_snd*B01.MeasData.sys_unn_snd/100            1             
+B01.MeasData.psum_neg   psum_neg  psum_neg  15    %.3f  xxxx             xxxx           B01.MeasData.sys_in_prim*B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_in_snd*B01.MeasData.sys_unn_snd/100            1             
+B01.MeasData.qsum_neg   qsum_neg  qsum_neg  15    %.3f  xxxx             xxxx           B01.MeasData.sys_in_prim*B01.MeasData.sys_unn_prim/100:B01.MeasData.sys_in_snd*B01.MeasData.sys_unn_snd/100            1             
+B01.MeasData.uaia_phase   Ang(Ua-Iam)   Ang(Ua-Iam)  15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.MeasData.iaib_phase   Ang(Iam-Ibm)  Ang(Iam-Ibm)  15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.MeasData.ibic_phase   Ang(Ibm-Icm)  Ang(Ibm-Icm)  15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.MeasData.icia_phase   Ang(Icm-Iam)  Ang(Icm-Iam)  15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.MeasData.uabia_phase    Ang(Uab-Iam)   Ang(Uab-Iam)  15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.MeasData.uabubc_phase   Ang(Uab-Ubc)   Ang(Uab-Ubc)  15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.MeasData.ubcuca_phase   Ang(Ubc-Uca)   Ang(Ubc-Uca)  15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.MeasData.ucauab_phase   Ang(Uca-Uab)   Ang(Uca-Uab)  15    %.3f    xxxx    xxxx    xxxx     xxxx
+B01.BOModule.setswit_testbo_signal      测试功能投入                      setswit_testbo_signal                    15       %d     0       1       xxxx    xxxx
+B01.BOModule.setswit_xj_en_signal      开出保持投入                      setswit_xj_en_signal                    15       %d     0       1       xxxx    xxxx
+B01.GVIO01.vio1                        遥控合闸                      B05.BO_01                    15      %d     0       1       xxxx    xxxx
+B01.GVIO01.vio2                        遥控分闸                     B05.BO_02                    15      %d     0       1       xxxx    xxxx
+B01.GVIO01.vio3                        合闸                      B05.BO_03                    15      %d     0       1       xxxx    xxxx
+B01.GVIO01.vio4                        分闸                      B05.BO_04                    15      %d     0       1       xxxx    xxxx
+B01.GVIO01.vio5                        开出5                      B05.BO_05                    15      %d     0       1       xxxx    xxxx
+B01.GVIO01.vio6                        开出6                     B05.BO_06                    15      %d     0       1       xxxx    xxxx
+B01.GVIO01.vio7                        开出7                      B05.BO_07                    15      %d     0       1       xxxx    xxxx
+B01.GVIO01.vio8                        开出8                      B05.BO_08                    15      %d     0       1       xxxx    xxxx
+B01.GVIO01.vio9                        开出9                      B05.BO_09                    15      %d     0       1       xxxx    xxxx
+B01.GVIO01.vio10                        开出10                     B05.BO_10                    15      %d     0       1       xxxx    xxxx
+B01.GVIO01.vio11                        开出11                      B05.BO_11                    15      %d     0       1       xxxx    xxxx
+B01.CTRL01.flg_opn                遥控分闸                      Ctrl1.Opn                    15       %1d     0       1       xxxx    xxxx
+B01.CTRL01.flg_cls                遥控合闸                      Ctrl1.Cls                    15       %1d     0       1       xxxx    xxxx
+B01.DigitalOrder01                    遥控1                             Ctrl1                       xxxx    xxxx    xxxx    xxxx    xxxx    xxxx
+B01.Lcd.comm_test_enter               通信传动报警                   Alm_CommTest                 15      %d      xxxx    xxxx    xxxx    xxxx
+B01.Lcd.rec_manual_trig_flag          手动触发录波                   TrigDFR_Man                  15      %d      xxxx    xxxx    xxxx    xxxx
+B01.Lcd.section_error                 定值区不一致                   Alm_BI_SettingGrp            0       %d      xxxx    xxxx    xxxx    xxxx
+B01.MACRO_SECTION                     定值区号                       Active_Grp                   15      %d      1       30-OVERSEA*20   1       1
+B01.signal_reset                      信号复归                       Signal_Reset                 15      %d      xxxx    xxxx    xxxx    xxxx
+B01.slave_system_bs                        装置闭锁                       Fail_Device                             15      %d      xxxx    xxxx    xxxx    xxxx
+B01.slave_system_bj                        装置报警                       Alm_Device                              15      %d      xxxx    xxxx    xxxx    xxxx
+B01.master.main_version                    程序版本                       Main_version                            15      xxxx    xxxx    xxxx    xxxx    xxxx
+B01.master.prog_crc                        程序校验码                     Prog_crc                                15      xxxx    xxxx    xxxx    xxxx    xxxx
+B01.master.prog_date_time                  程序形成时间                   Prog_date_time                          15      xxxx    xxxx    xxxx    xxxx    xxxx
+B01.master.manager_no                      管理序号                       Manager_no                              15      xxxx    xxxx    xxxx    xxxx    xxxx
+B01.master.hmi_version                     管理程序版本                   Hmi_version                             15      xxxx    xxxx    xxxx    xxxx    xxxx
+B01.master.hmi_crc                         管理程序校验码                 Hmi_crc                                 15      xxxx    xxxx    xxxx    xxxx    xxxx
+B01.master.hmi_date_time                   管理程序时间                   Hmi_date_time                           15      xxxx    xxxx    xxxx    xxxx    xxxx
+B01.master.instan_name                     实例名称                       Instan_name                             15      xxxx    xxxx    xxxx    xxxx    xxxx
+B01.master.config_version                  配置文件版本                   Config_version                          15      xxxx    xxxx    xxxx    xxxx    xxxx
+B01.master.config_date_time                配置文件时间                   Config_date_time                        15      xxxx    xxxx    xxxx    xxxx    xxxx
+B01.master.board_config_error              板卡配置错误                   Fail_BoardConfig                        15      %d      xxxx    xxxx    xxxx    xxxx
+B01.master.setting_error                   定值校验出错                   Alm_Settings_MON                        15      %d      xxxx    xxxx    xxxx    xxxx
+B01.master.setting_need_confirm            定值项变化告警                 Fail_SettingItem_Chgd                   15      %d      xxxx    xxxx    xxxx    xxxx
+B01.master.setting_modified                定值修改                       Settings_Chgd                           15      %d      xxxx    xxxx    xxxx    xxxx
+B01.master.setting_group_changed           定值区切换                     ActiveGrp_Chgd                          15      %d      xxxx    xxxx    xxxx    xxxx
+B01.master.child_process_exit              进程退出                       Process_Exit                            15      %d      xxxx    xxxx    xxxx    xxxx
+B01.master.mot_info                   MOT信息                        Ordering_Code                15      %s      xxxx    xxxx    xxxx    xxxx
+B01.master.user_def_main              用户信息                       User_Info                    15      %s      xxxx    xxxx    xxxx    xxxx
+B01.Wave.wave_cleared                 清除波形                       Waveform_Cleared             15      %d      xxxx    xxxx    xxxx    xxxx
+B01.Wave.BI_trigger_DFR                    开入触发录波                   TrigDFR_BI                              15      %d      xxxx    xxxx    xxxx    xxxx
+B01.Event.setting_out_of_range        定值超范围                     Fail_Setting_OvRange         15      %d      xxxx    xxxx    xxxx    xxxx
+B01.Event.event_rpt_cleared                清除报文                       Report_Cleared                          15      %d      xxxx    xxxx    xxxx    xxxx
+B01.Event.event_restarted                  装置复位                       Reboot                                  15      %d      xxxx    xxxx    xxxx    xxxx
+B01.SyncTime.pps_error                对时异常                       Alm_TimeSyn                  15      %d      xxxx    xxxx    xxxx    xxxx
+B01.Lcd.rec_manual_trig_flag               手动触发录波                   TrigDFR_Man                             15      %d      xxxx    xxxx    xxxx    xxxx
+B01.Iec103.telectrl_wave_trigger           远方触发录波                   TrigDFR_Rmt                             15      %d      xxxx    xxxx    xxxx    xxxx
+B01.Iec61850.remote_modify_set                    远方修改定值软压板                           Link_RmtChgSetting                       15+OVERSEA*17   %d      xxxx    xxxx    xxxx    xxxx
+B01.Iec61850.remote_control_goose                 远方投退压板软压板                           Link_RmtCtrlLink                         15+OVERSEA*17   %d      xxxx    xxxx    xxxx    xxxx
+B01.Iec61850.remote_control_setno                 远方切换定值区软压板                         Link_RmtChgGrp                           15+OVERSEA*17   %d      xxxx    xxxx    xxxx    xxxx
+B01.Iec61850.stationCRC                           全站过程层虚端子配置CRC                      SAS_Pin_Crc                              15   %08X    xxxx    xxxx    xxxx    xxxx
+B01.Iec61850.cid_cfg_err_flag                     CID文件错误                                  Alm_Err_CidCheck                         15      %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.bjj_sum                                 GOOSE总告警                                  GAlm_Overall                             15      %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.strap_cfg_err                           GOOSE配置文件出错                            GAlm_CfgFile                             15      %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.link_down_a_0                           B01_goose_link0GOOSE接收A网断链        负控远控A@.GAlm_ADisc         15      %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.link_down_b_0                           B01_goose_link0GOOSE接收B网断链         负控远控A@.GAlm_BDisc        15      %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.goose_cfg_err_0                         B01_goose_link0GOOSE接收与发送不匹配   负控远控A@.GAlm_Cfg           15      %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.link_down_a_1                           B01_goose_link1GOOSE接收A网断链        负控远控B@.GAlm_ADisc         15      %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.link_down_b_1                           B01_goose_link1GOOSE接收B网断链        负控远控B@.GAlm_BDisc         15      %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.goose_cfg_err_1                         B01_goose_link1GOOSE接收与发送不匹配   负控远控B@.GAlm_Cfg           15      %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.link_down_a_2                           B01_goose_link2CGOOSE接收A网断链        负控远控C@.GAlm_ADisc         15      %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.link_down_b_2                           B01_goose_link2GOOSE接收B网断链        负控远控C@.GAlm_BDisc         15      %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.goose_cfg_err_2                         B01_goose_link2GOOSE接收与发送不匹配   负控远控C@.GAlm_Cfg           15      %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.link_down_a_3                           B01_goose_link3GOOSE接收A网断链        负控远控D@.GAlm_ADisc         15      %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.link_down_b_3                           B01_goose_link3GOOSE接收B网断链        负控远控D@.GAlm_BDisc         15      %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.goose_cfg_err_3                         B01_goose_link3GOOSE接收与发送不匹配   负控远控D@.GAlm_Cfg           15      %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.link_down_a_4                           B01_goose_link4GOOSE接收A网断链        B01_goose_link4@.GAlm_ADisc         0      %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.link_down_b_4                           B01_goose_link4GOOSE接收B网断链        B01_goose_link4@.GAlm_BDisc         0      %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.goose_cfg_err_4                         B01_goose_link4GOOSE接收与发送不匹配   B01_goose_link4@.GAlm_Cfg           0      %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.rx_ena_0                                B01_goose_link0GOOSE接收软压板         负控远控A@.GLink_Recv         15       %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.rx_ena_1                                B01_goose_link1GOOSE接收软压板         负控远控B@.GLink_Recv         15       %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.rx_ena_2                                B01_goose_link2GOOSE接收软压板         负控远控C@.GLink_Recv         15       %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.rx_ena_3                                B01_goose_link3GOOSE接收软压板         负控远控D@.GLink_Recv         15       %d      xxxx    xxxx    xxxx    xxxx
+B01.goose.rx_ena_4                                B01_goose_link4GOOSE接收软压板         B01_goose_link4@.GLink_Recv         0       %d      xxxx    xxxx    xxxx    xxxx
+B01.BOModule.test_bo_enable         	             开出测试使能                         BOModule.test_bo_enable                          15      %d      xxxx    xxxx    xxxx    xxxx
+B01.BOModule.flg_txj         	                     跳闸中央信号                         BOModule.flg_txj                          15      %d      xxxx    xxxx    xxxx    xxxx
+B01.BOModule.flg_hxj         	                     合闸中央信号                         BOModule.flg_hxj                          15      %d      xxxx    xxxx    xxxx    xxxx
+B01.BOModule.flg_tj_signal         	               跳闸信号继电器                         BOModule.flg_txj                          15      %d      xxxx    xxxx    xxxx    xxxx
+B01.BOModule.flg_hj_signal         	               跳闸信号继电器                         BOModule.flg_hxj                          15      %d      xxxx    xxxx    xxxx    xxxx
+B01.BOModule.test_bo         	                     开出传动报警                         BOModule.test_bo                          15      %d      xxxx    xxxx    xxxx    xxxx
+B01.BOModule.test_meas         	                   遥测传动报警                         BOModule.test_meas                          15      %d      xxxx    xxxx    xxxx    xxxx
+B01.PickUp.flg_qd         	                       装置启动                             PickUp.flg_qd                          15      %d      xxxx    xxxx    xxxx    xxxx
+B01.PickUp.flg_dsp_qd         	                   装置启动                             PickUp.flg_dsp_qd                          15      %d      xxxx    xxxx    xxxx    xxxx
+B01.RunOk.flg_relay_bs         	                   装置闭锁                             RunOk.flg_relay_bs                          0      %d      xxxx    xxxx    xxxx    xxxx
+B01.RunOk.flg_relay_bj         	                   装置报警                             RunOk.flg_relay_bj                          0      %d      xxxx    xxxx    xxxx    xxxx
+B01.RunOk.flg_relay_bj_led         	               装置报警DSP                             RunOk.flg_relay_bj_led                          15      %d      xxxx    xxxx    xxxx    xxxx
+B01.RunOk.flg_running         	                   装置运行                             RunOk.flg_running                          15      %d      xxxx    xxxx    xxxx    xxxx
+B01.RunOk.flg_running_ok         	                 装置运行正常                             RunOk.flg_running_ok                          15      %d      xxxx    xxxx    xxxx    xxxx
+B01.SelfCheck.flg_bs_upgrade_trig                   装置闭锁触发                        SelfCheck.flg_bs_upgrade_trig            15      %d      xxxx    xxxx    xxxx    xxxx
+B01.SelfCheck.flg_smpl_upgrade_trig                  采样异常触发                        SelfCheck.flg_smpl_upgrade_trig            15      %d      xxxx    xxxx    xxxx    xxxx
+B01.SelfCheck.flg_set_err                           DSP定值异常                        SelfCheck.flg_set_err            15      %d      xxxx    xxxx    xxxx    xxxx
+B01.SelfCheck.flg_ram_err                         DSPram异常                        SelfCheck.flg_ram_err            15      %d      xxxx    xxxx    xxxx    xxxx
+B01.SelfCheck.app_bj_value                           dsp装置报警                        SelfCheck.app_bj_value            15      %d      xxxx    xxxx    xxxx    xxxx
+B01.SelfCheck.app_bs_value                         dsp装置闭锁                        SelfCheck.app_bs_value            15      %d      xxxx    xxxx    xxxx    xxxx
+B01.BISmpl.bi_soe01                        备用开入1               BISmpl.bi_in01                     15   %d      xxxx    xxxx    xxxx    xxxx
+B01.BISmpl.bi_soe02                        备用开入2               BISmpl.bi_in02                     15   %d      xxxx    xxxx    xxxx    xxxx
+B01.BISmpl.bi_soe03                        备用开入3               BISmpl.bi_in03                     15   %d      xxxx    xxxx    xxxx    xxxx
+B01.BISmpl.bi_soe04                        备用开入4               BISmpl.bi_in04                     15   %d      xxxx    xxxx    xxxx    xxxx
+B01.BISmpl.bi_soe05                        备用开入5               BISmpl.bi_in05                     15   %d      xxxx    xxxx    xxxx    xxxx
+B01.BISmpl.bi_soe06                        TWJ               BISmpl.bi_in06                     15   %d      xxxx    xxxx    xxxx    xxxx
+B01.BISmpl.bi_soe07                        HWJ               BISmpl.bi_in07                     15   %d      xxxx    xxxx    xxxx    xxxx
+B01.BISmpl.bi_soe08                        弹簧未储能              BISmpl.bi_in08                     15   %d      xxxx    xxxx    xxxx    xxxx
+B01.BISmpl.bi_soe09                        投远方              BISmpl.bi_in09                     15   %d      xxxx    xxxx    xxxx    xxxx
+B01.BISmpl.bi_soe10                        闭锁重合闸              BISmpl.bi_in10                     15   %d      xxxx    xxxx    xxxx    xxxx
+B01.BISmpl.bi_soe11                        信号复归               BISmpl.bi_in11                     15   %d      xxxx    xxxx    xxxx    xxxx
+B01.BISmpl.bi_soe12                        开入7               BISmpl.bi_in12                     15   %d      xxxx    xxxx    xxxx    xxxx
+B01.BISmpl.bi_soe13                        开入8               BISmpl.bi_in13                     15   %d      xxxx    xxxx    xxxx    xxxx
+B01.BISmpl.bi_soe14                        开入9               BISmpl.bi_in14                     15   %d      xxxx    xxxx    xxxx    xxxx
+B01.BISmpl.bi_soe15                        开入10               BISmpl.bi_in15                     15   %d      xxxx    xxxx    xxxx    xxxx
+B01.BISmpl.bi_soe16                        开入11              BISmpl.bi_in16                     0   %d      xxxx    xxxx    xxxx    xxxx
+B01.BISmpl.bi_soe17                        开入12               BISmpl.bi_in17                     0   %d      xxxx    xxxx    xxxx    xxxx
+B01.General.no_new_point_ext           no_new_point        no_new_point   15  %d    xxxx    xxxx    xxxx     xxxx
+
+
+
+[PARAMETER-GROUP NUM=9 CURRENT-SECTION=1]
+[REFTABLE-PARAMETER NUM=52 MULTI-SET= 0 xxxx xxxx ]
+B01.Event.trip_refer_table B01.Lcd.trip_refer_table B01.Iec103.trip_refer_table B01.Data60870.trip_refer_table B01.Modbus.trip_refer_table  B01.Wave.trip_refer_table B01.Iec61850.trip_refer_table   = 
+  B01.Lcd.rec_manual_trig_flag:90:1:0;\
+  B01.Iec103.telectrl_wave_trigger:90:2:0;\
+  B01.Wave.BI_trigger_DFR:90:3:0;\
+  B01.SelfCheck.flg_bs_upgrade_trig:90:4:0;\
+  B01.SelfCheck.flg_smpl_upgrade_trig:90:5:0;\
+  B01.PickUp.flg_dsp_qd:90:6:0;\
+  B01.LogicFuncs.flg_trip_out:178:120:0;\
+	B01.phOC01.op_oc_soe:178:120:0;\
+	B01.phOC02.op_oc_soe:178:120:0;\
+	B01.phOC03.op_oc_soe:178:120:0;\
+	B01.ARLogic.op_ar_soe:178:120:0;\
+	B01.ROC01.op_oc_soe:178:120:0;\
+	B01.ROC02.op_oc_soe:178:120:0;\
+	B01.SotfPHOC.op_sotf_oc_soe:178:120:0;\
+	B01.SotfROC.op_sotf_oc_soe:178:120:0;\
+	B01.CalcSPeth.op_speth_trip_soe:178:120:0
+
+
+
+  
+
+
+
+  
+B01.Event.selfsuperv_refer_table B01.Lcd.selfsuperv_refer_table B01.Iec103.selfsuperv_refer_table B01.Modbus.selfsuperv_refer_table  B01.Iec61850.selfsuperv_refer_table = 
+  B01.slave_system_bj:11:1;\
+  B01.slave_system_bs:11:2;\
+  B01.SelfCheck.app_bj_value:11:3;\
+  B01.SelfCheck.app_bs_value:11:4;\ 
+  B01.Lcd.comm_test_enter:11:5;\
+  B01.SyncTime.pps_error:11:6;\
+  B01.Iec61850.cid_cfg_err_flag:11:7;\
+  B01.Event.setting_out_of_range:11:8;\
+  B01.master.board_config_error:11:9;\
+  B01.master.setting_error:11:10;\
+  B01.master.setting_need_confirm:11:11;\
+  B01.Lcd.section_error:11:12;\
+  B01.LogicFuncs.alarm_bv:11:12;\
+   B01.LogicFuncs.ov_alarm_ov:11:12;\
+  B01.LogicFuncs.rov_alarm_ov:11:12;\
+ 	B01.PickUp.flg_qd24_bj:180:6:0;\
+	B01.CTFail.alm_ctdx:180:15:0;\
+	B01.ISForm.alarm_twj:180:13:0;\
+	B01.ISForm.alarm_thwj:180:18:0;\
+	B01.ISForm.alarm_spring:180:18:0;\
+	B01.ISForm.alarm_cjj:180:18:0;\
+	B01.LogicFuncs.alm_ptdx:180:14:0;\
+	B01.ETHAlarm.alarm_ov:180:19:0;\
+	B01.CalcFV.alarm_freq:180:20:0;\
+	B01.ARLogic.flg_usyn_abn:100:121:0;\
+	//B01.OverLoad.op_ol2:100:121:0;\			
+  B01.BOModule.test_bo:11:30;\	
+  B01.CalcSPeth.op_speth_alm:100:121:0
+
+ 
+  
+B01.Event.binchg_refer_table B01.Lcd.binchg_refer_table B01.Data60870.soe_refer_table B01.Iec103.binchg_refer_table B01.Modbus.binchg_refer_table  B01.Iec61850.binchg_refer_table   = 
+		B01.BISmpl.bi_soe06:12:33:1;\  
+		B01.BISmpl.bi_soe07:12:34:1;\  
+		B01.BISmpl.bi_soe08:12:35:1;\ 
+		B01.BISmpl.bi_soe09:12:36:1;\  
+		B01.BISmpl.bi_soe10:12:37:1;\  
+		B01.BISmpl.bi_soe11:12:38:1;\
+		B01.BISmpl.bi_soe12:12:38:1;\
+		B01.BISmpl.bi_soe13:12:38:1;\
+		B01.TripLogic.flg_trip_out_ck:12:7:1;\
+		B01.phOC01.op_oc:12:9:1;\
+		B01.phOC02.op_oc:12:10:1;\
+		B01.phOC03.op_oc:12:11:1;\
+		B01.ROC01.op_oc:12:13:1;\
+		B01.ROC02.op_oc:12:14:1;\
+		B01.TripLogic.fault_a:12:14:1;\
+		B01.TripLogic.fault_b:12:14:1;\
+		B01.TripLogic.fault_c:12:14:1;\
+		B01.LogicFuncs.xdljd:12:14:1;\
+		B01.ARLogic.op_ar:12:15:1;\
+		B01.LogicFuncs.hjsdz:12:16:1;\
+    B01.OVAlarm.alarm_ov:11:12:1;\
+		B01.BVAlarm.alarm_bv:11:12:1;\
+		B01.ROVAlarm.alarm_ov:11:12:1;\
+		B01.PTFail.alm_ptdx:11:12:1
+
+   
+  
+
+  
+
+B01.Event.run_refer_table B01.Lcd.run_refer_table B01.Iec103.run_refer_table  = 
+  B01.Event.event_rpt_cleared;\
+  B01.Wave.wave_cleared;\
+  B01.Event.event_restarted;\
+  B01.master.setting_modified;\
+  B01.master.setting_group_changed;\
+  B01.master.child_process_exit;\
+  B01.signal_reset
+
+B01.Lcd.Contact_Inputs_refer_table =  
+		B01.BISmpl.bi_soe06;\
+		B01.BISmpl.bi_soe07;\
+		B01.BISmpl.bi_soe08;\   
+		B01.BISmpl.bi_soe09;\  
+		B01.BISmpl.bi_soe10;\  
+		B01.BISmpl.bi_soe11;\  
+		B01.BISmpl.bi_soe12;\  
+		B01.BISmpl.bi_soe13;\  
+		B01.BISmpl.bi_soe14;\
+		B01.BISmpl.bi_soe15;\
+		B01.BISmpl.bi_soe16;\   
+   	B01.BISmpl.bi_soe17;\  
+		B01.ARLogic.flg_chcd
+ 
+ 
+
+B01.Lcd.GOOSE_Inputs_refer_table = ;
+
+
+B01.Lcd.Measurements2_refer_table = 
+B01.MeasData.amp_iam;\
+B01.MeasData.amp_ibm;\
+B01.MeasData.amp_icm;\
+B01.MeasData.amp_3i0m;\
+B01.MeasData.amp_uam;\
+B01.MeasData.amp_ubm;\
+B01.MeasData.amp_ucm;\
+//B01.MeasData.amp_usglm;\
+B01.MeasData.amp_3u0m;\
+B01.MeasData.amp_uabm;\
+B01.MeasData.amp_ubcm;\
+B01.MeasData.amp_ucam;\
+B01.MeasData.p;\
+B01.MeasData.q;\
+B01.MeasData.cos;\
+B01.MeasData.freq_bus;\
+B01.MeasData.uaia_phase;\
+B01.MeasData.iaib_phase;\
+B01.MeasData.ibic_phase;\
+B01.MeasData.icia_phase;\
+  B01.MeasData.psum_pos;\
+  B01.MeasData.qsum_pos;\
+  B01.MeasData.psum_neg;\
+  B01.MeasData.qsum_neg
+
+
+B01.Lcd.Prot_BI_refer_table = 
+B01.ARLogic.cnt_op_ar_day;\
+B01.ARLogic.cnt_op_ar_total;\
+//B01.ARLogic.cnt_op_ar_succ_day;\
+//B01.ARLogic.cnt_op_ar_succ_total;\
+B01.TripLogic.cnt_trip_day;\
+B01.TripLogic.cnt_trip_total
+//B01.TripLogic.cnt_trip_succ_day;\
+//B01.TripLogic.cnt_trip_succ_total
+
+
+
+
+
+
+  
+  B01.Lcd.Contact_Outputs_refer_table = 
+  B01.GVIO01.vio1;\
+  B01.GVIO01.vio2;\
+  B01.GVIO01.vio3;\
+  B01.GVIO01.vio4;\
+  B01.GVIO01.vio5;\
+  B01.GVIO01.vio6;\
+  B01.GVIO01.vio7;\
+  B01.GVIO01.vio8;\
+  B01.GVIO01.vio9;\
+  B01.GVIO01.vio10;\
+  B01.GVIO01.vio11
+  
+  
+
+  
+
+B01.Lcd.GOOSE_Outputs_refer_table = ;
+  
+
+B01.Lcd.Prot_Superv_refer_table =
+  B01.slave_system_bj;\
+  B01.slave_system_bs;\
+  B01.SelfCheck.app_bj_value;\
+  B01.SelfCheck.app_bs_value;\ 
+  B01.Lcd.comm_test_enter;\
+  B01.SyncTime.pps_error;\
+  B01.Iec61850.cid_cfg_err_flag;\
+  B01.Event.setting_out_of_range;\
+  B01.master.board_config_error;\
+  B01.master.setting_error;\
+  B01.master.setting_need_confirm;\
+  B01.Lcd.section_error;\
+  B01.BVAlarm.alarm_bv;\
+  B01.ROVAlarm.alarm_ov;\
+  B01.OVAlarm.alarm_ov;\
+ 	B01.PickUp.flg_qd24_bj;\
+	B01.CTFail.alm_ctdx;\
+	B01.ISForm.alarm_twj;\
+	B01.ISForm.alarm_thwj;\
+	B01.ISForm.alarm_spring;\
+	B01.ISForm.alarm_cjj;\
+	B01.PTFail.alm_ptdx;\
+	B01.ETHAlarm.alarm_ov;\
+	B01.CalcFV.alarm_freq;\
+	//B01.ARLogic.flg_usyn_abn;\
+	//B01.OverLoad.op_ol2;\			
+  B01.BOModule.test_bo;\	
+  B01.CalcSPeth.op_speth_alm
+
+  
+
+B01.Lcd.GOOSE_Superv_refer_table =  ;
+
+  
+B01.Data60870.st_refer_table =        
+		B01.BISmpl.bi_soe06;\  
+		B01.BISmpl.bi_soe07;\  
+		B01.BISmpl.bi_soe08;\ 
+		B01.BISmpl.bi_soe09;\  
+		B01.BISmpl.bi_soe10;\  
+		B01.BISmpl.bi_soe11;\
+		B01.BISmpl.bi_soe12;\
+		B01.BISmpl.bi_soe13;\
+		B01.TripLogic.flg_trip_out_ck;\
+		B01.phOC01.op_oc;\
+		B01.phOC02.op_oc;\
+		B01.phOC03.op_oc;\
+		B01.ROC01.op_oc;\
+		B01.ROC02.op_oc;\
+		B01.TripLogic.fault_a;\
+		B01.TripLogic.fault_b;\
+		B01.TripLogic.fault_c;\
+		B01.LogicFuncs.xdljd;\
+		B01.ARLogic.op_ar;\
+		B01.LogicFuncs.hjsdz;\
+		B01.OVAlarm.alarm_ov;\
+		B01.BVAlarm.alarm_bv;\
+		B01.ROVAlarm.alarm_ov;\
+		B01.PTFail.alm_ptdx
+	
+B01.Data60870.mx_refer_table =  	
+B01.MeasData.amp_uam;\
+B01.MeasData.amp_ubm;\
+B01.MeasData.amp_ucm;\
+B01.MeasData.amp_usglm;\
+B01.Cur.fourier_a_ia;\
+B01.Cur.fourier_a_ib;\
+B01.Cur.fourier_a_ic;\
+B01.CurSgl.fourier_a_abs_i;\
+B01.MeasData.p;\
+B01.MeasData.q;\
+B01.MeasData.cos;\
+B01.MeasData.freq_bus	
+
+
+B01.Data60870.ener_refer_table = ;
+
+
+
+  
+B01.Iec103.analog_title_refer_table   =
+保护测量:Measurements1:32;\
+测控测量:Measurements2:23
+
+B01.Data60870.mx_refer_table =
+B01.MeasData.amp_uam;\
+B01.MeasData.amp_ubm;\
+B01.MeasData.amp_ucm;\
+B01.MeasData.amp_usglm;\
+B01.Cur.fourier_a_ia;\
+B01.Cur.fourier_a_ib;\
+B01.Cur.fourier_a_ic;\
+B01.CurSgl.fourier_a_abs_i;\
+B01.MeasData.p;\
+B01.MeasData.q;\
+B01.MeasData.cos;\
+B01.MeasData.freq_bus
+
+B01.Iec103.analog_refer_table   = 
+B01.Lcd.Measurements1_refer_table+\
+B01.Lcd.Measurements2_refer_table
+
+B01.Modbus.analog_title_refer_table  =
+测量:Measurements3:12
+
+ B01.Modbus.analog_refer_table = 
+B01.MeasData.amp_uam;\
+B01.MeasData.amp_ubm;\
+B01.MeasData.amp_ucm;\
+B01.MeasData.amp_usglm;\
+B01.Cur.fourier_a_ia;\
+B01.Cur.fourier_a_ib;\
+B01.Cur.fourier_a_ic;\
+B01.CurSgl.fourier_a_abs_i;\
+B01.MeasData.p;\
+B01.MeasData.q;\
+B01.MeasData.cos;\
+B01.MeasData.freq_bus
+
+B01.Lcd.Measurements1_refer_table =
+B01.Vol.fourier_ua;\
+B01.Vol.fourier_ub;\
+B01.Vol.fourier_uc;\
+B01.Vol.fourier_uab;\
+B01.Vol.fourier_ubc;\
+B01.Vol.fourier_uca;\
+B01.Vol.fourier_3u0;\
+B01.VolSgl.fourier_u;\
+B01.Vol.fourier_u1;\
+B01.Vol.fourier_u2;\
+B01.Cur.fourier_a_ia;\
+B01.Cur.fourier_a_ib;\
+B01.Cur.fourier_a_ic;\
+B01.Cur.fourier_ia_2;\
+B01.Cur.fourier_ib_2;\
+B01.Cur.fourier_ic_2;\
+B01.Cur.fourier_a_3i0;\
+B01.CurSgl.fourier_a_abs_i;\
+B01.CalcFV.freq;\
+B01.GetAngle.angle_array01;\
+B01.GetAngle.angle_array02;\
+B01.GetAngle.angle_array03;\
+B01.GetAngle.angle_array04;\
+B01.GetAngle.angle_array05;\
+B01.GetAngle.angle_array06;\
+B01.GetAngle.angle_array07;\
+B01.GetAngle.angle_array08;\
+B01.GetAngle.angle_array09;\
+B01.GetAngle.angle_array10;\
+B01.GetAngle.angle_array11;\
+B01.GetAngle.angle_array12;\
+B01.GetAngle.angle_array13
+
+
+
+B01.Lcd.GOOSE_Comm_Counter_refer_table =  ;
+
+
+
+B01.Iec103.teleregulate_refer_table  =  ;
+B01.Lcd.yk_refer_table B01.Modbus.yk_refer_table B01.Data60870.co_refer_table B01.Iec61850.yk_refer_table   =  
+B01.DigitalOrder01:0:0
+
+B01.Iec103.telemeter_refer_table B01.Lcd.telemeter_refer_table B01.Iec61850.telemeter_refer_table   = 
+B01.MeasData.amp_uam;\
+B01.MeasData.amp_ubm;\
+B01.MeasData.amp_ucm;\
+B01.MeasData.amp_usglm;\
+B01.MeasData.amp_iam;\
+B01.MeasData.amp_ibm;\
+B01.MeasData.amp_icm;\
+B01.CurSgl.fourier_a_abs_i;\
+B01.MeasData.p;\
+B01.MeasData.q;\
+B01.MeasData.cos;\
+B01.MeasData.freq_bus
+
+B01.Iec103.telectrl_refer_table = 
+  B01.Lcd.yk_refer_table+\
+  B01.Iec103.telectrl_wave_trigger
+
+B01.Iec103.telepulse_refer_table = ;
+
+B01.Iec103.telectrl_virtual_link_refer_table =  ;
+  
+B01.Lcd.Function_Links_refer_table =  
+ B01.Iec61850.remote_modify_set;\
+  B01.Iec61850.remote_control_goose;\
+  B01.Iec61850.remote_control_setno
+  
+B01.Lcd.GOOSE_Inputs_Quality_refer_table =  ;
+B01.Lcd.debug_data_refer_table =  ;
+B01.Wave.fault_info_refer_table B01.Iec103.fault_info_refer_table B01.Data60870.fault_info_refer_table B01.Iec61850.fault_info_refer_table B01.Lcd.fault_info_refer_table = 
+B01.TripLogic.fault_ua;\
+B01.TripLogic.fault_ub;\
+B01.TripLogic.fault_uc;\
+B01.TripLogic.fault_u0;\
+B01.TripLogic.fault_ia;\
+B01.TripLogic.fault_ib;\
+B01.TripLogic.fault_ic;\
+B01.TripLogic.fault_i0
+//B01.TripLogic.fault_a;\
+//B01.TripLogic.fault_b;\ 
+//B01.TripLogic.fault_c
+
+
+B01.Wave.wave_triger_var_table = 
+  B01.Wave.BI_trigger_DFR:1;\
+  B01.Lcd.rec_manual_trig_flag:1;\
+  B01.Iec103.telectrl_wave_trigger:1\
+   B01.SelfCheck.flg_bs_upgrade_trig:1;\
+  B01.SelfCheck.flg_smpl_upgrade_trig:1;\
+    B01.General.no_new_point_ext:1;\
+  B01.PickUp.flg_dsp_qd:1
+
+
+
+B01.Iec103.export_title_refer_table =
+出口传动:export:11
+
+  B01.Lcd.export_refer_table B01.Iec103.export_refer_table   = 
+   B01.GVIO01.vio1;\
+  B01.GVIO01.vio2;\
+  B01.GVIO01.vio3;\
+  B01.GVIO01.vio4;\
+  B01.GVIO01.vio5;\
+  B01.GVIO01.vio6;\
+  B01.GVIO01.vio7;\
+  B01.GVIO01.vio8;\
+  B01.GVIO01.vio9;\
+  B01.GVIO01.vio10;\
+  B01.GVIO01.vio11
+  
+
+B01.Wave.wave_inst_user_refer_table B01.Iec103.wave_inst_user_refer_table  = 
+B01.Adc.AI1_rd:0.005:0001;\                           
+B01.Adc.AI3_rd:0.005:0001;\  
+B01.Adc.AI5_rd:0.005:0001;\   
+B01.Adc.AI7_rd:0.005:0001;\  
+B01.Adc.AI9_rd:0.005:0001;\   
+B01.Adc.AI11_rd:0.005:0001;\  
+B01.Adc.AI13_rd:0.005:0001;\   
+B01.Adc.AI15_rd:0.005:0001;\   
+B01.Adc.AI2_rd:0.005:0001;\  
+B01.Adc.AI4_rd:0.005:0001;\   
+B01.Adc.AI6_rd:0.005:0001;\  
+B01.Adc.ptr_rd_adc:0.005:0001;\
+B01.Adc.ptr_wr_adc:0.005:0001;\
+B01.Adc.ptr_delay_adc:0.005:0001;\
+B01.CalcSPeth.amp_dia:0.005:0001;\
+B01.CalcSPeth.amp_dib:0.005:0001;\
+B01.CalcSPeth.amp_dic:0.005:0001;\
+B01.CalcSPeth.amp_d3i0:0.005:0001;\
+B01.CalcSPeth.amp_diab:0.005:0001;\
+B01.CalcSPeth.amp_dibc:0.005:0001;\
+B01.CalcSPeth.amp_dica:0.005:0001;\
+B01.CalcSPeth.amp_data_ia:0.005:0001;\
+B01.CalcSPeth.amp_data_ib:0.005:0001;\
+B01.CalcSPeth.amp_data_ic:0.005:0001;\
+B01.CalcSPeth.smpl_ia_hp:0.005:0001;\
+B01.CalcSPeth.smpl_ib_hp:0.005:0001;\
+B01.CalcSPeth.smpl_ic_hp:0.005:0001;\
+B01.CalcSPeth.smpl_3i0_hp:0.005:0001;\
+B01.CalcSPeth.smpl_3u0_hp:0.005:0001;\
+B01.CalcSPeth.smpl_3du0dt_hp:0.005:0001;\
+B01.CalcSPeth.smp_p0_cal:0.005:0001;\
+B01.CalcSPeth.smp_p0_sum:0.005:0001;\
+B01.CalcSPeth.fourier_3i0:0.005:0001;\
+B01.CalcSPeth.fourier_3u0:0.005:0001;\
+B01.CalcSPeth.amp_d3u0:0.005:0001;\
+B01.CalcSPeth.d3u0_thresh:0.005:0001;\
+B01.CalcSPeth.dit_3u0:0.005:0001;\ 
+B01.CalcSPeth.smpl_ptr_96d:0.005:0001
+//B01.Vol.smpl_ua:0.05:0001;\
+//B01.Vol.smpl_ub:0.05:0001;\
+//B01.Vol.smpl_uc:0.05:0001;\
+//B01.Vol.smpl_3u0:0.05:0001;\
+//B01.VolSgl.smpl_u:0.05:0001;\
+//B01.Cur.smpl_ia:0.05:0001
+//B01.Cur.smpl_ib:0.05:0001;\
+//B01.Cur.smpl_ic:0.05:0001;\
+//B01.Cur.smpl_ic:0.05:0001
+
+
+B01.Wave.wave_amp_user_refer_table =  
+B01.Adc.AI1_rd:0.005:0001;\  
+B01.Adc.AI3_rd:0.005:0001;\  
+B01.Adc.AI5_rd:0.005:0001;\   
+B01.Adc.AI7_rd:0.005:0001;\  
+B01.Adc.AI9_rd:0.005:0001;\   
+B01.Adc.AI11_rd:0.005:0001;\  
+B01.Adc.AI13_rd:0.005:0001;\   
+B01.Adc.AI15_rd:0.005:0001;\   
+B01.Adc.AI2_rd:0.005:0001;\  
+B01.Adc.AI4_rd:0.005:0001;\   
+B01.Adc.AI6_rd:0.005:0001;\   
+B01.Adc.ptr_rd_adc:0.005:0001;\
+B01.Adc.ptr_wr_adc:0.005:0001;\
+B01.Adc.ptr_delay_adc:0.005:0001;\
+B01.CalcSPeth.amp_dia:0.005:0001;\
+B01.CalcSPeth.amp_dib:0.005:0001;\
+B01.CalcSPeth.amp_dic:0.005:0001;\
+B01.CalcSPeth.amp_d3i0:0.005:0001;\
+B01.CalcSPeth.amp_diab:0.005:0001;\
+B01.CalcSPeth.amp_dibc:0.005:0001;\
+B01.CalcSPeth.amp_dica:0.005:0001;\
+B01.CalcSPeth.amp_data_ia:0.005:0001;\
+B01.CalcSPeth.amp_data_ib:0.005:0001;\
+B01.CalcSPeth.amp_data_ic:0.005:0001;\
+B01.CalcSPeth.smpl_ia_hp:0.005:0001;\
+B01.CalcSPeth.smpl_ib_hp:0.005:0001;\
+B01.CalcSPeth.smpl_ic_hp:0.005:0001;\
+B01.CalcSPeth.smpl_3i0_hp:0.005:0001;\
+B01.CalcSPeth.smpl_3u0_hp:0.005:0001;\
+B01.CalcSPeth.smpl_3du0dt_hp:0.005:0001;\
+B01.CalcSPeth.smp_p0_cal:0.005:0001;\
+B01.CalcSPeth.smp_p0_sum:0.005:0001;\
+B01.CalcSPeth.fourier_3i0:0.005:0001;\
+B01.CalcSPeth.fourier_3u0:0.005:0001;\
+B01.CalcSPeth.amp_d3u0:0.005:0001;\
+B01.CalcSPeth.d3u0_thresh:0.005:0001;\
+B01.CalcSPeth.dit_3u0:0.005:0001;\ 
+B01.CalcSPeth.smpl_ptr_96d:0.005:0001
+//B01.Vol.amp_ua;\ 
+//B01.Vol.amp_ub;\ 
+//B01.Vol.amp_uc;\ 
+//B01.Vol.amp_3u0;\ 
+//B01.VolSgl.amp_u;\
+//B01.Cur.amp_ia;\
+//B01.Cur.amp_ib;\ 
+//B01.Cur.amp_ic;\
+//B01.Cur.amp_3i0
+ 
+
+B01.Wave.wave_bin_user_refer_table B01.Iec103.wave_bin_user_refer_table  = 
+B01.Event.trip_refer_table+\
+B01.Event.binchg_refer_table+\
+B01.Event.selfsuperv_refer_table+\
+B01.PickUp.flg_component_qd:90:6:0;\
+B01.PickUp.flg_cpu_qd:90:6:0;\
+B01.TripLogic.flg_tg:178:120:0;\
+B01.TripLogic.flg_bc:178:120:0;\
+B01.TripLogic.sum_tr_matrix:178:120:0;\
+B01.TripLogic.trigger_tr_matrix:178:120:0;\
+B01.TripLogic.flg_i_over_bc:178:120:0;\
+B01.TripLogic.flg_i_over_fc:178:120:0;\
+B01.ARLogic.flg_chqd:178:120:0;\
+B01.CalcFV.flg_u1_lt:178:120:0;\
+B01.CalcFV.get_last_freq:178:120:0;\
+B01.ARLogic.flg_clr_chqd:178:120:0;\
+B01.ETHAlarm.flg_ov_val:178:120:0;\
+B01.phOC01.flg_oc_with_ph:178:120:0;\
+B01.phOC02.flg_oc_with_ph:178:120:0;\
+B01.phOC03.flg_oc_with_ph:178:120:0;\
+B01.phOC01.oc_on_with_volt:178:120:0;\
+B01.phOC02.oc_on_with_volt:178:120:0;\
+B01.phOC03.oc_on_with_volt:178:120:0;\
+B01.ROC01.flg_oc_qd:178:120:0;\
+B01.ROC01.flg_oc_val:178:120:0;\
+B01.ROC01.flg_oc_con:178:120:0;\
+B01.ROC02.flg_oc_qd:178:120:0;\
+B01.ROC02.flg_oc_val:178:120:0;\
+B01.ROC02.flg_oc_con:178:120:0;\
+B01.SotfPHOC.flg_sotf_oc_qd:178:120:0;\
+B01.SotfPHOC.op_sotf_oc:178:120:0;\
+B01.SotfPHOC.flg_sotf_oc_con:178:120:0;\
+B01.SotfROC.flg_sotf_oc_qd:178:120:0;\
+B01.SotfROC.op_sotf_oc:178:120:0;\
+B01.SotfROC.flg_sotf_oc_con:178:120:0;\
+B01.CalcSPeth.flg_d3u0qd:166:1;\          
+B01.CalcSPeth.flg_speth_3U0qd:166:1;\          
+B01.CalcSPeth.flg_speth_3I0qd:166:1;\          
+B01.CalcSPeth.flg_speth_qd:166:1;\          
+B01.CalcSPeth.flg_dia_dib:166:1;\         
+B01.CalcSPeth.flg_dia_dic:166:1;\         
+B01.CalcSPeth.flg_dia_dibc:166:1;\        
+B01.CalcSPeth.flg_dib_dia:166:1;\         
+B01.CalcSPeth.flg_dib_dic:166:1;\         
+B01.CalcSPeth.flg_dib_diac:166:1;\        
+B01.CalcSPeth.flg_dic_dia:166:1;\         
+B01.CalcSPeth.flg_dic_dib:166:1;\         
+B01.CalcSPeth.flg_dic_diab:166:1;\        
+B01.CalcSPeth.flg_ia_ib_h:166:1;\         
+B01.CalcSPeth.flg_ia_ic_h:166:1;\         
+B01.CalcSPeth.flg_ib_ia_h:166:1;\         
+B01.CalcSPeth.flg_ib_ic_h:166:1;\         
+B01.CalcSPeth.flg_ic_ia_h:166:1;\         
+B01.CalcSPeth.flg_ic_ib_h:166:1;\         
+B01.CalcSPeth.flg_di_gt_01in:166:1;\ 
+B01.CalcSPeth.flg_di_di_conA:166:1;\       
+B01.CalcSPeth.flg_di_di_conB:166:1;\       
+B01.CalcSPeth.flg_di_di_conC:166:1;\       
+B01.CalcSPeth.flg_i_i_h_conA:166:1;\       
+B01.CalcSPeth.flg_i_i_h_conB:166:1;\       
+B01.CalcSPeth.flg_i_i_h_conC:166:1;\       
+B01.CalcSPeth.flg_speth_con1A:166:1;\  
+B01.CalcSPeth.flg_speth_con1B:166:1;\  
+B01.CalcSPeth.flg_speth_con1C:166:1;\  
+B01.CalcSPeth.flg_speth_delay1A:166:1;\
+B01.CalcSPeth.flg_speth_delay1B:166:1;\
+B01.CalcSPeth.flg_speth_delay1C:166:1;\
+B01.CalcSPeth.flg_speth_op1A:166:1;\   
+B01.CalcSPeth.flg_speth_op1B:166:1;\   
+B01.CalcSPeth.flg_speth_op1C:166:1;\ 
+B01.CalcSPeth.flg_lp_hwA:166:1;\  
+B01.CalcSPeth.flg_lp_hwB:166:1;\  
+B01.CalcSPeth.flg_lp_hwC:166:1;\  
+B01.CalcSPeth.op_speth_alm:166:1;\    
+B01.CalcSPeth.op_speth_trip:166:1    
+
+  
+B01.Wave.wave_inst_debug_refer_table B01.Iec103.wave_inst_debug_refer_table = ;
+B01.Wave.wave_amp_debug_refer_table = ;
+B01.Wave.wave_bin_debug_refer_table B01.Iec103.wave_bin_debug_refer_table = ;
+ 
+
+
+
+     
+  	           
+   
+//B01.Wave.rec_frequency_table = 
+ // HTM1:0:24;\
+ // HTM1/24:1:0
+B01.Wave.rec_frequency_table = 
+   4800:0:0
+   //50:1:0
+
+
+
+ B01.Iec103.matrix_name_refer_table = ;
+
+B01.LedSignal.led_refer_table B01.Lcd.led_refer_table = 
+ B01.ARLogic.flg_chcd:0:1;\
+ B01.TripLogic.flg_trip_out_led:0:3;\
+ B01.ARLogic.op_ar_led:0:3;\
+ B01.TripLogic.fault_xj_led:0:3;\
+ B01.TripLogic.fault_dx_led:0:3;\
+ B01.BISmpl.bi_soe06:0:1;\
+ B01.BISmpl.bi_soe07:0:3
+ 
+
+
+
+B01.Lcd.main_disp_refer_table =
+B01.Vol.fourier_uab;\
+B01.Vol.fourier_ubc;\
+B01.Vol.fourier_uca;\
+B01.VolSgl.fourier_u;\
+B01.Cur.fourier_a_ia;\
+B01.Cur.fourier_a_ib;\
+B01.Cur.fourier_a_ic;\
+B01.Cur.fourier_a_3i0;\
+B01.CalcFV.freq
+
+B01.Event.pulse_refer_table  =  ;
+
+B01.Lcd.auto_adjust_UI_refer_table = 
+  B01.MeasData.org_ua;\
+  B01.MeasData.org_ub;\
+  B01.MeasData.org_uc;\
+  B01.MeasData.org_uab;\
+  B01.MeasData.org_ubc;\
+  B01.MeasData.org_uca;\
+  B01.MeasData.org_ia;\
+  B01.MeasData.org_ib;\
+  B01.MeasData.org_ic
+
+
+B01.Lcd.auto_adjust_P_refer_table = 
+  B01.MeasData.org_pa;\
+  B01.MeasData.org_pb;\
+  B01.MeasData.org_pc;\
+  B01.MeasData.org_pab;\
+  B01.MeasData.org_pbc
+
+B01.Lcd.auto_adjust_Q_refer_table = 
+  B01.MeasData.org_qa;\
+  B01.MeasData.org_qb;\
+  B01.MeasData.org_qc;\
+  B01.MeasData.org_qab;\
+  B01.MeasData.org_qbc
+
+B01.Lcd.auto_adjust_UI_para_table = 
+ B01.MeasData.set_corr_ua;\
+  B01.MeasData.set_corr_ub;\
+  B01.MeasData.set_corr_uc;\
+  B01.MeasData.set_corr_uab;\
+  B01.MeasData.set_corr_ubc;\
+  B01.MeasData.set_corr_uca;\
+  B01.MeasData.set_corr_ia;\
+  B01.MeasData.set_corr_ib;\
+  B01.MeasData.set_corr_ic
+
+
+B01.Lcd.auto_adjust_P_para_table = 
+  B01.MeasData.set_coska;\
+  B01.MeasData.set_coskb;\
+  B01.MeasData.set_coskc;\
+  B01.MeasData.set_coskab;\
+  B01.MeasData.set_coskbc
+
+B01.Lcd.auto_adjust_Q_para_table = 
+  B01.MeasData.set_sinka;\
+  B01.MeasData.set_sinkb;\
+  B01.MeasData.set_sinkc;\
+  B01.MeasData.set_sinkab;\
+  B01.MeasData.set_sinkbc
+
+
+
+
+
+[Internal_Settings NUM=138 MULTI-SET=4 内部参数 Internal_Settings ]
+B01.Modbus.remote_modify_set
+B01.Iec103.remote_modify_set
+B01.Iec61850.remote_modify_set      = 远方修改定值     Link_RmtChgSetting    15+OVERSEA*17   %d          0           1           xxxx        xxxx        1
+B01.Iec103.main_function_typ        = 103规约功能类型                    Function_Type                     15          %d          0           255         xxxx                 xxxx        90
+B01.Lcd.device_type_id
+B01.Wave.device_type_id
+B01.Iec103.device_type_id
+B01.Iec61850.device_type_id                = 装置类型                           device_type_id                    15          %d          xxxx        xxxx        xxxx                 xxxx        1
+B01.Iec61850.ied_name               = IED名称                             IEDNAME                      143         %s          xxxx        xxxx        xxxx        xxxx        TEMPLATE
+B01.master.rack_num                 = 机箱个数                            Chassis_Num                  15          %d          0           8           xxxx        xxxx        1
+B01.Iec103.comm_device_typ               = 103规约以太网设备类型              Comm_Equip_Type                   15          %d          0           65535       xxxx                 xxxx        41
+B01.Iec103.mon_block_inf            = 103规约监视方向闭锁信息序号         Inf_BlkComm                  15          %d          0           255         xxxx        xxxx        20
+B01.Iec103.comm_moniblk             = 监视方向闭锁                        En_Maintenance               15          %d          0           1           xxxx        xxxx        0
+B01.Iec103.acc_start   = ACC通道号起始值                     StartNum_ACC                 15          %d          1           255         xxxx        xxxx        1
+B01.Iec103.tcp_port_number          = TCP端口号                           TCP_Port_Num                 15          %d          0           65535       xxxx        xxxx        2404
+B01.Iec103.wave_send_way_ethernet   = 网口波形上送方式                    Fmt_Wave_Sent                15          %d          0           1           xxxx        xxxx        0
+B01.Iec103.source_factory_id        = 以太网源厂站地址                    ID_SourceStation_Net         15          %d          0           65535       xxxx        xxxx        0
+B01.Iec103.destination_factory_id   = 以太网目的厂站地址                  ID_TargetStation_Net         15          %d          0           65535       xxxx        xxxx        0
+B01.Iec103.is_hongkong_recorder     = 香港录波器版本                      En_Hongkong_DFR_Ver          15          %d          0           1           xxxx        xxxx        0
+B01.Iec103.is_985_recorder          = 985录波器版本                       En_985_DFR_Version           15          %d          0           1           xxxx        xxxx        0
+B01.Iec61850.mx_zdb                 = 遥测门槛阈值                        ThAbs_Measmt                 15          %.3f        0.001       0.5         xxxx        xxxx        0.050
+B01.Lcd.remote_modify_set           = 远方修改定值                        Link_RmtChgSetting           15          %d          0           1           xxxx        xxxx        0
+B01.Lcd.remote_control_goose        = 远方控制压板                        Link_RmtCtrlLink             15          %d          0           1           xxxx        xxxx        0
+B01.Lcd.remote_control_setno        = 远方切换定值区                      Link_RmtChgGrp               15          %d          0           1           xxxx        xxxx        0
+B01.Iec103.eth_use_org_mac          = 网口MAC                             Opt_MAC_MODE                 15          %d          0           1           xxxx        xxxx        0
+B01.Lcd.disable_event               = LCD主画面强制不推送报告             En_PopupRecord_Blkd          15          %d          xxxx        xxxx        xxxx        xxxx        0
+B01.Lcd.setting_menu_for_9785       = 参数设置                            Setting                      32          %d          0           1           xxxx        xxxx        1
+B01.Wave.cycles_before_trigger      = 录波触发前的周波个数                RecDur_PreTrigDFR            15          %d          0           150         xxxx        xxxx        4
+B01.Wave.cycles_after_trigger       = 触发都返回后继续录波的周波个数      RecDur_PosTrigDFR            15          %d          0           150         xxxx        xxxx        0
+B01.Wave.rec_stop_timer_max_s       = 录波达到最大点后等待返回的时间:s    ResetTime_RecCashFull        15          %d          0           600         xxxx        xxxx        60
+B01.Wave.nof_dot_max_num            = 最大录波点数                        MaxRecSmples                 15          %d          0           300000      xxxx        xxxx        200000
+B01.Wave.comtrade_data_base         = comtrade一二次值选择                Opt_Value_COMTRADE           15          %d          0           1           xxxx        xxxx        1-B01.master.signal_attr
+B01.Wave.wave_file_name_prefix      = 录波文件名前缀                      Prefix_WaveFileName          15          %s          xxxx        xxxx        xxxx        xxxx        RTPD
+B01.Wave.logic_device_name          = 逻辑装置名                          Name_LogicDevice             15          %s          xxxx        xxxx        xxxx        xxxx        SND
+B01.Wave.system_frequency           = 系统频率:Hz                         Opt_SysFreq                  128         %d          0           1           xxxx        xxxx        0
+B01.Wave.hdr_coding_type            = HDR文件编码方式                     HDR_EncodedMode              15          %d          0           1           xxxx        xxxx        0
+B01.Wave.device_type_id             = 装置类型                            Device_Type                  15          %d          xxxx        xxxx        xxxx        xxxx        0
+B01.MACRO_SECTION                   = 定值区号                            Active_Grp                   15          %d          1           1           xxxx        xxxx        1
+B01.Lcd.light_intensity             = 液晶亮度                            LgtIntnsty                   32          %d          1           3           xxxx        xxxx        2
+B01.Lcd.ctrl_password               = 遥控密码                            Ctrl_Password                15          %d          0           999         xxxx        xxxx        111
+B01.Lcd.hookup_scroll_disable       = 主接线强制不滚屏                    Scroll_Disable               32          %d          0           1           xxxx        xxxx        0
+B01.Lcd.device_type_id              = 装置类型                            Device_Type                  15          %d          xxxx        xxxx        xxxx        xxxx        0
+B01.Lcd.ctrl_key_mode               = 分合键功能类型                      control_key_mode             15          %d          xxxx        xxxx        xxxx        xxxx        0
+B01.Lcd.en_ctrlmenu                 = LCD主画面遥控菜单使能               En_Ctrl_SLD                  15          %d          xxxx        xxxx        xxxx        xxxx        0
+B01.Lcd.alarm_led_color             = 报警灯颜色                          alarm_led_color              15          %d          0           2           xxxx        xxxx        2
+B01.Iec103.ethernet_103_form        = 网口103规约时标格式                 Fmt_Net_103                  15+OVERSEA*17   %d          0           1           xxxx        xxxx        0
+B01.Iec103.remote_control_goose     = 远方控制压板                        Link_RmtCtrlLink             15+OVERSEA*17   %d          0           1           xxxx        xxxx        1
+B01.Iec103.remote_control_setno     = 远方切换定值区                      Link_RmtChgGrp               15+OVERSEA*17   %d          0           1           xxxx        xxxx        1
+B01.Iec103.nof_dot_max_num          = 最大录波点数                        MaxRecSmples                 0           %d          0           300000   xxxx        xxxx        200000
+B01.Iec103.telemeter_format         = 遥测上送格式                        Format_Measmt                0           %d          0           1           xxxx        xxxx        1
+B01.Iec103.is_thailand_103          = 泰国103版本                         En_Thailand_103_Ver          15          %d          0           1           xxxx        xxxx        0
+B01.Iec103.rn0_config               = 环网1配置                           Cfg_RingNet1                 0           %d          0           15          xxxx        xxxx        0
+B01.Iec103.rn1_config               = 环网2配置                           Cfg_RingNet2                 0           %d          0           15          xxxx        xxxx        0
+B01.Iec103.device_type_id           = 装置类型                            Device_Type                  15          %d          xxxx        xxxx        xxxx        xxxx        0
+B01.Iec103.group_header_fix_chinese = IEC103组标题语言选择                Opt_Caption_103              32-OVERSEA*17   %d          0           2           xxxx        xxxx        0
+B01.Iec61850.remote_control_goose   = 远方控制软压板                      Link_RmtCtrlLink             15          %d          0           1           xxxx        xxxx        1
+B01.Iec61850.remote_control_setno   = 远方切换定值区                      Link_RmtChgGrp               15          %d          0           1           xxxx        xxxx        1
+B01.Iec61850.mx_db                  = 网口遥测死区定值                    Threshold_Measmt_Net         15          %.2f        0           100         xxxx        xxxx        1
+B01.Iec61850.ethernet_protocol      = 网口通信协议                        Protocol_NET                 15          %d          0           9           xxxx        xxxx        0
+B01.Iec61850.device_type_id         = 装置类型                            Device_Type                  15          %d          xxxx        xxxx        xxxx        xxxx        0
+B01.Iec61850.yk_check_pos           = 遥控关联遥信                        En_BICheckBO                 15          %d          0           1           xxxx        xxxx        0
+B01.Iec61850.rpt_buffer_enable      = 缓存报告使能                        En_ReportBuffer              15          %d          0           1           xxxx        xxxx        0
+B01.Iec61850.qchg_enable            = MMS品质变化上送使能                 En_Send_MMS_Qual_Chg         15          %d          0           1           xxxx        xxxx        0
+B01.Iec61850.dual_net_mode          = MMS双网模式                         Opt_DualNetMode_MMS          143         %d          0           2           xxxx        xxxx        2
+B01.Iec103.dst_net_addrA       = 路由1对侧网段    Destination_1        15          %d          0           4294967295   xxxx        xxxx        0
+B01.Iec103.dst_net_maskA       = 路由1对侧掩码    Genmask_1            15          %d          0           4294967295   xxxx        xxxx        0xFFFFFF00
+B01.Iec103.route_addrA         = 路由1本侧网关    Gateway_1            15          %d          0           4294967295   xxxx        xxxx        0
+B01.Iec103.dst_net_addrB       = 路由2对侧网段    Destination_2        15          %d          0           4294967295   xxxx        xxxx        0
+B01.Iec103.dst_net_maskB       = 路由2对侧掩码    Genmask_2            15          %d          0           4294967295   xxxx        xxxx        0xFFFFFF00
+B01.Iec103.route_addrB         = 路由2本侧网关    Gateway_2            15          %d          0           4294967295   xxxx        xxxx        0
+B01.Iec103.dst_net_addrC       = 路由3对侧网段    Destination_3        15          %d          0           4294967295   xxxx        xxxx        0
+B01.Iec103.dst_net_maskC       = 路由3对侧掩码    Genmask_3            15          %d          0           4294967295   xxxx        xxxx        0xFFFFFF00
+B01.Iec103.route_addrC         = 路由3本侧网关    Gateway_3            15          %d          0           4294967295   xxxx        xxxx        0
+B01.Iec103.dst_net_addrD       = 路由4对侧网段    Destination_4        15          %d          0           4294967295   xxxx        xxxx        0
+B01.Iec103.dst_net_maskD       = 路由4对侧掩码    Genmask_4            15          %d          0           4294967295   xxxx        xxxx        0xFFFFFF00
+B01.Iec103.route_addrD         = 路由4本侧网关    Gateway_4            15          %d          0           4294967295   xxxx        xxxx        0
+B01.SyncTime.sntp_server_ip_mask         = SNTP服务器掩码                     Mask_Server_SNTP                  15          %d          0           65535       xxxx                 xxxx        0
+B01.SyncTime.time_thr                    = 时钟同步阈值                       time_thr                          15          %u          0           2147483647   xxxx                 xxxx        0
+B01.SyncTime.sntp_server_enable          = SNTP服务器模式使能                 En_Server_SNTP                    15          %d          0           1           xxxx                 xxxx        1
+B01.SyncTime.sntp_server_ip_1            = SNTP备用服务器地址                 IP_StandbyServer_SNTP             15          %d          0           4294967295   xxxx                 xxxx        0
+B01.General.sys_rated_freq      =    额定频率           General.sys_rated_freq             0            %5.0f        50          60               xxxx        xxxx        50
+B01.General.setting_prim_or_second =    定值整定方式           General.setting_prim_or_second             0            %d         1          2               1        1       2
+B01.goose.neta_ena                 = GOOSE_A网使能          En_NetA_GOOSE          0           %d          0           1           xxxx        xxxx        1
+B01.goose.netb_ena                 = GOOSE双网使能          En_DualNet_GOOSE       15          %d          0           1           xxxx        xxxx        0
+B01.DigitalOrder01.set_control_pos   = 遥控位置控制字                           Ctrl01.Cfg_TeleCtrl                15          %3d         0           255         1                    1           255
+B01.DigitalOrder01.swi_logic_opn     = 遥控分闭锁投入                           Ctrl01.En_BlkOpn                   15          %1d         0           1           xxxx                 xxxx        0
+B01.DigitalOrder01.swi_logic_cls     = 遥控合闭锁投入                           Ctrl01.En_BlkCls                   15          %1d         0           1           xxxx                 xxxx        0
+B01.DigitalOrder01.swi_device_type   = 遥控在线五防模式选择                     Ctrl01.Opt_device                  15          %d          0           2           xxxx                 xxxx        0
+B01.CTRL01.set_waitsyntm             = 手合同期等待时间:mS                      25M.t_Wait                        15          %7.3f       10          60000       1                    1000        25000
+B01.CTRL01.swi_ope                   = 遥控开放正电源及整组                     Ctrl.Opt_OPE                      15          %d          0           255         xxxx                 xxxx        1
+B01.CTRL01.set_opnmap                = 遥控分闸矩阵                             Ctrl.OutMap_Opn                   15          %08X        0           2147483647   xxxx                 xxxx        0
+B01.CTRL01.set_clsmap                = 遥控合闸矩阵                             Ctrl.OutMap_Cls                   15          %08X        0           2147483647   xxxx                 xxxx        0
+B01.GVIO01.set_test_offset                = B01出口传动起始值                  B01.Set_Test_Offset               15          %d          0           65535       xxxx                 xxxx        0
+B01.Iec103.bond_config              = Bond端口设置                        Cfg_NetPorts_Bond            143         %d          0           192         xxxx        xxxx        0
+B01.Iec103.en_net_init_script       = 网络脚本使能                        En_Net_Init_Script           15          %d          0           1           xxxx        xxxx        0
+B01.Iec103.ethernet_protocol        = 网口通信协议                        Protocol_NET                 143-OVERSEA*15   %d          0           9           xxxx        xxxx        0
+B01.TripLogic.set_trip       = set_trip                        set_trip           15          %f          0.01           0.5           xxxx        xxxx        0.1
+B01.TripLogic.setswit_matrix      = setswit_matrix                        setswit_matrix           15          %d          0           1         xxxx        xxxx        0
+B01.General.setswit_freq_trace      = setswit_freq_trace                        setswit_freq_trace           15          %d          0           1         xxxx        xxxx        1
+B01.CalcSPeth.orig_set_speth_p0    	= 小电流接地p0定值 	                	set_speth_p0                 15          %.2f        10          10000       xxxx        xxxx        100
+B01.CalcSPeth.orig_set_speth_d3U0qd	= 小电流接地d3u0启动定值 	           	set_speth_d3U0qd             15          %.2f        0.1         100         xxxx        xxxx        3
+B01.ISForm.setswit_goswi      = setswit_goswi                        setswit_freq_trace           15          %d          0           1         xxxx        xxxx        0
+B01.Cur.setswit_ip_use      = setswit_ip_use                        setswit_ip_use           15          %d          0           1         xxxx        xxxx        1
+B01.Cur.setswit_i0_flt      = setswit_i0_flt                        setswit_i0_flt           15          %d          0           1         xxxx        xxxx        0
+B01.Cur.ibn_dig       = ibn_dig                        ibn_dig           15          %f          0          2000           xxxx        xxxx       1119.173
+B01.Cur.imn_dig       = imn_dig                        imn_dig           15          %f          0          2000           xxxx        xxxx        1119.173
+B01.Cur.i0n_dig       = i0n_dig                        i0n_dig           15          %f          0          2000           xxxx        xxxx       1119.173
+B01.CurSgl.in_dig      = CurSgl.in_dig                   CurSgl.in_dig           15          %f          0          2000           xxxx        xxxx     1119.173
+B01.Vol.u_dig                 = VOLDIG                 Vol.u_dig                        0            %f          0           1000            xxxx        xxxx        9.29765
+B01.VolSgl.u_dig                 = VOLDIG                 Vol.u_dig                        0            %f          0           1000            xxxx        xxxx        9.29765
+B01.MeasData.in_dig                 = VOLDIG                 Vol.u_dig                        0            %f          0           1000            xxxx        xxxx      22.38
+B01.MeasData.i0n_dig                = VOLDIG                 Vol.u_dig                        0            %f          0           1000            xxxx        xxxx      22.38
+B01.MeasData.i05n_dig               = VOLDIG                 Vol.u_dig                        0            %f          0           1000            xxxx        xxxx      22.38
+B01.MeasData.u_dig             = VOLDIG                 Vol.u_dig                        0            %f          0           1000            xxxx        xxxx       9.29765
+B01.MeasData.usgl_dig             = VOLDIG                 Vol.u_dig                        0            %f          0           1000            xxxx        xxxx      9.29765
+B01.Adc.i_dig       = ibn_dig                        ibn_dig           15          %f          0          2000           xxxx        xxxx        1119.173
+B01.Adc.i_meas_dig       = icn_dig                        icn_dig           15          %f          0          2000           xxxx        xxxx       224.861
+B01.Adc.u_dig       = VOLDIG                        ibn_dig           15          %f          0          2000           xxxx        xxxx       9.29765
+B01.Data60870.Dev_TYPE        = 终端类型            Dev_TYPE             15          %s          xxxx        xxxx        xxxx        xxxx       D30
+B01.Data60870.Dev_ID         = 终端ID              Dev_ID               15          %s          xxxx        xxxx        xxxx        xxxx         D30XXXXPG001201804170001
+B01.Data60870.Dev_OS         = 终端操作系统        Dev_OS               15          %s          xxxx        xxxx        xxxx        xxxx         Linux
+B01.Data60870.Dev_MFR        = 终端制造商          Dev_MFR              15          %s          xxxx        xxxx        xxxx        xxxx         荣泰电气
+B01.Data60870.Dev_Hard_Ver   = 终端硬件版本        Dev_Hard_Ver         15          %s          xxxx        xxxx        xxxx        xxxx         HV01.00
+B01.Data60870.Dev_Soft_Ver   = 终端软件版本        Dev_Soft_Ver         15          %s          xxxx        xxxx        xxxx        xxxx         SV01.000
+B01.Data60870.Dev_Soft_CHK   = 终端软件版本校验码  Dev_Soft_CHK         15          %s          xxxx        xxxx        xxxx        xxxx         dfaca657edac5fba010174f5
+B01.Data60870.Dev_Ptl_Type   = 终端规约类型        Dev_Ptl_Type         15          %s          xxxx        xxxx        xxxx        xxxx         IEC104
+B01.Data60870.Dev_Model      = 终端出厂型号        Dev_Model            15          %s          xxxx        xxxx        xxxx        xxxx         RD02
+B01.Data60870.Dev_Mac_Addr   = 终端网卡MAC地址     Dev_Mac_Addr         15          %s          xxxx        xxxx        xxxx        xxxx         0C:97:0E:B8:57:F4
+B01.Data60870.start_addr_mx  = 遥测起始地址        start_addr_mx        15          %d          0       4294967295  xxxx        xxxx         16385
+B01.Data60870.start_addr_st  = 遥信起始地址        start_addr_st        15          %d          0       4294967295  xxxx        xxxx         1
+B01.Data60870.start_addr_co  = 遥控起始地址        start_addr_co        15          %d          0       4294967295  xxxx        xxxx         24577
+B01.Data60870.start_addr_sg  = 参数起始地址        start_addr_sg        15          %d          0       4294967295  xxxx        xxxx         32769
+B01.Data60870.start_addr_ener = 遥脉起始地址        start_addr_ener      15          %d          0       4294967295  xxxx        xxxx         25601
+B01.Data60870.type_mx        = 遥测类型            type_mx              15          %d          0       1           xxxx        xxxx         1
+B01.Data60870.reset_cause    = 重启原因            reset_cause          15          %d          0       8           xxxx        xxxx         0
+B01.Data60870.period_check_MX = 遥测检查周期        period_check_MX      15          %d          0       4294967295  xxxx        xxxx         10
+B01.Data60870.onoff_ctrl   = 远方控制软压板                      Iec104_onoff_ctrl             15          %d          0           1           xxxx        xxxx        1
+B01.Data60870.bak_set_b        = 备用定值b                bak_set_b                    15          %d            0          1           xxxx        xxxx       1
+B01.Data60870.bak_set_us       = 备用定值us               bak_set_us                    15          %d            0          100000      xxxx        xxxx       0
+B01.Data60870.bak_set_ui       = 备用定值ui               bak_set_ui                    15          %d            0          100000      xxxx        xxxx       0
+B01.Data60870.bak_set_i        = 备用定值i                bak_set_i                     15          %d            0          100000      xxxx        xxxx       0
+B01.Data60870.bak_set_f        = 备用定值f                bak_set_f                     15          %.3f          0          10000       xxxx        xxxx       1.0
+B01.Data60870.set_type_60870   = 配电60870             set_type_60870       15          %d          0           1           xxxx        xxxx       1
+
+[Comm_Settings NUM=55 MULTI-SET=4 通信参数 Comm_Settings ]
+B01.Modbus.portA_addr
+B01.Iec103.portA_addr               = 串口A通信地址                       Addr_RS485A                  15          %d          0           255         xxxx        xxxx        1
+B01.Iec103.portA_103_inf            = 串口A103规约有INF                   Inf_RS485A_103               15+OVERSEA*17   %d          0           1           xxxx        xxxx        1
+B01.Iec103.portA_103_form           = 串口A103规约时标格式                Fmt_RS485A_103               15+OVERSEA*17   %d          0           1           xxxx        xxxx        0
+B01.Modbus.portB_addr
+B01.Iec103.portB_addr               = 串口B通信地址                       Addr_RS485B                  15          %d          0           255         xxxx        xxxx        1
+B01.Iec103.portB_103_inf            = 串口B103规约有INF                   Inf_RS485B_103               15+OVERSEA*17  %d          0           1           xxxx        xxxx        1
+B01.Iec103.portB_103_form           = 串口B103规约时标格式                Fmt_RS485B_103               15+OVERSEA*17   %d          0           1           xxxx        xxxx        0
+B01.Iec103.en_uart_telemeter        = 串口遥测上送方式                    Opt_Measmt_RS485             0           %d          0           2           xxxx        xxxx        1
+B01.Modbus.portA_delay_time
+B01.Iec103.portA_delay_time         = 串口A通信延时:us                    t_Dly_RS485A                 15          %d          0           4294967295   xxxx        xxxx        1000
+B01.Modbus.portB_delay_time
+B01.Iec103.portB_delay_time         = 串口B通信延时:us                    t_Dly_RS485B                 15          %d          0           4294967295   xxxx        xxxx        1000
+B01.Iec101S_A.port_protocol
+B01.Modbus.portA_protocol
+B01.Iec103.portA_protocol           = 串口A通信协议                       Protocol_RS485A              15          %d          0           9           xxxx        xxxx        0
+B01.Iec101S_B.port_protocol
+B01.Modbus.portB_protocol
+B01.Iec103.portB_protocol           = 串口B通信协议                       Protocol_RS485B              15          %d          0           9           xxxx        xxxx        0
+B01.Iec103.iec103_udp_enable        = 网络广播报文使能                    En_Broadcast                 15          %1d         0           1           xxxx        xxxx        0
+B01.Modbus.portA_baudrate 
+B01.Iec103.portA_baudrate           = 串口A波特率:bps                     Baud_RS485A                  15          %d          0           5           xxxx        xxxx        1
+B01.Modbus.portB_baudrate
+B01.Iec103.portB_baudrate           = 串口B波特率:bps                     Baud_RS485B                  15          %d          0           5           xxxx        xxxx        1
+B01.Iec103.telemeter_threshold      = 遥测死区定值:%                  Threshold_Measmt_Net         15          %.2f        0           100.00      xxxx        xxxx        0.2
+B01.Iec103.telemeter_period         = 遥测上送周期:s                  Period_Measmt_Net            15          %d          0           65535       xxxx        xxxx        10
+B01.Iec103.ethernet_ip_addrA   = A网IP地址        IP_LAN1              15          %d          0           4294967295   xxxx        xxxx        0xC6780001
+B01.Iec103.ethernet_mask_addrA = A网子网掩码      Mask_LAN1            15          %d          0           4294967295   xxxx        xxxx        4294967040
+B01.Iec103.iec103_ip1_use      = A网使能          En_LAN1              32          %1d         0           1           xxxx        xxxx        1
+B01.Iec103.ethernet_ip_addrB   = A网IP地址        IP_LAN2              15          %d          0           4294967295   xxxx        xxxx        0xC6780101
+B01.Iec103.ethernet_mask_addrB = B网子网掩码      Mask_LAN2            15          %d          0           4294967295   xxxx        xxxx        4294967040
+B01.Iec103.iec103_ip2_use      = B网使能          En_LAN2              32          %1d         0           1           xxxx        xxxx        1
+B01.Iec103.ethernet_ip_addrC   = C网IP地址        IP_LAN3              15          %d          0           4294967295   xxxx        xxxx         0xC6780201
+B01.Iec103.ethernet_mask_addrC = C网子网掩码      Mask_LAN3            15          %d          0           4294967295   xxxx        xxxx        4294967040
+B01.Iec103.iec103_ip3_use      = C网使能          En_LAN3              32          %1d         0           1           xxxx        xxxx        1
+B01.Iec103.ethernet_ip_addrD   = D网IP地址        IP_LAN4              15          %d          0           4294967295   xxxx        xxxx        0xC6780301
+B01.Iec103.ethernet_mask_addrD = D网子网掩码      Mask_LAN4            15          %d          0           4294967295   xxxx        xxxx        4294967040
+B01.Iec103.iec103_ip4_use      = D网使能          En_LAN4              32          %1d         0           1           xxxx        xxxx        1
+B01.Iec103.gateway_addrA       = 网关             Gateway              15          %d          0           4294967295   xxxx        xxxx        0
+B01.Lcd.contrast               = 液晶对比度       contrast             0          %d          0           100         xxxx        xxxx        55
+B01.Lcd.light_time             = 液晶背光时间     light_time           0          %d          1           30          xxxx        xxxx        4
+B01.SyncTime.std_time_src      = 外部时钟源选择   std_time_src         15          %d         xxxx         xxxx        xxxx       xxxx         0
+B01.master.signal_attr				 = 状态量显示切换    Opt_Display_Status    143          %d          0           1           xxxx        xxxx        1
+B01.master.parameter_attr      = 参数显示切换      Opt_Display_Settings   143          %d          0           1           xxxx                 xxxx        1
+B01.goose.net_mask             = GOOSE网口掩码                  goose_net_mask                       15          %d          0           255         xxxx        xxxx        0xFF
+B01.UART.port_01_baud             = 串口01波特率       port_01_baud      15          %ld          1200         115200       xxxx      xxxx     1200
+B01.UART.port_01_chk              = 串口01校验位       port_01_chk       15          %ld          0            3            xxxx      xxxx     0
+B01.UART.port_02_baud             = 串口02波特率       port_02_baud      15          %ld          1200         115200       xxxx      xxxx     1200
+B01.UART.port_02_chk              = 串口02校验位       port_02_chk       15          %ld          0            3            xxxx      xxxx     0
+B01.Iec101S_A.addr_device     = 平衡101A公共地址       addr_device          15          %d          0       4294967295       xxxx    xxxx       1 
+B01.Iec101S_A.max_resend      = 平衡101A链路层重发次数  max_resend          15          %d          0       4294967295       xxxx    xxxx       1 
+B01.Iec101S_A.dly_wait_ack    = 平衡101A链路层超时时间  dly_wait_ack        15          %d          0       4294967295       xxxx    xxxx       1 
+B01.Iec101S_A.flag_init_double = 平衡101A初始化双交互   flag_init_double    15          %d          0       1       xxxx    xxxx       0 
+B01.Iec101S_A.len_addr        = 平衡101A链路地址域长度  len_addr_b101       15          %d          1       2       xxxx    xxxx       2 
+B01.Iec101S_A.len_cot         = 平衡101A传送原因长度  len_cot_b101          15          %d          0       4294967295       xxxx    xxxx       2 
+B01.Iec101S_A.len_com_addr    = 平衡101A公共地址长度  len_com_addr_b101     15          %d          0       4294967295       xxxx    xxxx       2 
+B01.Iec101S_A.len_msg_addr    = 平衡101A信息地址长度  len_msg_addr_b101     15          %d          0       4294967295       xxxx    xxxx       2 
+B01.Iec101S_B.addr_device     = 平衡101B公共地址       addr_device          15          %d          0       4294967295       xxxx    xxxx       1 
+B01.Iec101S_B.max_resend      = 平衡101B链路层重发次数  max_resend          15          %d          0       4294967295       xxxx    xxxx       1 
+B01.Iec101S_B.dly_wait_ack    = 平衡101B链路层超时时间  dly_wait_ack        15          %d          0       4294967295       xxxx    xxxx       1 
+B01.Iec101S_B.flag_init_double = 平衡101B初始化双交互   flag_init_double    15          %d          0       1       xxxx    xxxx       0 
+B01.Iec101S_B.len_addr        = 平衡101B链路地址域长度  len_addr_b101       15          %d          1       2       xxxx    xxxx       2 
+B01.Iec101S_B.len_cot         = 平衡101B传送原因长度  len_cot_b101          15          %d          0       4294967295       xxxx    xxxx       2 
+B01.Iec101S_B.len_com_addr    = 平衡101B公共地址长度  len_com_addr_b101     15          %d          0       4294967295       xxxx    xxxx       2 
+B01.Iec101S_B.len_msg_addr    = 平衡101B信息地址长度  len_msg_addr_b101     15          %d          0       4294967295       xxxx    xxxx       2 
+
+[Device_Settings NUM=19 MULTI-SET=4 装置参数 Device_Settings ]
+B01.Wave.station_name 
+B01.Iec103.station_name             = 厂站名称                            Substation                   15   %s          xxxx        xxxx        xxxx        xxxx        station_name
+B01.Wave.pri_device_name
+B01.Iec103.pri_device_name          = 设备名称                        PrimaryEquip_Name            15          %s          xxxx        xxxx        xxxx        xxxx        RT3611
+B01.Wave.pri_device_no 
+B01.Iec103.pri_device_no            = 设备编号                        PrimaryEquip_ID              15   %s          xxxx        xxxx        xxxx        xxxx        RT3611
+B01.master.rack_configuration_0     = 板卡配置                            Board_Configuration          32          %d          xxxx        xxxx        xxxx        xxxx        0x2
+B01.Iec61850.time_zone_hour
+B01.Iec103.time_zone_hour   = 时区的小时 time_zone_hour 0 %d -12 12 xxxx xxxx 8
+B01.Iec61850.time_zone_minute
+B01.Iec103.time_zone_minute    = 时区的分钟 time_zone_minute 0 %d 0 60 xxxx xxxx 0
+B01.master.mdisk_enable
+B01.Lcd.mdisk_enable             = 电子盘使能                     mdisk_enable                         32         %d          0           1           xxxx        xxxx        0
+B01.Modbus.language_select
+B01.Lcd.language_select
+B01.Wave.language_select
+B01.Iec103.language_select
+B01.Iec61850.language_select     = 系统语言                       Language                             32          %d          0           2           xxxx        xxxx        0
+B01.Lcd.time_show_format         = 时间显示格式                   Fmt_Time                             32          %d          0           255         xxxx        xxxx        0
+B01.BOModule.setswit_testbo     = 测试功能投入          BOModule.setswit_testbo         15            %d         0            1            xxxx        xxxx            0
+B01.BOModule.setswit_testmeas     = 遥测置数          BOModule.setswit_testbo         15            %d         0            1            xxxx        xxxx            0
+B01.BOModule.setswit_xj_en    = 开出保持投入          BOModule.setswit_xj_en         0            %d         0            1            xxxx        xxxx            0
+B01.Cur.setswit_i0sum    = 零序电流自产         B01.Cur.setswit_i0sum         15            %d         0            1            xxxx        xxxx            1
+B01.Cur.setswit_ct_twophase    = 两相式CT         B01.Cur.setswit_ct_twophase         15            %d         0            1            xxxx        xxxx            0
+B01.MeasData.setswit_twophase   = 两表法               B01.MeasData.setswit_twophase    15          %d         0            1          xxxx        xxxx        0
+B01.ISForm.set_t_spring    =  弹簧未储能告警时间        B01.ISForm.set_t_spring         15            %.2f         0            20            xxxx        xxxx            15
+B01.ISForm.setswit_otherswi   =  其他操作回路     B01.ISForm.setswit_otherswi        15           %d         0            1            xxxx        xxxx            1
+B01.ISForm.setswit_noswi   =  无操作回路     B01.ISForm.setswit_noswi        15           %d         0            1            xxxx        xxxx            1
+B01.General.setswit_freq_trace  = 频率跟踪            General.setswit_freq_trace        15            %d          0           1               xxxx        xxxx        0
+
+
+[软压板(Logic_Links) NUM=12 MULTI-SET=4 功能软压板 Function_Links ]
+B01.Cur.vbi_mu_en
+B01.CurSgl.vbi_mu_en
+B01.Vol.vbi_mu_en       = vbi_mu_en         				Vol.vbi_mu_en                		 0          %d         0           1           xxxx        xxxx        0
+B01.phOC01.vbi_oc       = 过流1段软压板         				phOC01.vbi_oc                		 15          %d         0           1           xxxx        xxxx        0
+B01.phOC02.vbi_oc       = 过流2段软压板         				phOC02.vbi_oc               		 15          %d         0           1           xxxx        xxxx        0
+B01.phOC03.vbi_oc       = 过流3段软压板         				phOC03.vbi_oc               		 15          %d         0           1           xxxx        xxxx        0
+B01.ARLogic.vbi_bc       = 停用重合闸软压板         				ARLogic.vbi_bc                		 15          %d         0           1           xxxx        xxxx        0
+B01.OverLoad.vbi_ol      = 过负荷保护软压板         				OverLoad.vbi_ol               		 0          %d         0           1           xxxx        xxxx        0
+B01.ROC01.vbi_oc       = 零序过流1段软压板         				ROC01.vbi_oc               		 15          %d         0           1           xxxx        xxxx        0
+B01.ROC02.vbi_oc       = 零序过流2段软压板         				ROC02.vbi_oc               		 15          %d         0           1           xxxx        xxxx        0
+B01.SotfPHOC.vbi_sotf_oc       = 过电流加速软压板         				vbi_sotf_oc               		 15          %d         0           1           xxxx        xxxx        0
+B01.SotfROC.vbi_sotf_oc       = 零序过电流加速软压板         				vbi_sotf_oc               		 15          %d         0           1           xxxx        xxxx        0
+B01.CalcSPeth.vbi_speth      = 本线接地保护软压板         				CalcSPeth.vbi_speth               		 15          %d         0           1           xxxx        xxxx        1
+B01.TripLogic.setswit_enable = 控制出口软压板        TripLogic.setswit_enable        0          %d         0           1           xxxx        xxxx        1    
+
+[User_Settings NUM=19 MULTI-SET=6 设备参数定值 User_Settings ]
+B01.MeasData.sys_unn_prim
+B01.MeasData.sys_usgln_prim
+B01.VolSgl.sys_un_prim 
+B01.Vol.sys_unn_prim           =    电压一次额定值            Vol.sys_unn_prim            143            %.2f        1          110               xxxx        xxxx       10
+B01.MeasData.sys_unn_snd
+B01.MeasData.sys_usgln_snd
+B01.VolSgl.sys_un_snd 
+B01.Data60870.set_u_snd
+B01.Vol.sys_unn_snd            =    电压二次额定值            Vol.sys_unn_snd             0              %.2f        57.74          100               xxxx        xxxx       100
+B01.MeasData.sys_in_prim
+B01.Cur.sys_in_prim           =    电流一次额定值            Cur.sys_in_prim             143            %.2f        1          5000               xxxx        xxxx       800
+B01.MeasData.sys_in_snd
+B01.Data60870.set_i_snd
+B01.Cur.sys_in_snd            =    电流二次额定值            Cur.sys_in_snd              143            %.2f          1         5                 xxxx        xxxx       5
+B01.CurSgl.sys_in_prim
+B01.MeasData.sys_i0n_prim
+B01.Cur.sys_i0n_prim           =    零序电流一次额定值            Cur.sys_i0n_prim             143            %.2f        1          5000               xxxx        xxxx       800
+B01.MeasData.sys_i0n_snd
+B01.Cur.sys_i0n_snd
+B01.CurSgl.sys_in_snd         =    零序电流二次额定值            Cur.sys_in_snd              143            %.2f          1         5                 xxxx        xxxx       5
+B01.Data60870.set_p_snd       =    功率二次额定值            Data60870.set_p_snd              143            %.2f          1         1100              xxxx        xxxx       288.675
+B01.Data60870.deadzone_I     = 电流死区            deadzone_I           15          %.3f          0       0.3         xxxx        xxxx         0.02
+B01.Data60870.deadzone_U_AC  = 交流电压死区        deadzone_U_AC        15          %.3f          0       0.3         xxxx        xxxx         0.02
+B01.Data60870.deadzone_U_DC  = 直流电压死区        deadzone_U_DC        15          %.3f          0       0.3         xxxx        xxxx         0.02
+B01.Data60870.deadzone_POWER = 功率死区            deadzone_POWER       15          %.3f          0       0.3         xxxx        xxxx         0.05
+B01.Data60870.deadzone_COS   = 功率因数死区        deadzone_COS         15          %.3f          0       0.3         xxxx        xxxx         0.02
+B01.Data60870.deadzone_FREQ  = 频率死区            deadzone_FREQ        15          %.3f          0       0.3         xxxx        xxxx         0.005
+B01.Data60870.zerozone_I       = 电流零漂                 zerozone_I                    15          %.3f          0          0.3         xxxx        xxxx       0.05
+B01.Data60870.zerozone_U_AC    = 交流电压零漂             zerozone_U_AC                 15          %.3f          0          0.3         xxxx        xxxx       0.01
+B01.Data60870.zerozone_U_DC    = 直流电压零漂             zerozone_U_DC                 15          %.3f          0          0.3         xxxx        xxxx       0.01
+B01.Data60870.zerozone_POWER   = 功率零漂                 zerozone_POWER                15          %.3f          0          0.3         xxxx        xxxx       0.05
+B01.Data60870.zerozone_COS     = 功率因数零漂             zerozone_COS                  15          %.3f          0          0.3         xxxx        xxxx       0.02
+B01.Data60870.zerozone_FREQ    = 频率零漂                 zerozone_FREQ                 15          %.3f          0          0.3         xxxx        xxxx       0.005
+
+
+[User_Settings NUM=114 MULTI-SET=6 保护定值 User_Settings ]
+B01.CalcFV.set_f_high       	        = 频率异常过频定值           				orig_set_u_oc_blk                     0          %.2f         0           100           xxxx        xxxx        55
+B01.CalcFV.set_f_low        	        = 频率异常欠频定值           				orig_set_u_oc_blk                     0          %.2f         0           100           xxxx        xxxx        45
+B01.CalcOC.orig_set_u_oc_blk        	        = 低电压闭锁定值           				orig_set_u_oc_blk                     143          %.2f         0           100           xxxx        xxxx        70
+B01.CalcOC.orig_set_u2_oc_blk       	        = 负序电压闭锁定值         				orig_set_u2_oc_blk               		 143          %.2f         0           100           xxxx        xxxx        8
+B01.CalcOC.set_sec_harm_ratio_brake     = 二次谐波比率制动系数         				set_sec_harm_ratio_brake               		 143          %.2f         0           1000           xxxx        xxxx        0.5
+B01.CalcOC.set_harm_ratio     = 二次谐波比率制动时间         				set_harm_ratio               		 143          %.3f         0           1000           xxxx        xxxx        0.005
+B01.phOC01.orig_set_i_oc        	        = 过流1段定值           				orig_set_i_oc1                     143          %.2f         0           60           xxxx        xxxx        5
+B01.phOC01.orig_set_t_oc       	        = 过流1段时间         				orig_set_t_oc1               		 143          %.2f         0           60           xxxx        xxxx        0.1
+B01.phOC02.orig_set_i_oc        	        = 过流2段定值           				orig_set_i_oc2                     143          %.2f         0           60           xxxx        xxxx        4
+B01.phOC02.orig_set_t_oc       	        = 过流2段时间         				orig_set_t_oc2               		 143          %.2f         0           60           xxxx        xxxx        1
+B01.phOC03.orig_set_i_oc        	        = 过流3段定值           				orig_set_i_oc3                     143          %.2f         0           60           xxxx        xxxx        3
+B01.phOC03.orig_set_t_oc       	        = 过流3段时间         				orig_set_t_oc3               		 143          %.2f         0           60           xxxx        xxxx        3
+B01.ROC01.orig_set_i_oc        	        = 零序过流1段定值           				ROC01.orig_set_i_oc1                     143          %.2f         0           60           xxxx        xxxx        3
+B01.ROC01.orig_set_t_oc       	        = 零序过流1段时间         				ROC01.orig_set_t_oc1               		 143          %.2f         0           60           xxxx        xxxx        0.1
+B01.ROC02.orig_set_i_oc        	        = 零序过流2段定值           				ROC01.orig_set_i_oc2                     143          %.2f         0           60           xxxx        xxxx        2
+B01.ROC02.orig_set_t_oc       	        = 零序过流2段时间         				ROC01.orig_set_t_oc2               		 143          %.2f         0           60           xxxx        xxxx        1
+B01.SotfPHOC.orig_set_i_sotf_oc        	        = 过流加速段定值           				SotfPHOC.orig_set_i_sotf_oc                     143          %.2f         0           100           xxxx        xxxx        1
+B01.SotfPHOC.orig_set_t_sotf_oc      	        = 过流加速段时间         				SotfPHOC.orig_set_t_sotf_oc               		 143          %.2f         0           60           xxxx        xxxx        0.1
+B01.SotfROC.orig_set_i_sotf_oc        	        = 零序过流加速段定值           				SotfROC.orig_set_i_sotf_oc                     143          %.2f         0           100           xxxx        xxxx        1
+B01.SotfROC.orig_set_t_sotf_oc      	        = 零序过流加速段时间         				SotfROC.orig_set_t_sotf_oc               		 143          %.2f         0           60          xxxx        xxxx        0.1
+B01.OverLoad.orig_set_i_ol1        	        = 过负荷跳闸定值           				orig_set_i_ol1                     0          %.2f         0           100           xxxx        xxxx        1.2
+B01.OverLoad.orig_set_t_ol1      	        = 过负荷跳闸时间         				orig_set_t_ol1               		 0          %.2f         0           100           xxxx        xxxx        3
+B01.OverLoad.orig_set_i_ol2        	        = 过负荷定值           				orig_set_i_ol2                     0          %.2f         0           100           xxxx        xxxx        1.2
+B01.OverLoad.orig_set_t_ol2      	        = 过负荷时间         				orig_set_t_ol2               		 0          %.2f         0           100           xxxx        xxxx        3
+B01.ARLogic.orig_set_ang_syn        	        = 同期合闸角           				orig_set_ang_syn                     0          %.2f         0           100           xxxx        xxxx        30
+B01.ARLogic.set_max_num      	        = 每日重合闸最大次数         				set_max_num               		 15          %d         1           100        xxxx        xxxx        100
+B01.ARLogic.orig_set_t_ar      	        = 重合闸时间         				orig_set_t_ar               		 143           %.2f         0           60           xxxx        xxxx        1
+B01.ARLogic.orig_set_t_ar_fail        	        = 重合闸失败时间           				orig_set_t_ar_fail                     143           %.2f         0           1000           xxxx        xxxx        180
+B01.ARLogic.orig_set_t_bs_ar        	        = 重合闸闭锁重合时间           				orig_set_t_bs_ar                     143           %.2f         0           1000           xxxx        xxxx        5
+B01.ARLogic.orig_set_bus_v_h     	        = 母线有压定值         				orig_set_bus_v_h               		 143           %.2f         0           100           xxxx        xxxx        40
+B01.ARLogic.orig_set_bus_v_l        	        = 母线无压定值           				orig_set_bus_v_l                    0          %.2f         0           100           xxxx        xxxx        30
+B01.ARLogic.orig_set_syn_v_h     	        = 线路有压定值         				orig_set_syn_v_h               		 0          %.2f         0           100           xxxx        xxxx        40
+B01.ARLogic.orig_set_syn_v_l     	        = 线路无压定值         				orig_set_syn_v_l               		 0          %.2f         0           100           xxxx        xxxx        30
+B01.Cur.orig_set_i_bc     	        = 大电流闭重定值         				orig_set_i_bc               		 143           %.2f         0           100           xxxx        xxxx        2
+B01.Cur.orig_set_i_fc    	        = 大电流禁跳定值         				orig_set_t_ov               		 143          %.2f         0           60           xxxx        xxxx        20
+B01.Cur.orig_set_ptdx_yl    	        = PT断线电流定值         				orig_set_ptdx_yl               		 143          %.2f         0           5           xxxx        xxxx        0.3
+B01.PTFail.set_ptdx_u1    	        = PT断线低电压定值         				set_ptdx_u1               		 143          %.2f         0           220           xxxx        xxxx        10
+B01.PTFail.set_ptdx_u2    	        = PT断线负序电压定值         				set_ptdx_u2               		 143          %.2f         0           220           xxxx        xxxx       8
+B01.PTFail.set_t_ptdx    	        = PT断线时间         				set_t_ptdx               		 143          %.2f         0           60          xxxx        xxxx       10
+B01.ETHAlarm.orig_set_t_ov   	        = 接地告警零序过压时间         				orig_set_i_oc               		 143          %.2f         0           60          xxxx        xxxx        15
+B01.ETHAlarm.orig_set_u_ov    	        = 接地告警零序过压定值        				orig_set_u_ov               		 143          %.2f         0          100           xxxx        xxxx        15
+B01.BVAlarm.orig_set_t_bv   	        = 失压告警时间         				orig_set_t_bv               		 143          %.2f         0           60           xxxx        xxxx        15
+B01.BVAlarm.orig_set_u_bv    	        = 失压告警电压         				orig_set_u_bv               		 143          %.2f         0           220           xxxx        xxxx        30
+B01.OVAlarm.orig_set_t_ov   	        = 过压告警时间         				orig_set_t_ov               		 143          %.2f         0           100           xxxx        xxxx        15
+B01.OVAlarm.orig_set_u_ov    	        = 过压告警电压         				orig_set_u_ov               		 143          %.2f         100           220           xxxx        xxxx        115
+B01.ROVAlarm.orig_set_t_ov   	        = 零序过压告警时间         				orig_set_t_ov               		 143          %.2f         0           60           xxxx        xxxx        15
+B01.ROVAlarm.orig_set_u_ov    	        = 零序过压告警电压         				orig_set_u_ov               		 143          %.2f         0           100           xxxx        xxxx        30
+B01.CalcSPeth.orig_set_speth_3U0qd    	= 小电流接地零序启动电压 		orig_set_speth_3U0qd             143          %.2f        3           100           xxxx        xxxx        25
+B01.CalcSPeth.orig_set_speth_3I0qd      = 小电流接地零序启动电流 		orig_set_speth_3I0qd             143          %.2f        0           60            xxxx        xxxx        2
+B01.CalcSPeth.orig_set_t_speth_alm   	  = 小电流接地故障告警时间		orig_set_t_speth_alm             143          %.2f        0.01        7200          xxxx        xxxx        5
+B01.CalcSPeth.orig_set_t_speth_trip   	= 小电流接地故障跳闸时间  	orig_set_t_speth_trip            143          %.2f        0.01        7200          xxxx        xxxx        10
+B01.OpenPole.orig_set_t_shjs   	    = 手合加速开放时间     				orig_set_t_shjs              		 143          %.2f         0.1          60           xxxx        xxxx        3
+B01.OpenPole.orig_set_t_chjs   	    = 重合加速开放时间     				orig_set_t_chjs              		 143          %.2f         0.1          60           xxxx        xxxx        3
+B01.ARLogic.orig_set_t_ar_led
+B01.TripLogic.orig_set_t_trip_led   	    = 跳合闸灯自动复归时间     				orig_set_t_trip_led              		 143          %.2f         0.1          18000           xxxx        xxxx        1800
+B01.phOC01.setswit_oc_trip    	        = 过流1段跳闸         				setswit_oc_trip               		 15          %d         0           1           xxxx        xxxx        1
+B01.phOC02.setswit_oc_trip    	        = 过流2段跳闸         				setswit_oc_trip               		 15          %d         0           1           xxxx        xxxx        1
+B01.phOC03.setswit_oc_trip    	        = 过流3段跳闸         				setswit_oc_trip               		 15          %d         0           1           xxxx        xxxx        1
+B01.phOC01.setswit_oc_alm    	        = 过流1段告警         				setswit_oc_alm               		 15          %d         0           1           xxxx        xxxx        1
+B01.phOC02.setswit_oc_alm    	        = 过流2段告警         				setswit_oc_alm               		 15          %d         0           1           xxxx        xxxx        1
+B01.phOC03.setswit_oc_alm    	        = 过流3段告警         				setswit_oc_alm               		 15          %d         0           1           xxxx        xxxx        1
+B01.phOC01.setswit_oc_dir                = 过流1段经方向         				setswit_oc_dir               		 15          %d         0           1           xxxx        xxxx        1
+B01.phOC02.setswit_oc_dir                = 过流2段经方向         				setswit_oc_dir               		 15          %d         0           1           xxxx        xxxx        1
+B01.phOC03.setswit_oc_dir    	        = 过流3段经方向         				setswit_oc_dir               		 15          %d         0           1           xxxx        xxxx        1
+B01.phOC01.setswit_oc_vce             = 过流1段经复压          				setswit_oc_vce               		 15          %d         0           1           xxxx        xxxx        1
+B01.phOC02.setswit_oc_vce             = 过流2段经复压          				setswit_oc_vce               		 15          %d         0           1           xxxx        xxxx        1
+B01.phOC03.setswit_oc_vce  	          = 过流3段经复压          				setswit_oc_vce               		 15          %d         0           1           xxxx        xxxx        1
+B01.phOC01.setswit_oc_h2b    	          = 过流1段经励磁涌流   		B01.phOC01.setswit_oc_h2b    		 15         %d         0           1           xxxx        xxxx        0   
+B01.phOC02.setswit_oc_h2b    	           = 过流2段经励磁涌流   		B01.phOC01.setswit_oc_h2b    		 15         %d         0           1           xxxx        xxxx        0   
+B01.phOC03.setswit_oc_h2b    	          = 过流3段经励磁涌流   		B01.phOC03.setswit_oc_h2b    		 15         %d         0           1           xxxx        xxxx        0
+B01.PTFail.setswit_pt_check    	        = PT断线检测退出         				setswit_pt_check               		 15          %d         0           1           xxxx        xxxx        0
+B01.CalcOC.setswit_dx_blk_oc    	      = PT断线退电压过流         				setswit_dx_blk_oc               		 15          %d         0           1           xxxx        xxxx        0
+B01.ROC01.setswit_oc_trip    	        = 零序过流1段跳闸         				setswit_oc_trip               		 15          %d         0           1           xxxx        xxxx        1
+B01.ROC02.setswit_oc_trip    	        = 零序过流2段跳闸         				setswit_oc_trip               		 15          %d         0           1           xxxx        xxxx        1
+B01.ROC01.setswit_oc_alm    	        = 零序过流1段告警         				setswit_oc_alm               		 15          %d         0           1           xxxx        xxxx        1
+B01.ROC02.setswit_oc_alm    	        = 零序过流2段告警         				setswit_oc_alm               		 15          %d         0           1           xxxx        xxxx        1
+B01.ROC01.setswit_oc_dir    	        = 零序过流1段经方向         				setswit_oc_dir               		 15          %d         0           1           xxxx        xxxx        1
+B01.ROC02.setswit_oc_dir    	        = 零序过流2段经方向         				setswit_oc_dir               		 15          %d         0           1           xxxx        xxxx        1
+B01.CalcROC.orig_set_lean_angle1    	        
+B01.CalcROC.orig_set_lean_angle2    	        = 零序方向角         				orig_set_lean_angle1               		 15          %.2f         0           360           xxxx        xxxx        78
+B01.CalcROC.setswit_dx_blk_oc    	        = PT断线退方向零序         				setswit_dx_blk_oc               		 15          %d         0           1           xxxx        xxxx        0
+B01.ARLogic.setswit_ar_on  	        = 重合闸         				setswit_ar_on               		 15          %d         0           1           xxxx        xxxx        1
+B01.ARLogic.setswit_ar_off  	        = 停用重合闸         				setswit_ar_off               		 15          %d         0           1           xxxx        xxxx        0
+B01.ARLogic.setswit_chk_twj  	        = TWJ启动重合闸         				setswit_chk_twj               		 15          %d         0           1           xxxx        xxxx        0
+B01.ARLogic.setswit_chk_syn 	        = 检同期         				setswit_chk_syn               		 0          %d         0           1           xxxx        xxxx        0
+B01.ARLogic.setswit_chk_syn_vl 	        = 检线无压母有压         				setswit_chk_syn_vl               		 0          %d         0           1           xxxx        xxxx        0
+B01.ARLogic.setswit_chk_bus_vl 	        = 检线有压母无压         				setswit_chk_bus_vl               		 0          %d         0           1           xxxx        xxxx        0
+B01.ARLogic.setswit_chk_bus_syn_vl 	        = 检线无压母无压         				setswit_chk_bus_syn_vl               		 0          %d         0           1           xxxx        xxxx        0
+B01.ARLogic.setswit_nochk 	        = 不检         				setswit_nochk               		 0          %d         0           1           xxxx        xxxx        0
+B01.ARLogic.setswit_chk_bus_yy 	        = 检母线有压         				setswit_chk_bus_yy               		 15          %d         0           1           xxxx        xxxx        0
+B01.ARLogic.setswit_vl_eq_syn 	        = 检无压时检同期         				setswit_vl_eq_syn               		 0          %d         0           1           xxxx        xxxx        0
+B01.OpenPole.setswit_js 	        = 重合闸后加速         				setswit_js               		 15          %d         0           1           xxxx        xxxx        1
+B01.TripLogic.setswit_i_bc 	        = 大电流闭重         				setswit_i_bc               		 15          %d         0           1           xxxx        xxxx        0
+B01.TripLogic.setswit_i_fc 	        = 大电流禁跳         				setswit_i_fc               		 15          %d         0           1           xxxx        xxxx        0
+B01.ARLogic.setswit_ptdx_bc 	        = PT断线闭锁重合闸         				setswit_ptdx_bc               		 15          %d         0           1           xxxx        xxxx        1
+B01.ARLogic.setswit_ptdx_bc_auto 	        = En_PTBC_AUTO         				setswit_ptdx_bc_auto               		 0          %d         0           1           xxxx        xxxx        1
+B01.SotfROC.setswit_sotf_oc            = 零序过流后加速保护         				setswit_sotf_oc               		 15          %d         0           1           xxxx        xxxx        1
+B01.SotfPHOC.setswit_sotf_oc 	        = 过流后加速保护         				setswit_sotf_oc               		 15          %d         0           1           xxxx        xxxx        1
+B01.SotfROC.setswit_sotf_oc_dir
+B01.SotfPHOC.setswit_sotf_oc_dir 	        = 加速过电流经方向         				setswit_sotf_oc_dir               		 0          %d         0           1           xxxx        xxxx        0
+B01.SotfPHOC.setswit_sotf_oc_vce 	        = 加速过电流经复压         				setswit_sotf_oc_vce               		 0          %d         0           1           xxxx        xxxx        0
+B01.SotfPHOC.setswit_sotf_oc_h2b     = 过流后加速投涌流闭锁			setswit_sotf_oc_h2b          		 0          %d         0           1           xxxx        xxxx        0
+B01.OverLoad.setswit_ol1	        = 过负荷跳闸         				setswit_ol1               		0         %d         0           1           xxxx        xxxx        1
+B01.OverLoad.setswit_ol2 	        = 过负荷告警         				setswit_ol2               		 0          %d         0           1           xxxx        xxxx        1
+B01.BVAlarm.setswit_bv 	        = 失压告警         				setswit_bv               		 15          %d         0           1           xxxx        xxxx        1
+B01.OVAlarm.setswit_ov 	        = 过压告警         				setswit_ov               		 15          %d         0           1           xxxx        xxxx        1
+B01.ROVAlarm.setswit_ov 	        = 零序过压告警         				setswit_ov               		 15          %d         0           1           xxxx        xxxx        1
+B01.ETHAlarm.setswit_ov 	        = 接地告警         				setswit_ov               		 15          %d         0           1           xxxx        xxxx        1
+B01.CalcSPeth.setswit_speth_alm 	     = 小电流接地告警        			  setswit_speth_alm                15         %d         0           1           xxxx        xxxx        1
+B01.CalcSPeth.setswit_speth_alm_eve 	 = 事故总判小电流接地告警       setswit_speth_alm_eve            0         %d         0           1           xxxx        xxxx        0
+B01.CalcSPeth.setswit_speth_trip 	     = 小电流接地跳闸        			  setswit_speth_trip               15         %d         0           1           xxxx        xxxx        1
+B01.CalcSPeth.setswit_speth_nopt 	     = 小电流接地无PT模式   	      setswit_speth_nopt               15         %d         0           1           xxxx        xxxx        0
+B01.CalcSPeth.setswit_u0sum 	         = 小电流接地自产3U0   	        setswit_u0sum               		 15         %d         0           1           xxxx        xxxx        1
+B01.ARLogic.setswit_hzfg 	         = 故障指示合闸复归   	        setswit_hzfg               		 15         %d         0           1           xxxx        xxxx        1
+B01.ARLogic.setswit_zdfg 	         = 故障指示自动复归   	        setswit_hzfg               		 15         %d         0           1           xxxx        xxxx        1
+B01.phOC01.orig_trip_matrix
+B01.phOC02.orig_trip_matrix
+B01.phOC03.orig_trip_matrix
+B01.ROC01.orig_trip_matrix
+B01.ROC02.orig_trip_matrix
+B01.SotfPHOC.orig_trip_matrix
+B01.SotfROC.orig_trip_matrix
+B01.CalcSPeth.orig_trip_matrix
+B01.OverLoad.orig_trip_matrix        = trip_matrix         				trip_matrix               		 0          %d         0           1           xxxx        xxxx        1
+B01.phOC01.setswit_oc_nopwr
+B01.phOC02.setswit_oc_nopwr
+B01.phOC03.setswit_oc_nopwr
+B01.ROC01.setswit_oc_nopwr
+B01.ROC02.setswit_oc_nopwr        = 过流经停电跳闸         		setswit_oc_nopwr               		 0          %d         0           1           xxxx        xxxx        0
+
+
+
+[User_Settings NUM=19 MULTI-SET=0 交流精度手动调整定值 User_Settings ]
+B01.MeasData.set_corr_ua  = A相电压校正系数     K_Calbr_Ua     15          %5d         9000        11000       xxxx        xxxx        10000
+B01.MeasData.set_corr_ub  = B相电压校正系数     K_Calbr_Ub     15          %5d         9000        11000       xxxx        xxxx        10000
+B01.MeasData.set_corr_uc  = C相电压校正系数     K_Calbr_Uc     15          %5d         9000        11000       xxxx        xxxx        10000
+B01.MeasData.set_corr_uab = AB线电压校正系数    K_Calbr_Uab    15          %5d         9000        11000       xxxx        xxxx        10000
+B01.MeasData.set_corr_ubc = BC线电压校正系数    K_Calbr_Ubc    15          %5d         9000        11000       xxxx        xxxx        10000
+B01.MeasData.set_corr_uca = CA线电压校正系数    K_Calbr_Ubc    15          %5d         9000        11000       xxxx        xxxx        10000
+B01.MeasData.set_corr_ia  = A相电流校正系数     K_Calbr_Ia     15          %5d         9000        11000       xxxx        xxxx        10000
+B01.MeasData.set_corr_ib  = B相电流校正系数     K_Calbr_Ib     15          %5d         9000        11000       xxxx        xxxx        10000
+B01.MeasData.set_corr_ic  = C相电流校正系数     K_Calbr_Ic     15          %5d         9000        11000       xxxx        xxxx        10000
+B01.MeasData.set_coska    = A相有功校正系数     K_Calbr_Pa     15          %5d         -11000      11000       xxxx        xxxx        10000
+B01.MeasData.set_sinka    = A相无功校正系数     K_Calbr_Qa     15          %5d         -11000      11000       xxxx        xxxx        0
+B01.MeasData.set_coskb    = B相有功校正系数     K_Calbr_Pb     15          %5d         -11000      11000       xxxx        xxxx        10000
+B01.MeasData.set_sinkb    = B相无功校正系数     K_Calbr_Qb     15          %5d         -11000      11000       xxxx        xxxx        0
+B01.MeasData.set_coskc    = C相有功校正系数     K_Calbr_Pc     15          %5d         -11000      11000       xxxx        xxxx        10000
+B01.MeasData.set_sinkc    = C相无功校正系数     K_Calbr_Qc     15          %5d         -11000      11000       xxxx        xxxx        0
+B01.MeasData.set_coskab   = AB相有功校正系数    K_Calbr_Pab    15*B01.MeasData.setswit_twophase          %5d         -11000      11000       xxxx        xxxx        10000
+B01.MeasData.set_sinkab   = AB相无功校正系数    K_Calbr_Qab    15*B01.MeasData.setswit_twophase          %5d         -11000      11000       xxxx        xxxx        0
+B01.MeasData.set_coskbc   = BC相有功校正系数    K_Calbr_Pbc    15*B01.MeasData.setswit_twophase          %5d         -11000      11000       xxxx        xxxx        10000
+B01.MeasData.set_sinkbc   = BC相无功校正系数    K_Calbr_Qbc    15*B01.MeasData.setswit_twophase          %5d         -11000      11000       xxxx        xxxx        0
+
+
+[User_Settings NUM=66 MULTI-SET=0 遥信遥控定值 User_Settings ]
+B01.BISmpl.bi_dly_set01         = 开入01延时           BISmpl.bi_dly_set01              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set02         = 开入02延时           BISmpl.bi_dly_set02              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set03         = 开入03延时           BISmpl.bi_dly_set03              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set04         = 开入04延时           BISmpl.bi_dly_set04              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set05         = 开入05延时           BISmpl.bi_dly_set05              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set06         = 开入01延时           BISmpl.bi_dly_set06              15            %d          10           1000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set07         = 开入02延时           BISmpl.bi_dly_set07              15            %d          10           1000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set08         = 开入03延时           BISmpl.bi_dly_set08              15            %d          10           1000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set09         = 开入04延时           BISmpl.bi_dly_set09              15            %d          10           1000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set10         = 开入05延时           BISmpl.bi_dly_set10              15            %d          10           1000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set11         = 开入06延时           BISmpl.bi_dly_set11              15            %d          10           1000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set12         = 开入07延时           BISmpl.bi_dly_set12              15            %d          10           1000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set13         = 开入08延时           BISmpl.bi_dly_set13              15            %d          10           1000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set14         = 开入14延时           BISmpl.bi_dly_set14              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set15         = 开入15延时           BISmpl.bi_dly_set15              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set16         = 开入16延时           BISmpl.bi_dly_set16              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set17         = 开入17延时           BISmpl.bi_dly_set17              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set18         = 开入18延时           BISmpl.bi_dly_set18              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set19         = 开入19延时           BISmpl.bi_dly_set19              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set20         = 开入20延时           BISmpl.bi_dly_set20              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set21         = 开入21延时           BISmpl.bi_dly_set21              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set22         = 开入22延时           BISmpl.bi_dly_set22              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set23         = 开入23延时           BISmpl.bi_dly_set23              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set24         = 开入24延时           BISmpl.bi_dly_set24              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set25         = 开入25延时           BISmpl.bi_dly_set25              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set26         = 开入26延时           BISmpl.bi_dly_set26              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set27         = 开入27延时           BISmpl.bi_dly_set27              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set28         = 开入28延时           BISmpl.bi_dly_set28              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set29         = 开入29延时           BISmpl.bi_dly_set29              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set30         = 开入30延时           BISmpl.bi_dly_set30              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set31         = 开入31延时           BISmpl.bi_dly_set31              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_dly_set32         = 开入32延时           BISmpl.bi_dly_set32              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set01         = 开入01展宽           BISmpl.bi_ext_set01              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set02         = 开入02展宽           BISmpl.bi_ext_set02              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set03         = 开入03展宽           BISmpl.bi_ext_set03              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set04         = 开入04展宽           BISmpl.bi_ext_set04              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set05         = 开入05展宽           BISmpl.bi_ext_set05              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set06         = 开入01展宽           BISmpl.bi_ext_set06              15            %d          0           1000           xxxx        xxxx        0
+B01.BISmpl.bi_ext_set07         = 开入02展宽           BISmpl.bi_ext_set07              15            %d          0           1000           xxxx        xxxx        0
+B01.BISmpl.bi_ext_set08         = 开入03展宽           BISmpl.bi_ext_set08              15            %d          0           1000           xxxx        xxxx        0
+B01.BISmpl.bi_ext_set09         = 开入04展宽           BISmpl.bi_ext_set09              15            %d          0           1000           xxxx        xxxx        0
+B01.BISmpl.bi_ext_set10         = 开入05展宽           BISmpl.bi_ext_set10              15            %d          0           1000           xxxx        xxxx        0
+B01.BISmpl.bi_ext_set11         = 开入06展宽           BISmpl.bi_ext_set11              15            %d          0           1000           xxxx        xxxx        0
+B01.BISmpl.bi_ext_set12         = 开入07展宽           BISmpl.bi_ext_set12              15            %d          0           1000           xxxx        xxxx        0
+B01.BISmpl.bi_ext_set13         = 开入08展宽           BISmpl.bi_ext_set13              15            %d          0           1000           xxxx        xxxx        0
+B01.BISmpl.bi_ext_set14         = 开入09展宽           BISmpl.bi_ext_set14              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set15         = 开入10展宽           BISmpl.bi_ext_set15              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set16         = 开入16展宽           BISmpl.bi_ext_set16              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set17         = 开入17展宽           BISmpl.bi_ext_set17              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set18         = 开入18展宽           BISmpl.bi_ext_set18              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set19         = 开入19展宽           BISmpl.bi_ext_set19              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set20         = 开入20展宽           BISmpl.bi_ext_set20              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set21         = 开入21展宽           BISmpl.bi_ext_set21              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set22         = 开入22展宽           BISmpl.bi_ext_set22              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set23         = 开入23展宽           BISmpl.bi_ext_set23              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set24         = 开入24展宽           BISmpl.bi_ext_set24              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set25         = 开入25展宽           BISmpl.bi_ext_set25              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set26         = 开入26展宽           BISmpl.bi_ext_set26              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set27         = 开入27展宽           BISmpl.bi_ext_set27              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set28         = 开入28展宽           BISmpl.bi_ext_set28              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set29         = 开入29展宽           BISmpl.bi_ext_set29              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set30         = 开入30展宽           BISmpl.bi_ext_set30              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set31         = 开入31展宽           BISmpl.bi_ext_set31              0            %d          0           20000           xxxx        xxxx        40
+B01.BISmpl.bi_ext_set32         = 开入32展宽           BISmpl.bi_ext_set32              0            %d          0           20000           xxxx        xxxx        40
+B01.CTRL01.set_yttime = 遥控01分闸脉宽:mS   Ctrl1.t_PW_Opn     15          %7.3f       10          99000       1           1000        1000
+B01.CTRL01.set_yhtime = 遥控01合闸脉宽:mS   Ctrl1.t_PW_Cls     15          %7.3f       10          99000       1           1000        1000
+

@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="6" />
+	<Project>
+		<Option title="pjt" />
+		<Option pch_mode="2" />
+		<Option compiler="gcc" />
+		<Build>
+			<Target title="Debug">
+				<Option output="bin/Debug/pjt" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/Debug/" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-g" />
+				</Compiler>
+			</Target>
+			<Target title="Release">
+				<Option output="bin/Release/pjt" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/Release/" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-O2" />
+				</Compiler>
+				<Linker>
+					<Add option="-s" />
+				</Linker>
+			</Target>
+		</Build>
+		<Compiler>
+			<Add option="-Wall" />
+		</Compiler>
+		<Unit filename="../../../com_app/FuncClock.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../com_app/FuncClock.h" />
+		<Unit filename="../../../com_app/FuncLink_UP.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../com_app/FuncLink_UP.h" />
+		<Unit filename="../../../com_app/FuncNorm.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../com_app/FuncNorm.h" />
+		<Unit filename="../../../com_app/FuncSem.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../com_app/FuncSem.h" />
+		<Unit filename="../../../com_app/FuncTcp.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../com_app/FuncTcp.h" />
+		<Unit filename="../../../com_app/FuncUdp.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../com_app/FuncUdp.h" />
+		<Unit filename="../../../com_app/TypeDefine.h" />
+		<Unit filename="../../../com_app/cJSON.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../com_app/cJSON.h" />
+		<Unit filename="../../../com_plat/INC/DataLogExtern.h" />
+		<Unit filename="../../../com_plat/INC/Ethernet.h" />
+		<Unit filename="../../../com_plat/INC/EventExtern.h" />
+		<Unit filename="../../../com_plat/INC/HMISub.h" />
+		<Unit filename="../../../com_plat/INC/Hmicommon.h" />
+		<Unit filename="../../../com_plat/INC/PrintExtern.h" />
+		<Unit filename="../../../com_plat/INC/SRAMManager.h" />
+		<Unit filename="../../../com_plat/INC/WaveExtern.h" />
+		<Unit filename="../../../com_plat/INC/glb.h" />
+		<Unit filename="../../../com_plat/INC/sc_itf.h" />
+		<Unit filename="../../../com_plat/INC/version.h" />
+		<Unit filename="../../../com_plat/SRC/Ethernet.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../com_plat/SRC/FaultInfo.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../com_plat/SRC/HMISub.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../com_plat/SRC/SRAMManager.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/INC/ChanStatistic.h" />
+		<Unit filename="../../../slave/INC/ChanSuperv.h" />
+		<Unit filename="../../../slave/INC/DataLog.h" />
+		<Unit filename="../../../slave/INC/Event.h" />
+		<Unit filename="../../../slave/INC/EventExtern.h" />
+		<Unit filename="../../../slave/INC/LedSignal.h" />
+		<Unit filename="../../../slave/INC/LogicFuncs.h" />
+		<Unit filename="../../../slave/INC/Parse996Xml.h" />
+		<Unit filename="../../../slave/INC/SlaveExtInit.h" />
+		<Unit filename="../../../slave/INC/SlaveInit.h" />
+		<Unit filename="../../../slave/INC/Statistic.h" />
+		<Unit filename="../../../slave/INC/SubLcd.h" />
+		<Unit filename="../../../slave/INC/SyncTime.h" />
+		<Unit filename="../../../slave/INC/SyncTimeDra62x.h" />
+		<Unit filename="../../../slave/INC/Syntax.h" />
+		<Unit filename="../../../slave/INC/Wave.h" />
+		<Unit filename="../../../slave/INC/WaveAppContent.h" />
+		<Unit filename="../../../slave/INC/WaveChild.h" />
+		<Unit filename="../../../slave/INC/WaveExtern.h" />
+		<Unit filename="../../../slave/INC/WaveLong.h" />
+		<Unit filename="../../../slave/SRC/AppInit.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/ChanStatistic.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/ChanStatisticInit.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/ChanSuperv.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/ChanSupervInit.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/DataLog.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/DataLogInit.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/DataLogThread.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/Event.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/EventInit.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/LedSignal.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/LedSignalInit.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/LiteWave.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/LiteWaveCopyData.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/LiteWaveInit.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/LiteWaveThread.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/LogicFuncs.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/LogicInit.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/Parse996Xml.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/SlaveExtInit.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/SlaveInit.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/Statistic.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/StatisticInit.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/SubLcd.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/SyncTime.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/SyncTimeDra62x.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/Syntax.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/Wave.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/WaveAppContent.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/WaveChild.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/WaveChildCopyData.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/WaveChildInit.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/WaveChildThread.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/WaveCopyData.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/WaveExtractRec.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/WaveInit.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/WaveLong.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../slave/SRC/WaveThread.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../inc/ModBackDoor.h" />
+		<Unit filename="../../inc/ModDataManage_60870.h" />
+		<Unit filename="../../inc/ModProtocal_101S.h" />
+		<Unit filename="../../inc/libxml/DOCBparser.h" />
+		<Unit filename="../../inc/libxml/HTMLparser.h" />
+		<Unit filename="../../inc/libxml/HTMLtree.h" />
+		<Unit filename="../../inc/libxml/SAX.h" />
+		<Unit filename="../../inc/libxml/SAX2.h" />
+		<Unit filename="../../inc/libxml/c14n.h" />
+		<Unit filename="../../inc/libxml/catalog.h" />
+		<Unit filename="../../inc/libxml/chvalid.h" />
+		<Unit filename="../../inc/libxml/debugXML.h" />
+		<Unit filename="../../inc/libxml/dict.h" />
+		<Unit filename="../../inc/libxml/encoding.h" />
+		<Unit filename="../../inc/libxml/entities.h" />
+		<Unit filename="../../inc/libxml/globals.h" />
+		<Unit filename="../../inc/libxml/hash.h" />
+		<Unit filename="../../inc/libxml/list.h" />
+		<Unit filename="../../inc/libxml/nanoftp.h" />
+		<Unit filename="../../inc/libxml/nanohttp.h" />
+		<Unit filename="../../inc/libxml/parser.h" />
+		<Unit filename="../../inc/libxml/parserInternals.h" />
+		<Unit filename="../../inc/libxml/pattern.h" />
+		<Unit filename="../../inc/libxml/relaxng.h" />
+		<Unit filename="../../inc/libxml/schemasInternals.h" />
+		<Unit filename="../../inc/libxml/schematron.h" />
+		<Unit filename="../../inc/libxml/threads.h" />
+		<Unit filename="../../inc/libxml/tree.h" />
+		<Unit filename="../../inc/libxml/uri.h" />
+		<Unit filename="../../inc/libxml/valid.h" />
+		<Unit filename="../../inc/libxml/xinclude.h" />
+		<Unit filename="../../inc/libxml/xlink.h" />
+		<Unit filename="../../inc/libxml/xmlIO.h" />
+		<Unit filename="../../inc/libxml/xmlautomata.h" />
+		<Unit filename="../../inc/libxml/xmlerror.h" />
+		<Unit filename="../../inc/libxml/xmlexports.h" />
+		<Unit filename="../../inc/libxml/xmlmemory.h" />
+		<Unit filename="../../inc/libxml/xmlmodule.h" />
+		<Unit filename="../../inc/libxml/xmlreader.h" />
+		<Unit filename="../../inc/libxml/xmlregexp.h" />
+		<Unit filename="../../inc/libxml/xmlsave.h" />
+		<Unit filename="../../inc/libxml/xmlschemas.h" />
+		<Unit filename="../../inc/libxml/xmlschemastypes.h" />
+		<Unit filename="../../inc/libxml/xmlstring.h" />
+		<Unit filename="../../inc/libxml/xmlunicode.h" />
+		<Unit filename="../../inc/libxml/xmlversion.h" />
+		<Unit filename="../../inc/libxml/xmlwriter.h" />
+		<Unit filename="../../inc/libxml/xpath.h" />
+		<Unit filename="../../inc/libxml/xpathInternals.h" />
+		<Unit filename="../../inc/libxml/xpointer.h" />
+		<Unit filename="../../inc/listbuf.h" />
+		<Unit filename="../../inc/uart.h" />
+		<Unit filename="../../src/AppInit.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../src/ModBackDoor.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../src/ModDataManage_60870.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../src/ModProtocal_101S.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../src/listbuf.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../src/uart.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Extensions />
+	</Project>
+</CodeBlocks_project_file>

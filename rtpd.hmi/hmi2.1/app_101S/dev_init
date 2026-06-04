@@ -1,0 +1,77 @@
+#!/bin/sh
+
+RTPD_HOME_DIR="/home"
+RTPD_USR_DIR="${RTPD_HOME_DIR}/.usr"
+RTPD_WAVE_DIR="${RTPD_HOME_DIR}/wave"
+RTPD_BACKUP_DIR="${RTPD_HOME_DIR}/backup"
+EMMC_DEV="mmcblk0"
+cp /home/libsqlite3.so.0 /lib   
+if [ ! -d $RTPD_USR_DIR ]; then
+    rm -f $RTPD_USR_DIR
+    mkdir $RTPD_USR_DIR
+fi
+
+if [ ! -d $RTPD_USR_DIR/bin ]; then
+    rm -f $RTPD_USR_DIR/bin
+    mkdir $RTPD_USR_DIR/bin
+fi
+
+if [ ! -d $RTPD_USR_DIR/sbin ]; then
+    rm -f $RTPD_USR_DIR/sbin
+    mkdir $RTPD_USR_DIR/sbin
+fi
+
+ln -s $RTPD_USR_DIR /usr
+
+if [ ! -e /usr/bin/7z ]; then
+    ln -s /bin/7z /usr/bin/7z
+fi
+
+if [ ! -d $RTPD_WAVE_DIR ]; then
+    rm -f $RTPD_WAVE_DIR
+    mkdir $RTPD_WAVE_DIR
+fi
+
+to_format_emmc=0
+part_line=`cat /proc/partitions | grep "\b${EMMC_DEV}p1\b"`
+if [ -n "${part_line}" ]; then
+    mount -t btrfs "/dev/${EMMC_DEV}p1" $RTPD_WAVE_DIR
+    if [ $? -ne 0 ]; then
+        to_format_emmc=1
+    fi
+else
+    part_line=`cat /proc/partitions | grep "\b${EMMC_DEV}\b"`
+    if [ -n "${part_line}" ]; then
+        to_format_emmc=1
+    fi
+fi
+
+if [ -e format_wave_partition ]; then
+    if [ $to_format_emmc -ne 0 ]; then
+        /bin/format_emmc
+        mount -t btrfs "/dev/${EMMC_DEV}p1" $RTPD_WAVE_DIR
+    fi
+    rm -rf format_wave_partition
+fi
+
+if [ ! -d $RTPD_BACKUP_DIR ]; then
+    rm -f $RTPD_BACKUP_DIR
+    mkdir $RTPD_BACKUP_DIR
+fi
+
+mount -t tmpfs tmpfs -o size=64M $RTPD_BACKUP_DIR
+
+vsftpd &
+
+cp /home/cfg.db /home/wave/
+
+if [ -f mcpu_download ]; then
+    mv mcpu_download mcpu
+fi
+
+if [ -f mcpu ]; then
+    if [ ! -x mcpu ]; then
+        chmod +x mcpu
+    fi
+    ./mcpu &
+fi
