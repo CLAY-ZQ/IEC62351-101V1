@@ -2,8 +2,8 @@
  * @Author: clay
  * @Date: 2025-07-28 14:31:50
  * @LastEditors: clay
- * @LastEditTime: 2026-05-15 12:41:19
- * @FilePath: \IEC101_IEC62351-2026年5月12日134024\rtpd.hmi\hmi2.1\app_101S\src\_security.c
+ * @LastEditTime: 2026-06-23 17:37:45
+ * @FilePath: \IEC101_IEC62351-2026年6月4日121934\rtpd.hmi\hmi2.1\app_101S\src\_security.c
  * @Description: 
  * 
  * Copyright (c) 2025 by ${git_name_email}, All Rights Reserved. 
@@ -209,6 +209,7 @@ struct security {
     APP_60870                 *app;                                                                   
     Uint8                     cur_status;                                                             /**< ASDU分段控制状态机状态 */
     Uint8                     asn;                                                                    /**< 分段控制序号 */
+    Uint8                     rx_asdu_valid;                                                          /**< 接收到的ASDU有效标志 */
     struct ASDU_BUFF          asduBuff;                                                             /**< ASDU缓冲区 */
     OBJ_ASDU_60870            recvOneASDU;                                                          /**< 接收到一个asdu */
     Uint8                     criticalAsduNum;                                                      /**< 配置的关键ASDU数量 */
@@ -683,7 +684,7 @@ security_t* security_new(APP_60870 *app)
     if (NULL != dp)
     {
         /*定义阈值统计计数器输出信号*/
-        defineSignalOut((Component*)mod_101s, (void*)&(dp->unexpectedMsgCnt),"UnexpectedMessages type=lu");
+        defineSignalOut((Component*)mod_101s, (void*)&(dp->unexpectedMsgCnt),"UnexpectedMessages type=lu ");
         defineSignalOut((Component*)mod_101s, (void*)&(dp->authenFailCnt),"AuthenticationFailures type=lu");
         defineSignalOut((Component*)mod_101s, (void*)&(dp->replyTimeoutCnt),"ReplyTimeouts type=lu");
         defineSignalOut((Component*)mod_101s, (void*)&(dp->rekeyDueToAuthenFailCnt),"RekeysDuetoAuthenticationFailure type=lu");
@@ -962,11 +963,12 @@ int Security_handle(security_t *dp, OBJ_ASDU_60870 *recvAsdu, QUEUE_ASDU_60870 *
                 }
                 challengeReplyFSM(dp, ev);
                 log_trace("dp->key_asdu_valid[%d]", dp->key_asdu_valid);
-                if ((dp->key_asdu_valid == 1) && recvAsdu->type == S_RP_NA_1)
+                if ((dp->key_asdu_valid == 1) && (dp->rx_asdu_valid == 1) && (recvAsdu->type == S_RP_NA_1))
                 {   
                     /*发送关键ASDU*/
                     dp->reply_timer_startup = 1;    //启动回复定时器，发送关键asdu，等待挑战
-                    dp->reply_timer_interval = 0;   
+                    dp->reply_timer_interval = 0;  
+                    // dp->reply_timer_interval = (dp->app->p_data->auth_reply_timeout)/TIMER_TICK;    //重置回复超时间隔 
 
                     // dp->key_asdu_valid = 0;
                     dp->sendKeyasduWaitReply = 1;   //等待控制站发送挑战消息
@@ -1316,7 +1318,7 @@ void SecurityEX_setTimestampResend(void *self, time_t ms)
 
             if(dp->reply_timer_startup == 1)  //回复超时统计没有超过阈值，再次重启定时器
             {
-                 dp->reply_timerout_flag = 0;
+                dp->reply_timerout_flag = 0;
                 dp->reply_timer_interval = (dp->app->p_data->auth_reply_timeout)/TIMER_TICK;    //重置回复超时间隔
             }
         // }
@@ -4295,6 +4297,7 @@ static void challengeReplyFSM(security_t *dp, Event ev)
 
                 dp->reply_timer_interval = 0;    //重置回复超时间隔
                 dp->reply_timer_startup = 1;    //启动回复定时器
+                // dp->reply_timer_interval = (dp->app->p_data->auth_reply_timeout)/TIMER_TICK;    //重置回复超时间隔
 
 
                 dp->criticalMsgRecvCnt ++;
@@ -4493,6 +4496,7 @@ static void challengeReplyFSM(security_t *dp, Event ev)
 
                 dp->reply_timer_startup = 1;    //回复超时统计没有超过阈值，再次重启定时器
                 dp->reply_timer_interval = 0;    //重置回复超时间隔
+                // dp->reply_timer_interval = (dp->app->p_data->auth_reply_timeout)/TIMER_TICK;    //重置回复超时间隔
 
             }
             else
@@ -4553,7 +4557,10 @@ static void challengeReplyFSM(security_t *dp, Event ev)
         {
             /*处理应答事件*/
             if(SecurityEX_recv_asdu(dp, &dp->recvOneASDU, dp->cur_status) != 1)     //分段接收
+            {
+                dp->rx_asdu_valid = 0;
                 break;
+            }
 
             if(dp->reply_timerout_flag == 1)
             {
@@ -4563,6 +4570,7 @@ static void challengeReplyFSM(security_t *dp, Event ev)
                 break;
             }
 
+            dp->rx_asdu_valid = 1;
             SecurityEX_assembly_asdu(dp, &asduEX);  //组装
             rst = procAsdu82_62351(dp, &asduEX);    /*处理应答消息*/
             log_trace("rst[%d]", rst);
@@ -4577,7 +4585,7 @@ static void challengeReplyFSM(security_t *dp, Event ev)
                 dp->reply_timer_startup = 0;            //停止回复计时器
                 // dp->reply_timer_interval = (dp->app->p_data->auth_reply_timeout)/TIMER_TICK;    //重置回复超时间隔
 
-                dp->authenMsgPassCnt ++;    //递增成功认证计数器
+                dp->authenMsgPassCnt++;    //递增成功认证计数器
                 writeOutVarVal((void*)&dp->authenMsgPassCnt);
                 dp->replyTimeoutCnt = 0;    //重置回复超时计数器
                 writeOutVarVal((void*)&dp->replyTimeoutCnt);

@@ -1817,53 +1817,53 @@ MOD_DATAMANAGE_60870 * newModDataManage_60870(MOD_DATAMANAGE_60870 *dp,Component
         defineSignalOut((Component *)dp,(void *)&(dp->common_yt_cnt[i]),local_buf);
     }
 
-    defineParameterWithCallback((Component *)dp, &dp->enable_security_ex, "enable_security_ex type=b", NULL, NULL);
-    defineParameterWithCallback((Component *)dp, &dp->userID, "userid type=cu  min=0 max=255", NULL, NULL);
+    defineParameterWithCallback((Component *)dp, &dp->enable_security_ex, "enable_security_ex type=b option=1", NULL, NULL);
+    defineParameterWithCallback((Component *)dp, &dp->userID, "userid type=cu  min=0 max=255 option=1", NULL, NULL);
     defineParameter((Component *)dp, (void *)dp->controlledName, "ControlledName type=s option=1 default=default");
-    defineParameterWithCallback((Component *)dp, &dp->HMAC_algo, "HMAC_algo type=sl list=reserve1 reserve2 reserve3 HMAC-SHA256-8 HMAC-SHA256-16 reserve4 AES-GMAC", NULL, NULL);
-    defineParameterWithCallback((Component *)dp, &dp->KWA_algo, "KWA_algo type=sl  list=unused AES-128 AES-256", NULL, NULL); 
+    defineParameterWithCallback((Component *)dp, &dp->HMAC_algo, "HMAC_algo type=sl option=1 list=reserve1 reserve2 reserve3 HMAC-SHA256-8 HMAC-SHA256-16 reserve4 AES-GMAC", NULL, NULL);
+    defineParameterWithCallback((Component *)dp, &dp->KWA_algo, "KWA_algo type=sl option=1  list=unused AES-128 AES-256", NULL, NULL); 
     // defineParameter((Component *)dp, (void*)&dp->KCM, "KCM type=sl option=1 list=reserve1 reserve2 reserve3 AES-128/HMAC-SHA-1 AES-256/HMAC-SHA-256 AES-256/AES-GMAC");
-    defineParameterWithCallback((Component *)dp, &dp->auth_reply_timeout, "auth_reply_timeout type=iu min=0 max=65535 unit=ms", NULL, dp); 
+    defineParameterWithCallback((Component *)dp, &dp->auth_reply_timeout, "auth_reply_timeout type=iu option=1 min=0 max=65535 unit=ms", NULL, dp); 
     // defineParameterWithCallback((Component *)dp, &dp->auth_reply_timeout_num, "auth_reply_timeout_num type=iu option=1 min=0 max=65535", NULL, NULL); 
-    defineParameterWithCallback((Component *)dp, &dp->AR_mode_enable, "AR_mode_enable type=cu min=0 max=1", NULL, NULL); 
-    defineParameterWithCallback((Component *)dp, &dp->err_msg_enable, "err_msg_enable type=cu  min=0 max=1", NULL, NULL); 
-    defineParameterWithCallback((Component *)dp, &dp->session_key_validity_period, "session_key_validity_period type=lu min=0 max=4294967295 unit=s", NULL, NULL); 
-    defineParameterWithCallback((Component *)dp, &dp->session_key_update_timeout, "session_key_update_timeout type=lu  min=0 max=4294967295 unit=s default=300", NULL, NULL); 
-    defineParameterWithCallback((Component *)dp, &dp->session_key_update_enable, "session_key_update_enable type=cu min=0 max=1", NULL, NULL); 
-    defineParameterWithCallback((Component *)dp, &dp->AuthChallengeDataLength, "AuthChallengeDataLength type=cu min=4 max=64 unit=byte defaut=20", NULL, NULL);
-    defineParameterWithCallback((Component *)dp, dp->Critical_ASDU, "Critical_ASDU type=s default=45,46,100,103 ", NULL, NULL);
-    defineParameter((Component *)dp, &dp->segment_len, "segment_len type=cu  min=1 max=255");
-    defineParameter((Component *)dp, &dp->max_session_status_count, "max_session_status_count type=cu min=1 max=255 default=5 option=1");
+    defineParameterWithCallback((Component *)dp, &dp->AR_mode_enable, "AR_mode_enable type=cu option=1 min=0 max=1", NULL, NULL); 
+    defineParameterWithCallback((Component *)dp, &dp->err_msg_enable, "err_msg_enable type=cu option=1 min=0 max=1", NULL, NULL); 
+    defineParameterWithCallback((Component *)dp, &dp->session_key_validity_period, "session_key_validity_period type=lu option=1 min=0 max=4294967295 unit=s", NULL, NULL); 
+    defineParameterWithCallback((Component *)dp, &dp->session_key_update_timeout, "session_key_update_timeout type=lu option=1 min=0 max=4294967295 unit=s default=300", NULL, NULL); 
+    defineParameterWithCallback((Component *)dp, &dp->session_key_update_enable, "session_key_update_enable type=cu option=1 min=0 max=1", NULL, NULL); 
+    defineParameterWithCallback((Component *)dp, &dp->AuthChallengeDataLength, "AuthChallengeDataLength type=cu option=1 min=4 max=64 unit=byte defaut=20", NULL, NULL);
+    defineParameterWithCallback((Component *)dp, dp->Critical_ASDU, "Critical_ASDU type=s option=1 default=45,46,100,103 ", NULL, NULL);
+    defineParameter((Component *)dp, &dp->segment_len, "segment_len type=cu  min=1 max=255 option=1");
+    defineParameter((Component *)dp, &dp->max_session_status_count, "max_session_status_count type=cu option=1 min=1 max=255 default=5");
 
-    defineParameterWithCallback((Component *)dp, &dp->unexpected_msg_threshold, "unexpected_msg_threshold type=iu  min=0 max=65535 default=3", NULL, NULL);  
-    defineParameterWithCallback((Component *)dp, &dp->auth_fail_threshold, "auth_fail_threshold type=iu  min=0 max=65535 default=5", NULL, NULL);            
-    defineParameterWithCallback((Component *)dp, &dp->reply_timeout_threshold, "reply_timeout_threshold type=iu  min=0 max=65535 default=3", NULL, NULL);    
-    defineParameterWithCallback((Component *)dp, &dp->auth_fail_update_key_threshold, "auth_fail_update_key_threshold type=iu  min=0 max=65535 default=3", NULL, NULL);
-    defineParameterWithCallback((Component *)dp, &dp->total_snd_msg_threshold, "total_snd_msg_threshold type=iu  min=0 max=65535 default=100", NULL, NULL);    
-    defineParameterWithCallback((Component *)dp, &dp->total_rcv_msg_threshold, "total_rcv_msg_threshold type=iu  min=0 max=65535 default=100", NULL, NULL);    
-    defineParameterWithCallback((Component *)dp, &dp->snd_key_asdu_threshold, "snd_key_asdu_threshold type=iu  min=0 max=65535 default=100", NULL, NULL);      
-    defineParameterWithCallback((Component *)dp, &dp->rcv_key_asdu_threshold, "rcv_key_asdu_threshold type=iu  min=0 max=65535 default=100", NULL, NULL);
-    defineParameterWithCallback((Component *)dp, &dp->discard_msg_threshold, "discard_msg_threshold type=iu  min=0 max=65535 default=10", NULL, NULL);      
-    defineParameterWithCallback((Component *)dp, &dp->snd_err_msg_threshold, "snd_err_msg_threshold type=iu  min=0 max=65535 default=10", NULL, NULL);    
-    defineParameterWithCallback((Component *)dp, &dp->rcv_err_msg_threshold, "rcv_err_msg_threshold type=iu  min=0 max=65535 default=10", NULL, NULL);      
-    defineParameterWithCallback((Component *)dp, &dp->auth_pass_threshold, "auth_pass_threshold type=iu  min=0 max=65535 default=100", NULL, NULL);      
-    defineParameterWithCallback((Component *)dp, &dp->update_session_key_threshold, "update_session_key_threshold type=iu  min=0 max=65535 default=10", NULL, NULL); 
-    defineParameterWithCallback((Component *)dp, &dp->update_fail_session_key_threshold, "update_fail_session_key_thres type=iu  min=0 max=65535 default=5", NULL, NULL);
+    defineParameterWithCallback((Component *)dp, &dp->unexpected_msg_threshold, "unexpected_msg_threshold type=iu option=1 min=0 max=65535 default=3", NULL, NULL);  
+    defineParameterWithCallback((Component *)dp, &dp->auth_fail_threshold, "auth_fail_threshold type=iu option=1 min=0 max=65535 default=5", NULL, NULL);            
+    defineParameterWithCallback((Component *)dp, &dp->reply_timeout_threshold, "reply_timeout_threshold type=iu option=1 min=0 max=65535 default=3", NULL, NULL);    
+    defineParameterWithCallback((Component *)dp, &dp->auth_fail_update_key_threshold, "auth_fail_update_key_threshold type=iu  option=1 min=0 max=65535 default=3", NULL, NULL);
+    defineParameterWithCallback((Component *)dp, &dp->total_snd_msg_threshold, "total_snd_msg_threshold type=iu option=1 min=0 max=65535 default=100", NULL, NULL);    
+    defineParameterWithCallback((Component *)dp, &dp->total_rcv_msg_threshold, "total_rcv_msg_threshold type=iu option=1 min=0 max=65535 default=100", NULL, NULL);    
+    defineParameterWithCallback((Component *)dp, &dp->snd_key_asdu_threshold, "snd_key_asdu_threshold type=iu option=1 min=0 max=65535 default=100", NULL, NULL);      
+    defineParameterWithCallback((Component *)dp, &dp->rcv_key_asdu_threshold, "rcv_key_asdu_threshold type=iu option=1 min=0 max=65535 default=100", NULL, NULL);
+    defineParameterWithCallback((Component *)dp, &dp->discard_msg_threshold, "discard_msg_threshold type=iu option=1 min=0 max=65535 default=10", NULL, NULL);      
+    defineParameterWithCallback((Component *)dp, &dp->snd_err_msg_threshold, "snd_err_msg_threshold type=iu option=1 min=0 max=65535 default=10", NULL, NULL);    
+    defineParameterWithCallback((Component *)dp, &dp->rcv_err_msg_threshold, "rcv_err_msg_threshold type=iu option=1  min=0 max=65535 default=10", NULL, NULL);      
+    defineParameterWithCallback((Component *)dp, &dp->auth_pass_threshold, "auth_pass_threshold type=iu option=1  min=0 max=65535 default=100", NULL, NULL);      
+    defineParameterWithCallback((Component *)dp, &dp->update_session_key_threshold, "update_session_key_threshold type=iu option=1 min=0 max=65535 default=10", NULL, NULL); 
+    defineParameterWithCallback((Component *)dp, &dp->update_fail_session_key_threshold, "update_fail_session_key_thres type=iu option=1 min=0 max=65535 default=5", NULL, NULL);
     
-    defineParameterWithCallback((Component *)dp, &dp->usIOA_unexpectedStatistic, "IOA_unexpectedStatistic type=iu  min=0 max=65535 default=1901", NULL, NULL); 
-    defineParameterWithCallback((Component *)dp, &dp->usIOA_authFailStatistic, "IOA_authFailStatistic type=iu  min=0 max=65535 default=1902", NULL, NULL);  
-    defineParameterWithCallback((Component *)dp, &dp->usIOA_replyTimeoutStatistic, "IOA_replyTimeoutStatistic type=iu  min=0 max=65535 default=1903", NULL, NULL);  
-    defineParameterWithCallback((Component *)dp, &dp->usIOA_authFailRekeyStatistic, "IOA_authFailRekeyStatistic type=iu  min=0 max=65535 default=1904", NULL, NULL);  
-    defineParameterWithCallback((Component *)dp, &dp->usIOA_totalSendMsgStatistic, "IOA_totalSendMsgStatistic type=iu  min=0 max=65535 default=1905", NULL, NULL);  
-    defineParameterWithCallback((Component *)dp, &dp->usIOA_totalRecvMsgStatistic, "IOA_totalRecvMsgStatistic type=iu  min=0 max=65535 default=1906", NULL, NULL);  
-    defineParameterWithCallback((Component *)dp, &dp->usIOA_SendCriticalMsgStatistic, "IOA_SendCriticalMsgStatistic type=iu  min=0 max=65535 default=1907", NULL, NULL); 
-    defineParameterWithCallback((Component *)dp, &dp->usIOA_RecvCriticalMsgStatistic, "IOA_RecvCriticalMsgStatistic type=iu  min=0 max=65535 default=1908", NULL, NULL);  
-    defineParameterWithCallback((Component *)dp, &dp->usIOA_discardMsgStatistic, "IOA_discardMsgStatistic type=iu  min=0 max=65535 default=1909", NULL, NULL); 
-    defineParameterWithCallback((Component *)dp, &dp->usIOA_SendErrorMsgStatistic, "IOA_SendErrorMsgStatistic type=iu  min=0 max=65535 default=1910", NULL, NULL);  
-    defineParameterWithCallback((Component *)dp, &dp->usIOA_RecvErrorMsgStatistic, "IOA_RecvErrorMsgStatistic type=iu  min=0 max=65535 default=1911", NULL, NULL);  
-    defineParameterWithCallback((Component *)dp, &dp->usIOA_authPassStatistic, "IOA_authPassStatistic type=iu  min=0 max=65535 default=1912", NULL, NULL);  
-    defineParameterWithCallback((Component *)dp, &dp->usIOA_sessionRekeyStatistic, "IOA_sessionRekeyStatistic type=iu  min=0 max=65535 default=1913", NULL, NULL);  
-    defineParameterWithCallback((Component *)dp, &dp->usIOA_sessionRekeyFailStatistic, "IOA_sessionRekeyFailStatistic type=iu  min=0 max=65535 default=1914", NULL, NULL);  
+    defineParameterWithCallback((Component *)dp, &dp->usIOA_unexpectedStatistic, "IOA_unexpectedStatistic type=iu option=1  min=0 max=65535 default=1901", NULL, NULL); 
+    defineParameterWithCallback((Component *)dp, &dp->usIOA_authFailStatistic, "IOA_authFailStatistic type=iu option=1 min=0 max=65535 default=1902", NULL, NULL);  
+    defineParameterWithCallback((Component *)dp, &dp->usIOA_replyTimeoutStatistic, "IOA_replyTimeoutStatistic type=iu option=1 min=0 max=65535 default=1903", NULL, NULL);  
+    defineParameterWithCallback((Component *)dp, &dp->usIOA_authFailRekeyStatistic, "IOA_authFailRekeyStatistic type=iu option=1 min=0 max=65535 default=1904", NULL, NULL);  
+    defineParameterWithCallback((Component *)dp, &dp->usIOA_totalSendMsgStatistic, "IOA_totalSendMsgStatistic type=iu option=1  min=0 max=65535 default=1905", NULL, NULL);  
+    defineParameterWithCallback((Component *)dp, &dp->usIOA_totalRecvMsgStatistic, "IOA_totalRecvMsgStatistic type=iu option=1 min=0 max=65535 default=1906", NULL, NULL);  
+    defineParameterWithCallback((Component *)dp, &dp->usIOA_SendCriticalMsgStatistic, "IOA_SendCriticalMsgStatistic type=iu option=1  min=0 max=65535 default=1907", NULL, NULL); 
+    defineParameterWithCallback((Component *)dp, &dp->usIOA_RecvCriticalMsgStatistic, "IOA_RecvCriticalMsgStatistic type=iu option=1 min=0 max=65535 default=1908", NULL, NULL);  
+    defineParameterWithCallback((Component *)dp, &dp->usIOA_discardMsgStatistic, "IOA_discardMsgStatistic type=iu option=1 min=0 max=65535 default=1909", NULL, NULL); 
+    defineParameterWithCallback((Component *)dp, &dp->usIOA_SendErrorMsgStatistic, "IOA_SendErrorMsgStatistic type=iu option=1 min=0 max=65535 default=1910", NULL, NULL);  
+    defineParameterWithCallback((Component *)dp, &dp->usIOA_RecvErrorMsgStatistic, "IOA_RecvErrorMsgStatistic type=iu option=1 min=0 max=65535 default=1911", NULL, NULL);  
+    defineParameterWithCallback((Component *)dp, &dp->usIOA_authPassStatistic, "IOA_authPassStatistic type=iu option=1 min=0 max=65535 default=1912", NULL, NULL);  
+    defineParameterWithCallback((Component *)dp, &dp->usIOA_sessionRekeyStatistic, "IOA_sessionRekeyStatistic type=iu option=1 min=0 max=65535 default=1913", NULL, NULL);  
+    defineParameterWithCallback((Component *)dp, &dp->usIOA_sessionRekeyFailStatistic, "IOA_sessionRekeyFailStatistic type=iu option=1 min=0 max=65535 default=1914", NULL, NULL);  
 
     return dp;
 }
@@ -5696,8 +5696,8 @@ void procAsdu103_60870(APP_60870 *dapp, OBJ_ASDU_60870 *asdu_recv,QUEUE_ASDU_608
                 Uint8 pt_caa = str->pt_com_addr;
                 Uint16 len_caa = str->len_com_addr;
                 Uint16 caa = getUINT32FromUINT8Buff(&(asdu_recv->val[pt_caa]),len_caa);
-                SecurityEx_responseAsduSimple(dapp->security_ex, ASDU_COT_60870_M_ACT_CONFIRM, caa, asdu_recv);
                 SecurityEX_increaseSessionKeyChangesCnt(dapp->security_ex);
+                SecurityEx_responseAsduSimple(dapp->security_ex, ASDU_COT_60870_M_ACT_CONFIRM, caa, asdu_recv);
             }
             else
             {
@@ -5793,8 +5793,8 @@ void procAsdu104_60870(APP_60870 *dapp, OBJ_ASDU_60870 *asdu_recv,QUEUE_ASDU_608
             Uint8 pt_caa = str->pt_com_addr;
             Uint16 len_caa = str->len_com_addr;
             Uint16 caa = getUINT32FromUINT8Buff(&(asdu_recv->val[pt_caa]),len_caa);
-            SecurityEx_responseAsduSimple(dapp->security_ex, ASDU_COT_60870_M_ACT_CONFIRM, caa, asdu_recv);
             SecurityEX_increaseSessionKeyChangesCnt(dapp->security_ex);
+            SecurityEx_responseAsduSimple(dapp->security_ex, ASDU_COT_60870_M_ACT_CONFIRM, caa, asdu_recv);
         }
         else
         {
@@ -6045,8 +6045,8 @@ void procAsdu45_60870(APP_60870 *dapp, OBJ_ASDU_60870 *asdu_recv,QUEUE_ASDU_6087
                             Uint8 pt_caa = str->pt_com_addr;
                             Uint16 len_caa = str->len_com_addr;
                             Uint16 caa = getUINT32FromUINT8Buff(&(asdu_recv->val[pt_caa]),len_caa);
-                            SecurityEx_responseAsduSimple(dapp->security_ex, ASDU_COT_60870_M_ACT_CONFIRM, caa, asdu_recv);
                             SecurityEX_increaseSessionKeyChangesCnt(dapp->security_ex);
+                            SecurityEx_responseAsduSimple(dapp->security_ex, ASDU_COT_60870_M_ACT_CONFIRM, caa, asdu_recv);
                         }
                         else{
                             responseAsduSimple_60870(ASDU_COT_60870_M_ACT_CONFIRM,asdu_recv,queue_asdu_send);
@@ -6183,8 +6183,8 @@ void procAsdu45_60870(APP_60870 *dapp, OBJ_ASDU_60870 *asdu_recv,QUEUE_ASDU_6087
                             Uint8 pt_caa = str->pt_com_addr;
                             Uint16 len_caa = str->len_com_addr;
                             Uint16 caa = getUINT32FromUINT8Buff(&(asdu_recv->val[pt_caa]),len_caa);
-                            SecurityEx_responseAsduSimple(dapp->security_ex, ASDU_COT_60870_M_ACT_CONFIRM, caa, asdu_recv);
                             SecurityEX_increaseSessionKeyChangesCnt(dapp->security_ex);
+                            SecurityEx_responseAsduSimple(dapp->security_ex, ASDU_COT_60870_M_ACT_CONFIRM, caa, asdu_recv);
                         }
                         else
                         {
@@ -6241,8 +6241,8 @@ void procAsdu45_60870(APP_60870 *dapp, OBJ_ASDU_60870 *asdu_recv,QUEUE_ASDU_6087
                             Uint8 pt_caa = str->pt_com_addr;
                             Uint16 len_caa = str->len_com_addr;
                             Uint16 caa = getUINT32FromUINT8Buff(&(asdu_recv->val[pt_caa]),len_caa);
-                            SecurityEx_responseAsduSimple(dapp->security_ex,ASDU_COT_60870_M_ACT_CONFIRM, caa, asdu_recv);
                             SecurityEX_increaseSessionKeyChangesCnt(dapp->security_ex);
+                            SecurityEx_responseAsduSimple(dapp->security_ex,ASDU_COT_60870_M_ACT_CONFIRM, caa, asdu_recv);
                         }
                         else
                         {
@@ -6348,8 +6348,8 @@ void procAsdu45_60870(APP_60870 *dapp, OBJ_ASDU_60870 *asdu_recv,QUEUE_ASDU_6087
                     Uint8 pt_caa = str->pt_com_addr;
                     Uint16 len_caa = str->len_com_addr;
                     Uint16 caa = getUINT32FromUINT8Buff(&(asdu_recv->val[pt_caa]),len_caa);
-                    SecurityEx_responseAsduSimple(dapp->security_ex, ASDU_COT_60870_M_ACT_CONFIRM, caa, asdu_recv);
                     SecurityEX_increaseSessionKeyChangesCnt(dapp->security_ex);
+                    SecurityEx_responseAsduSimple(dapp->security_ex, ASDU_COT_60870_M_ACT_CONFIRM, caa, asdu_recv);
                 } 
                 {
                     responseAsduSimple_60870(ASDU_COT_60870_M_ACT_CONFIRM,asdu_recv,queue_asdu_send);
@@ -6421,8 +6421,8 @@ void procAsdu45_60870(APP_60870 *dapp, OBJ_ASDU_60870 *asdu_recv,QUEUE_ASDU_6087
                         Uint8 pt_caa = str->pt_com_addr;
                         Uint16 len_caa = str->len_com_addr;
                         Uint16 caa = getUINT32FromUINT8Buff(&(asdu_recv->val[pt_caa]),len_caa);
-                        SecurityEx_responseAsduSimple(dapp->security_ex, ASDU_COT_60870_M_STOP_ACT_CONFIRM, caa, asdu_recv);
                         SecurityEX_increaseSessionKeyChangesCnt(dapp->security_ex);
+                        SecurityEx_responseAsduSimple(dapp->security_ex, ASDU_COT_60870_M_STOP_ACT_CONFIRM, caa, asdu_recv);
                     } 
                     else
                     {   
@@ -6469,8 +6469,8 @@ void procAsdu45_60870(APP_60870 *dapp, OBJ_ASDU_60870 *asdu_recv,QUEUE_ASDU_6087
                         Uint8 pt_caa = str->pt_com_addr;
                         Uint16 len_caa = str->len_com_addr;
                         Uint16 caa = getUINT32FromUINT8Buff(&(asdu_recv->val[pt_caa]),len_caa);
-                        SecurityEx_responseAsduSimple(dapp->security_ex, ASDU_COT_60870_M_STOP_ACT_CONFIRM, caa, asdu_recv);
                         SecurityEX_increaseSessionKeyChangesCnt(dapp->security_ex);
+                        SecurityEx_responseAsduSimple(dapp->security_ex, ASDU_COT_60870_M_STOP_ACT_CONFIRM, caa, asdu_recv);
                     } 
                     else
                     {

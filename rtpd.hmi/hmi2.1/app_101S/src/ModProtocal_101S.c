@@ -2,8 +2,8 @@
  * @Author: clay
  * @Date: 2025-07-01 17:14:56
  * @LastEditors: clay
- * @LastEditTime: 2026-05-16 16:06:21
- * @FilePath: \IEC101_IEC62351-2026?5?12?134024\rtpd.hmi\hmi2.1\app_101S\src\ModProtocal_101S.c
+ * @LastEditTime: 2026-06-25 09:49:16
+ * @FilePath: \IEC101_IEC62351-2026Äê6ÔÂ4ÈÕ121934\rtpd.hmi\hmi2.1\app_101S\src\ModProtocal_101S.c
  * @Description: 
  * 
  * Copyright (c) 2026 by ${git_name_email}, All Rights Reserved. 
@@ -43,14 +43,14 @@ MOD_PROTOCAL_101S g_MOD_PROTOCAL_101S[2];
 UINT8                  flag_comm[2];
 pthread_mutex_t         uart_lock;
 
-static Uint8 frameLength = 0;   /*?*/
-static Uint8 totalBytes = 0;    /*????*/
+static Uint8 frameLength = 0;   /*?????*/
+static Uint8 totalBytes = 0;    /*????????????*/
 
 
 /**
- * @brief ??????
+ * @brief ??????????????
  * 
- * @param self ???????
+ * @param self ???????????
  */
 static void show_rx_fixed_frame(OBJ_FIX_APDU_101 *self)
 {
@@ -85,9 +85,9 @@ static void show_rx_fixed_frame(OBJ_FIX_APDU_101 *self)
 }
 
 /**
- * @brief ??????
+ * @brief ??????????????
  * 
- * @param self ???????
+ * @param self ???????????
  */
 static void show_tx_fixed_frame(OBJ_FIX_APDU_101 *self)
 {
@@ -118,9 +118,9 @@ static void show_tx_fixed_frame(OBJ_FIX_APDU_101 *self)
 }
 
 /**
- * @brief ??????    
+ * @brief ??????????????    
  * 
- * @param self ???????
+ * @param self ???????????
  */
 static void show_rx_var_frame(OBJ_APDU_101 *self)
 {
@@ -170,8 +170,8 @@ static void show_rx_var_frame(OBJ_APDU_101 *self)
     log_debug("\r\n %s \r\n", showText);
 }
 
-///·? ?
-//·? ?????
+///??¡¦???? ???
+//??¡¦?? ???????
 void makeFixApdu_101S(LINK_101S *dp,OBJ_FIX_APDU_101 *fix,UINT8 ctrl,int flag_ext_ctrl)
 {
     UINT16 addr_device = dp->addr_device;
@@ -188,7 +188,7 @@ void makeFixApdu_101S(LINK_101S *dp,OBJ_FIX_APDU_101 *fix,UINT8 ctrl,int flag_ex
     }
     else if(flag_ext_ctrl == 0)
     {
-        if(dp->queue_asdu_r1.pt_in != dp->queue_asdu_r1.pt_out) /*?????û?*/
+        if(dp->queue_asdu_r1.pt_in != dp->queue_asdu_r1.pt_out) /*??????????????????*/
         {
             fix->ctrl = LPCI_ACD_S(ctrl);
         }
@@ -211,7 +211,7 @@ void makeFixApdu_101S(LINK_101S *dp,OBJ_FIX_APDU_101 *fix,UINT8 ctrl,int flag_ex
 
     fix->tail = 0x16;
 }
-//·? ?????
+//??¡¦?? ???????
 void makeFlexApdu_101S(LINK_101S *dp,OBJ_APDU_101 *apdu,OBJ_ASDU_60870 *asdu)
 {
     UINT16 addr_device = dp->addr_device;
@@ -219,14 +219,14 @@ void makeFlexApdu_101S(LINK_101S *dp,OBJ_APDU_101 *apdu,OBJ_ASDU_60870 *asdu)
     char buff[512];
     apdu->asdu = *asdu;
 
-    //´??apci
+    //?????????????apci
     apdu->apci.head_1 = 0x68;
     apdu->apci.length_1 = asdu->len + 3;
     apdu->apci.length_2 = apdu->apci.length_1;
     apdu->apci.head_2 = 0x68;
     apdu->apci.addr[0] = addr_device & 0xff;
     apdu->apci.addr[1] = (addr_device >> 8) & 0xff;
-    //ctrl
+    //????ctrl
     if(dp->port_protocol == PROT_B101S)
     {
 #ifdef CTRL_DIR_REV_101
@@ -272,21 +272,21 @@ void makeFlexApdu_101S(LINK_101S *dp,OBJ_APDU_101 *apdu,OBJ_ASDU_60870 *asdu)
         apdu->apci.length_2 = apdu->apci.length_2 - 1;
         memcpy(buff,(char *)&(apdu->apci.head_1),6);
         memcpy(&(buff[6]),(char *)&(apdu->asdu.type),sizeof(OBJ_ASDU_60870));
-        //?
+        //???????
         apdu->asdu.val[pt] = getCheckSum((UINT8 *)&(buff[4]),apdu->apci.length_1);
     }
     else
     {
-        //?
+        //???????
         apdu->asdu.val[pt] = getCheckSum((UINT8 *)&(apdu->apci.ctrl),apdu->apci.length_1);
     }
     //TRACE_DEBUG("101 TI %d pt = %d cksum = %02x\n",apdu->asdu.type,pt,apdu->asdu.val[pt]);
     pt++;
-    //????
+    //????????
     apdu->asdu.val[pt] = 0x16;
     return;
 }
-//·? ?????
+//??¡¦?? ???????????
 int sendOneApci_101S(LINK_101S *dp,OBJ_FIX_APDU_101 *apci)
 {
     //LINK_101S *dp = &(g_MOD_PROTOCAL_101S.layer_link);
@@ -312,7 +312,7 @@ int sendOneApci_101S(LINK_101S *dp,OBJ_FIX_APDU_101 *apci)
 
     dp->fix_apdu_send = *apci;
 
-    //
+    //????
 //    if(dp->enable_esam != 0)
 //    {
 //        ret = SendEsamFrame((UINT8 *)buff,len,1,(UINT8 *)buff_raw);
@@ -354,7 +354,7 @@ int sendOneApci_101S(LINK_101S *dp,OBJ_FIX_APDU_101 *apci)
 }
 
 
-//·? ?????
+//??¡¦?? ???????????
 int sendOneApdu_101S(LINK_101S *dp,OBJ_APDU_101 *apdu)
 {
     int len;
@@ -386,7 +386,7 @@ int sendOneApdu_101S(LINK_101S *dp,OBJ_APDU_101 *apdu)
         dp->flag_wait_ack = 0xaa;
     }
 
-    //
+    //????
 //    if(dp->enable_esam != 0)
 //    {
 //        ret = SendEsamFrame((UINT8 *)buff,len,1,(UINT8 *)buff_raw);
@@ -429,7 +429,7 @@ int sendOneApdu_101S(LINK_101S *dp,OBJ_APDU_101 *apdu)
     gettimeofday(&tv, NULL);   
     time_t current_time = tv.tv_sec * 1000 + tv.tv_usec / 1000;
 
-    APP_60870 *pAppLayer = &g_MOD_PROTOCAL_101S[dp->fd_uart].layer_app; /*??ò*/
+    APP_60870 *pAppLayer = &g_MOD_PROTOCAL_101S[dp->fd_uart].layer_app; 
     SecurityEX_setTimestampResend(pAppLayer->security_ex, current_time);
 
     if(apdu->asdu.type == S_CH_NA_1)
@@ -442,9 +442,9 @@ int sendOneApdu_101S(LINK_101S *dp,OBJ_APDU_101 *apdu)
         SecurityEX_startChangerReplyTimer(pAppLayer->security_ex);
     }
     
-    // dp->serial_resend_flag = 1;   //ô?????
+    // dp->serial_resend_flag = 1;   //?????????????
 
-    // APP_60870 *pAppLayer = &g_MOD_PROTOCAL_101S[dp->fd_uart].layer_app; /*??ò*/
+    // APP_60870 *pAppLayer = &g_MOD_PROTOCAL_101S[dp->fd_uart].layer_app; /*?????¨¾????*/
     // if(SecurityEX_isResend(pAppLayer->security_ex))
     // {
        
@@ -462,18 +462,18 @@ int sendOneApdu_101S(LINK_101S *dp,OBJ_APDU_101 *apdu)
 }
 
 /**
- * @brief   ?????????·??
+ * @brief   ??????????????????¡¦??????
  */
 void recvProcess_LinkLayer_101S(LINK_101S *dp)
 {
     int i,num,pt,pt_last;
     RECV_BUFF_60870  *recv_buf = &(dp->buff_recv);
-    QUEUE_BYTE *uart_buff = &(uart[dp->fd_uart].queue_recv);                    //????
+    QUEUE_BYTE *uart_buff = &(uart[dp->fd_uart].queue_recv);                    //????????????
 
-    num  = (uart_buff->pt_in + MAX_BUFF_NUM - uart_buff->pt_out) & MASK_BUFF;   //???
+    num  = (uart_buff->pt_in + MAX_BUFF_NUM - uart_buff->pt_out) & MASK_BUFF;   //???????
     pt_last = recv_buf->pt_in;
 
-    /*???·??*/
+    /*????????????????????¡¦??????*/
     for(i=0; i<num; i++)
     {
         pt = (i + uart_buff->pt_out) & MASK_BUFF;
@@ -485,7 +485,7 @@ void recvProcess_LinkLayer_101S(LINK_101S *dp)
     {
         //RefreshComFlag(COMM_STA_RECV);
         uart_buff->pt_out = (uart_buff->pt_out + num) & MASK_BUFF;
-        // if(recv_buf->buff[pt_last] == 0x68) /*??????*/
+        // if(recv_buf->buff[pt_last] == 0x68) /*????????????????*/
         // {
         //     dp->recvFrameTimestamp = local_sys_sec;
         // }
@@ -505,8 +505,8 @@ void recvProcess_LinkLayer_101S(LINK_101S *dp)
 }
 
 /**
- * @brief   ???
- * @return  0?????-1?û???
+ * @brief   ?????????????
+ * @return  ????0???????????????????-1??????????????
  */
 int frame_check(LINK_101S *dp, Uint8 messageLenMin)
 {
@@ -526,7 +526,7 @@ int frame_check(LINK_101S *dp, Uint8 messageLenMin)
             (recvBuffer->buff[pout+3] == 0x68)&&
             (recvBuffer->buff[pout+1] >= 9))
     {
-        frameLen = recvBuffer->buff[pout+1] + 6; //???  
+        frameLen = recvBuffer->buff[pout+1] + 6; //???????????  
         dp->recving_flag = 1;  
     }
     else
@@ -563,7 +563,7 @@ void update_GI_Data(APP_60870 *dp, QUEUE_ASDU_60870 *queue_asdu)
         TRACE_DEBUG("cot: %d", cot & 0xff);
         if((cot & 0xff) == ASDU_COT_60870_M_INTROGEN)
         {
-            //?sq=0?
+            //?????sq=0?????
             if((asdu->vsq & 0x80) != 0)break;
 
             dnum = asdu->vsq & 0x7f;
@@ -576,7 +576,7 @@ void update_GI_Data(APP_60870 *dp, QUEUE_ASDU_60870 *queue_asdu)
                     len= dp->str_asdu.len_msg_addr;
                     for( i = 0; i < dnum; i++)
                     {
-                        pt_tmp = dp->str_asdu.pt_msg + (len+1) * i;//1????
+                        pt_tmp = dp->str_asdu.pt_msg + (len+1) * i;//1????????
                         gin = getUINT32FromUINT8Buff(&asdu->val[pt_tmp],len);
                         TRACE_DEBUG("num_soe_s: %d", dp->num_soe_s);
                         for(j = 0; j < dp->num_soe_s; j++)
@@ -597,7 +597,7 @@ void update_GI_Data(APP_60870 *dp, QUEUE_ASDU_60870 *queue_asdu)
                    len= dp->str_asdu.len_msg_addr;
                    for( i = 0; i < dnum; i++)
                    {
-                       pt_tmp = dp->str_asdu.pt_msg + (len+1) * i;//1????
+                       pt_tmp = dp->str_asdu.pt_msg + (len+1) * i;//1????????
                        gin = getUINT32FromUINT8Buff(&asdu->val[pt_tmp],len);
                        TRACE_DEBUG("num_soe_d: %d", dp->num_soe_d);
                        for(j = 0; j < dp->num_soe_d; j++)
@@ -619,7 +619,7 @@ void update_GI_Data(APP_60870 *dp, QUEUE_ASDU_60870 *queue_asdu)
                     len= dp->str_asdu.len_msg_addr;
                     for( i = 0; i < dnum; i++)
                     {
-                        pt_tmp = dp->str_asdu.pt_msg + (len+5) * i;//1????
+                        pt_tmp = dp->str_asdu.pt_msg + (len+5) * i;//1????????
                         gin = getUINT32FromUINT8Buff(&asdu->val[pt_tmp],len);
                         for(j = 0; j < dp->num_chg_mx; j++)
                         {
@@ -643,7 +643,7 @@ void update_GI_Data(APP_60870 *dp, QUEUE_ASDU_60870 *queue_asdu)
 }
 
 /**
- * @brief   ·?
+ * @brief   ??¡¦??????
  */
 int dealProcess_LinkLayer_101S(LINK_101S *dp)
 {
@@ -653,11 +653,11 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
     OBJ_ASDU_60870 asdu;
     OBJ_FIX_APDU_101 apci,*p_fix;
     time_t T0;
-    UINT8 flag_prm_valid = 1;       //?PRM?
+    UINT8 flag_prm_valid = 1;       //???PRM???
 
-    APP_60870 *pAppLayer = &g_MOD_PROTOCAL_101S[dp->fd_uart].layer_app; /*??ò*/
+    APP_60870 *pAppLayer = &g_MOD_PROTOCAL_101S[dp->fd_uart].layer_app; /*?????¨¾????*/
 
-    //·???????
+    //??????¡¦??????????????????????
     if(dp->len_addr == 1)
     {
         len_addr = 1;
@@ -674,92 +674,92 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
     while((pin - pout) >= len_msg)
     {
         
-        //??????
-        if(buff[pout] == 0x10)      //???? ?????5???
+        //??????????
+        if(buff[pout] == 0x10)      //???? ???????5?????
         {
-            //??
-            if(len_addr == 1)       //·??1???
+            //??????
+            if(len_addr == 1)       //??¡¦???1?????
             {
-                if(buff[pout+4] != 0x16)//?????
+                if(buff[pout+4] != 0x16)//???????
                 {
-                    pout ++;//
+                    pout ++;//????
                     TRACE_DEBUG("101S_%c short Frame tail error.\n",'A'+dp->fd_uart);
                     continue;
                 }
-                else if(buff[pout+3] != (buff[pout+1] + buff[pout+2]))//??sum
+                else if(buff[pout+3] != (buff[pout+1] + buff[pout+2]))//???sum
                 {
-                    pout ++;//
+                    pout ++;//????
                     TRACE_DEBUG("101S_%c short Frame crc error.recv=%02x cal=%02x\n",'A'+dp->fd_uart,buff[pout+3],(buff[pout+1] + buff[pout+2]));
                     continue;
                 }
-                else if(buff[pout+2] != dp->addr_device)//???????
+                else if(buff[pout+2] != dp->addr_device)//???????????????????
                 {
-                    pout += len_msg;//?
+                    pout += len_msg;//???????
                     TRACE_DEBUG("101S_%c short Frame aim error.addr=%02x\n",'A'+dp->fd_uart,buff[pout+2]);
                     continue;
                 }
             }
             else
             {
-                if(buff[pout+5] != 0x16)//?????
+                if(buff[pout+5] != 0x16)//???????
                 {
-                    pout ++;//
+                    pout ++;//????
                     TRACE_DEBUG("101S_%c short Frame tail error.\n",'A'+dp->fd_uart);
                     continue;
                 }
-                else if(buff[pout+4] != (buff[pout+1] + buff[pout+2] + buff[pout+3]))//??CRC
+                else if(buff[pout+4] != (buff[pout+1] + buff[pout+2] + buff[pout+3]))//???CRC
                 {
-                    pout ++;//
+                    pout ++;//????
                     TRACE_DEBUG("101S_%c short Frame crc error.recv=%02x cal=%02x\n",'A'+dp->fd_uart,buff[pout+4],(buff[pout+1] + buff[pout+2] + buff[pout+3]));
                     continue;
                 }
-                else if((buff[pout+2] + (buff[pout+3] << 8)) != dp->addr_device)//???????
+                else if((buff[pout+2] + (buff[pout+3] << 8)) != dp->addr_device)//???????????????????
                 {
-                    pout += len_msg;//?
+                    pout += len_msg;//???????
                     TRACE_DEBUG("101S short Frame aim error.addr=%02x\n",buff[pout+2]);
                     continue;
                 }
             }
-            //???
+            //?????????
             p_fix = (OBJ_FIX_APDU_101 *)&(buff[pout]);
             show_rx_fixed_frame(p_fix);
 
-            if(dp->port_protocol == PROT_B101S) ///?101???
+            if(dp->port_protocol == PROT_B101S) ///???101?????
             {
-                //?????
+                //???????
 #ifdef CTRL_DIR_REV_101
                 if((p_fix->ctrl & LINK_CTRL_DIR) == 0x00)
 #else
                 if((p_fix->ctrl & LINK_CTRL_DIR) != 0x00)
 #endif
                 {
-                    //?
-                    pout += len_msg;//?
+                    //?????????
+                    pout += len_msg;//???????
                     TRACE_DEBUG("101S_%c short Frame did not came from master.\n",'A'+dp->fd_uart);
                     continue;
                 }
             }
 
 
-            if((p_fix->ctrl & LINK_CTRL_C_FCV) != 0)        //??fcv????
+            if((p_fix->ctrl & LINK_CTRL_C_FCV) != 0)        //???fcv??????
             {
                 // TRACE_DEBUG("fcb_recv: %d",dp->fcb_recv);
                 if((p_fix->ctrl & LINK_CTRL_C_FCB) != dp->fcb_recv)
                 {
-                    dp->fcb_recv = p_fix->ctrl & LINK_CTRL_C_FCB;       /*?FCB*/
+                    dp->fcb_recv = p_fix->ctrl & LINK_CTRL_C_FCB;       /*???FCB*/
                     // makeFixApdu_101S(dp,&apci,FUN_CODE_M_CON_CONFIRM);
                     // sendOneApci_101S(dp,&apci);
                 }
-                else // ?FCB??
+                else // ???????FCB??????
                 {
                     TRACE_DEBUG("FCB not flipped, flag_no_data: %d",dp->flag_no_data);
                     // makeFixApdu_101S(dp,&apci,FUN_CODE_M_CON_BUSY,0);
                     // sendOneApci_101S(dp,&apci);
-                    if(flag_prm_valid == 1) //?PRM???????
+                    if(flag_prm_valid == 1) //???PRM?????????????
                     {
                         if(dp->flag_no_data != 1)
                         {
-                            sendOneApdu_101S(dp, &dp->apdu_send);       /*?????*/
+                            sendOneApdu_101S(dp, &dp->apdu_send);       /*???????????*/
                         }
                         else
                         {
@@ -768,7 +768,7 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                     }
                     dp->cnt_resend = 0;
 
-                    //?FCB????
+                    //???FCB??????
                     #if (1)
                         dp->cnt_resend ++;
                         if(dp->cnt_resend > dp->max_resend)
@@ -777,7 +777,7 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                             // clearLayerLinkState_101S(dp);
                             dp->cnt_resend = 0;
                         }
-                       pout += len_msg;//?
+                       pout += len_msg;//???????
                        continue;
                     #endif
                     
@@ -788,25 +788,25 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
 
             dp->cnt_connect = getMonoSec();
 
-            //???????
-            if((p_fix->ctrl & LINK_CTRL_PRM) != 0x00) // ?
+            //?????????????????
+            if((p_fix->ctrl & LINK_CTRL_PRM) != 0x00) // ?????
             {
                 // TRACE_DEBUG("Request >> Link Layer Fun = %d", LINK_GET_FUN_CODE(p_fix->ctrl));
                 flag_prm_valid = 1;
 
                 switch(LINK_GET_FUN_CODE(p_fix->ctrl))
                 {
-                case FUN_CODE_C_RESTART:        //???(0)
+                case FUN_CODE_C_RESTART:        //?????????(0)
                 {
-                    makeFixApdu_101S(dp,&apci,FUN_CODE_M_CON_CONFIRM,0);        //????
-                    sendOneApci_101S(dp,&apci); //
-                    if(dp->port_protocol == PROT_B101S) //?101
+                    makeFixApdu_101S(dp,&apci,FUN_CODE_M_CON_CONFIRM,0);        //??????????
+                    sendOneApci_101S(dp,&apci); //????
+                    if(dp->port_protocol == PROT_B101S) //???101
                     {
                         if(dp->flag_connect == FLAG_VISITOR_CONNECTED)
                         {
                             if(dp->flag_init_double)
                             {
-                                makeFixApdu_101S(dp,&apci,LINK_CTRL_PRM|FUN_CODE_C_CALL_LINK_STA,0);    //?????
+                                makeFixApdu_101S(dp,&apci,LINK_CTRL_PRM|FUN_CODE_C_CALL_LINK_STA,0);    //???????????????????
                                 sendOneApci_101S(dp,&apci);
                             }
                             else
@@ -820,27 +820,27 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                             }
                         }
                     }
-                    else    //?101
+                    else    //?????101
                     {
                         dp->fcb_recv = 0;
                         dp->fcb_send = 0;
-                        dp->flag_connect = FLAG_VISITOR_ACTIVATED;  /*ü???*/
+                        dp->flag_connect = FLAG_VISITOR_ACTIVATED;  /*???¨¹?????*/
                         dp->flag_wait_ack = 0x55;
                         dp->cnt_resend = 0;
                        // dp->queue_asdu.pt_out = dp->queue_asdu.pt_in;
                     }
                     break;
                 }
-                // case FUN_CODE_C_TEST_LINK:      //·?(2)
+                // case FUN_CODE_C_TEST_LINK:      //??¡¦????(2)
                 // {
-                //     makeFixApdu_101S(dp,&apci,FUN_CODE_M_CON_CONFIRM,0);    //???
+                //     makeFixApdu_101S(dp,&apci,FUN_CODE_M_CON_CONFIRM,0);    //???????????
                 //     sendOneApci_101S(dp,&apci);
                 //     break;
                 // }
-                case FUN_CODE_C_CALL_REQ:       //????(8)
-                case FUN_CODE_C_CALL_LINK_STA:  //??·??(9)
+                case FUN_CODE_C_CALL_REQ:       //??????????????(8)
+                case FUN_CODE_C_CALL_LINK_STA:  //?????¡¦??(9)
                 {
-                    makeFixApdu_101S(dp,&apci,FUN_CODE_M_RESP_LINK_STA,0);  //??·??
+                    makeFixApdu_101S(dp,&apci,FUN_CODE_M_RESP_LINK_STA,0);  //?????¡¦??
                     sendOneApci_101S(dp,&apci);
                     if(dp->port_protocol == PROT_B101S)
                     {
@@ -853,17 +853,17 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                     dp->flag_wait_ack = 0x55;
                     break;
                 }
-                case FUN_CODE_C_CALL_DATA1:     //????û?(10)
+                case FUN_CODE_C_CALL_DATA1:     //?????????????(10)
                 {
                     if(dp->port_protocol == PROT_B101S)
                     {
                         break;
                     }
                     
-                    //???
+                    //?????????????????
                     if(pAppLayer->GI_revocation == 1)
                     {
-                        /*??????????*/
+                        /*??????????????????????????????????????????*/
                         UINT8 validASDUCount = 0;
                         // int pt_out = dp->queue_asdu_r1.pt_out;
                         while (dp->queue_asdu_r1.pt_in != dp->queue_asdu_r1.pt_out)
@@ -874,7 +874,7 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                             // TRACE_DEBUG("COT: %d", cot);
                             // if((cot == 0x14) || (cot == 0x0a))
                             // {
-                            //     pAsdu->reserved = 0x44; //???
+                            //     pAsdu->reserved = 0x44; //???????
                             // }
                             // else    
                             // {
@@ -892,7 +892,7 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                         pAppLayer->GI_revocation = 0;
                     }
 
-                    /*¼??*/
+                    /*??????????????????????*/
                     if((pAppLayer->st_changer == 1))
                     {
                         TRACE_DEBUG("update_GI_Data");
@@ -901,9 +901,9 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                     }
 
                     // TRACE_EXCEPTION_PRINT("queue_asdu_r1.pt_in[%d] queue_asdu_r1.pt_out[%d]", dp->queue_asdu_r1.pt_in, dp->queue_asdu_r1.pt_out);
-                    if(dp->queue_asdu_r1.pt_in == dp->queue_asdu_r1.pt_out)     //=? ?û??
+                    if(dp->queue_asdu_r1.pt_in == dp->queue_asdu_r1.pt_out)     //????=??? ?????????????????????
                     {
-                        makeFixApdu_101S(dp,&apci,FUN_CODE_M_RESP_NO_DATA,0);       //???
+                        makeFixApdu_101S(dp,&apci,FUN_CODE_M_RESP_NO_DATA,0);       //?????????????
                         sendOneApci_101S(dp,&apci);
                         dp->flag_no_data = 1;
                     }
@@ -913,10 +913,10 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                         // UINT8 CNT = 10;
                         // do
                         // {
-                            pullAsduFromRecvQueue_60870(&asdu,&(dp->queue_asdu_r1));    //??       
+                            pullAsduFromRecvQueue_60870(&asdu,&(dp->queue_asdu_r1));    //??????????       
                         //     if(asdu.reserved != 0x44)
                         //     {
-                                makeFlexApdu_101S(dp,&apdu,&asdu);  //?????
+                                makeFlexApdu_101S(dp,&apdu,&asdu);  //?????????????
                                 sendOneApdu_101S(dp,&apdu);
                         //         break;
                         //     } 
@@ -926,17 +926,17 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                     }
                     break;
                 }
-                case FUN_CODE_C_CALL_DATA2: //??û(11)
+                case FUN_CODE_C_CALL_DATA2: //??????????????(11)
                 {
                     if(dp->port_protocol == PROT_B101S)
                     {
                         break;
                     }
                     
-                    //???
+                    //?????????????????
                     if(pAppLayer->GI_revocation == 1)
                     {
-                        /*??????????*/
+                        /*??????????????????????????????????????????*/
                         // UINT8 validASDUCount = 0;
                         // int pt_out = dp->queue_asdu_r1.pt_out;
                         while (dp->queue_asdu_r1.pt_in != dp->queue_asdu_r1.pt_out)
@@ -947,7 +947,7 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                             TRACE_DEBUG("COT: %d", cot);
                             // if((cot == 0x14) || (cot == 0x0a))
                             // {
-                            //     pAsdu->reserved = 0x44; //???
+                            //     pAsdu->reserved = 0x44; //???????
                             // }
                             // else
                             // {
@@ -965,7 +965,7 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                         pAppLayer->GI_revocation = 0;
                     }
 
-                    /*¼??*/
+                    /*??????????????????????*/
                     if((pAppLayer->st_changer == 1))
                     {
                         TRACE_DEBUG("update_GI_Data");
@@ -974,12 +974,12 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                     }
 
                     // TRACE_EXCEPTION_PRINT("queue_asdu_r2.pt_in[%d] queue_asdu_r2.pt_out[%d]", dp->queue_asdu_r2.pt_in, dp->queue_asdu_r2.pt_out);
-                    if(dp->queue_asdu_r2.pt_in == dp->queue_asdu_r2.pt_out) /*û?û*/
+                    if(dp->queue_asdu_r2.pt_in == dp->queue_asdu_r2.pt_out) /*?????????????*/
                     {
-                        //û??????????????
+                        //????????????????????????????????????????????
                         if(dp->queue_asdu_r1.pt_in == dp->queue_asdu_r1.pt_out)
                         {
-                            makeFixApdu_101S(dp,&apci,FUN_CODE_M_RESP_NO_DATA,0);   //???
+                            makeFixApdu_101S(dp,&apci,FUN_CODE_M_RESP_NO_DATA,0);   //?????????????
                             sendOneApci_101S(dp,&apci);
                             dp->flag_no_data = 1;
                         }
@@ -990,7 +990,7 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                             // Uint8 CNT = 10;
                             // do
                             // {
-                                pullAsduFromRecvQueue_60870(&asdu,&(dp->queue_asdu_r1));    //?û?
+                                pullAsduFromRecvQueue_60870(&asdu,&(dp->queue_asdu_r1));    //??????????????
                                 // if(asdu.reserved != 0x44)
                                 // {
                                     makeFlexApdu_101S(dp,&apdu,&asdu);
@@ -1009,7 +1009,7 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                         // UINT8 CNT = 5;
                         // do
                         // {
-                            pullAsduFromRecvQueue_60870(&asdu,&(dp->queue_asdu_r2));        //?û?
+                            pullAsduFromRecvQueue_60870(&asdu,&(dp->queue_asdu_r2));        //??????????????
                         //     if(asdu.reserved != 0x44)
                         //     {
                                 makeFlexApdu_101S(dp,&apdu,&asdu);
@@ -1021,7 +1021,7 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                     }
                     break;
                 }
-                // case 0x04:      //0x04,???
+                // case 0x04:      //??????0x04,?????
                 // {
                 //     pout += len_msg;
                 //     continue;
@@ -1029,7 +1029,7 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                 default:
                 {
                     TRACE_DEBUG("UNKNOWN Link Layer Fun = %d", LINK_GET_FUN_CODE(p_fix->ctrl));
-                    makeFixApdu_101S(dp, &apci, FUNC_CODE_M_NO_LINK_SRV, 0);    /*??·?*/
+                    makeFixApdu_101S(dp, &apci, FUNC_CODE_M_NO_LINK_SRV, 0);    /*??????¡¦??????*/
                     sendOneApci_101S(dp,&apci);
                     break;
                 }
@@ -1037,14 +1037,14 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                 pout += len_msg;
                 continue;
             }
-            else //???101??????
+            else //?????????????101????????
             {
                 flag_prm_valid = 0;
                 // TRACE_DEBUG("Respons >>  Link Layer Fun = %d", LINK_GET_FUN_CODE(p_fix->ctrl));
 
                 // switch(LINK_GET_FUN_CODE(p_fix->ctrl))
                 // {
-                // case FUN_CODE_M_CON_CONFIRM:        //??(0)
+                // case FUN_CODE_M_CON_CONFIRM:        //????(0)
                 // {
                 //     dp->flag_wait_ack = 0x55;
 
@@ -1061,11 +1061,11 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                 //     }
                 //     break;
                 // }
-                // case FUN_CODE_M_RESP_LINK_STA:  //????
+                // case FUN_CODE_M_RESP_LINK_STA:  //????????
                 // {
                 //     if(dp->port_protocol == PROT_B101S && dp->flag_connect == FLAG_VISITOR_CONNECTED && dp->flag_init_double == 1)
                 //     {
-                //         makeFixApdu_101S(dp,&apci,LINK_CTRL_PRM|FUN_CODE_C_RESTART,0);  //???
+                //         makeFixApdu_101S(dp,&apci,LINK_CTRL_PRM|FUN_CODE_C_RESTART,0);  //?????????
                 //         sendOneApci_101S(dp,&apci);
                 //     }
                 //     break;
@@ -1077,10 +1077,10 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                 continue;
             }
         }
-        else if((buff[pout] == 0x68)&&(buff[pout+1] == buff[pout+2])&&(buff[pout+3] == 0x68)&&(buff[pout+1] >= 9)) //???? ??9+6=15???
+        else if((buff[pout] == 0x68)&&(buff[pout+1] == buff[pout+2])&&(buff[pout+3] == 0x68)&&(buff[pout+1] >= 9)) //???? ????????9+6=15?????
         {
             // TRACE_DEBUG("parse variable frame (0x68)");
-            len = buff[pout+1] + 6;     /*??? (???? + ???6???)*/
+            len = buff[pout+1] + 6;     /*??????????? (???????? + ???6???)*/
 
             if(len > (pin-pout))
             {
@@ -1091,7 +1091,7 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                 // TRACE_DEBUG("wait len, local_sys_sec: %d, T0: %d, serial_wait: %d",local_sys_sec,T0,dp->serial_wait);
                 // if((local_sys_sec - T0) >= dp->serial_wait)
                 // {
-                //     pout += len;//?
+                //     pout += len;//???????
                 //     TRACE_DEBUG("wait len timeout");
                 //     T0 = 0;
                 //     continue;
@@ -1102,35 +1102,35 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
             //?????
             if(buff[pout + len - 1] != 0x16)
             {
-                pout++;//?
+                pout++;//???????
                 // pout += (pin-pout);
                 TRACE_DEBUG("end frame fail");
                 // T0 = 0;
                 continue;
             }
-            //?????
+            //???????
             crc_recv = buff[pout + len - 2];
             crc_cal  = getCheckSum((UINT8 *)&(buff[pout+4]),buff[pout+1]);
             if(crc_cal != crc_recv)
             {
-                pout += len;//?
+                pout += len;//???????
                 TRACE_DEBUG("sum varity fail");
                 continue;
             }
-            //???
+            //?????????
             p_apdu = (OBJ_APDU_101 *)&(buff[pout]);
             show_rx_var_frame(p_apdu);
 
-            if((p_apdu->apci.ctrl & LINK_CTRL_C_FCV) != 0)        //??fcv????
+            if((p_apdu->apci.ctrl & LINK_CTRL_C_FCV) != 0)        //???fcv??????
             {
                 TRACE_DEBUG("fcb_recv: %d",dp->fcb_recv);
                 if((p_apdu->apci.ctrl & LINK_CTRL_C_FCB) != dp->fcb_recv)
                 {
-                    dp->fcb_recv = p_apdu->apci.ctrl & LINK_CTRL_C_FCB;       /*?FCB*/
+                    dp->fcb_recv = p_apdu->apci.ctrl & LINK_CTRL_C_FCB;       /*???FCB*/
                     // makeFixApdu_101S(dp,&apci,FUN_CODE_M_CON_CONFIRM);
                     // sendOneApci_101S(dp,&apci);
                 }
-                else // ?FCB??
+                else // ???????FCB??????
                 {
                     TRACE_DEBUG("FCB not flipped, flag_no_data: %d",dp->flag_no_data);
                     // makeFixApdu_101S(dp,&apci,FUN_CODE_M_CON_BUSY,0);
@@ -1139,7 +1139,7 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                     {
                         if(dp->flag_no_data != 1)
                         {
-                            sendOneApdu_101S(dp, &dp->apdu_send);       /*?????*/
+                            sendOneApdu_101S(dp, &dp->apdu_send);       /*???????????*/
                         }
                         else
                         {
@@ -1149,7 +1149,7 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
 
                     dp->cnt_resend = 0;
 
-                    //?FCB????
+                    //???FCB??????
                     #if (1)
                         dp->cnt_resend ++;
                         if(dp->cnt_resend > dp->max_resend)
@@ -1158,18 +1158,18 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                             // clearLayerLinkState_101S(dp);
                             dp->cnt_resend = 0;
                         }
-                       pout += len;//?
+                       pout += len;//???????
                        continue;
                     #endif
                 }
             }
 
-            //???????
+            //???????????????????
             if(len_addr == 1)
             {
                 if(p_apdu->apci.addr[0] != dp->addr_device)
                 {
-                    pout += len;//?
+                    pout += len;//???????
                     TRACE_DEBUG("101S long Frame aim error.addr=%02x\n",buff[pout+2]);
                     continue;
                 }
@@ -1178,13 +1178,13 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
             {
                 if((p_apdu->apci.addr[0] + (p_apdu->apci.addr[1] << 8)) != dp->addr_device)
                 {
-                    pout += len;//?
+                    pout += len;//???????
                     TRACE_DEBUG("101S long Frame aim error.addr=%02x\n",buff[pout+2]);
                     continue;
                 }
             }
-            //apcictrl
-            if(dp->port_protocol == PROT_B101S) ///?101???
+            //????apci??ctrl
+            if(dp->port_protocol == PROT_B101S) ///???101?????
             {
 #ifdef CTRL_DIR_REV_101
                 if((p_apdu->apci.ctrl & LINK_CTRL_DIR) == 0x00)
@@ -1192,20 +1192,20 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                 if((p_apdu->apci.ctrl & LINK_CTRL_DIR) != 0x00)
 #endif
                 {
-                    pout += len;//?
+                    pout += len;//???????
                     TRACE_DEBUG("101S long Frame did not come from master");
                     // continue;
                 }
             }
 
-            if((p_apdu->apci.ctrl & LINK_CTRL_PRM) == 0x00) // ??
+            if((p_apdu->apci.ctrl & LINK_CTRL_PRM) == 0x00) // ????????
             {
-                pout += len;//?
+                pout += len;//???????
                 continue;
             }
 
-            //???
-            //?ASDU
+            //???????
+            //???ASDU????
             if(len_addr == 1)
             {
                 asdu.len = len - 8;
@@ -1221,11 +1221,11 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
 
             if(LINK_GET_FUN_CODE(p_apdu->apci.ctrl) == FUN_CODE_C_SENDDATA)
             {
-                if((p_apdu->apci.ctrl & LINK_CTRL_C_FCV) != 0)  //?????????
+                if((p_apdu->apci.ctrl & LINK_CTRL_C_FCV) != 0)  //???????????????
                 {
                     //  if((p_apdu->apci.ctrl & LINK_CTRL_C_FCB) != dp->fcb_recv)
                     //  {
-                    dp->fcb_recv = p_apdu->apci.ctrl & LINK_CTRL_C_FCB; /*?fcb*/
+                    dp->fcb_recv = p_apdu->apci.ctrl & LINK_CTRL_C_FCB; /*???fcb*/
                     apci.ctrl = 0;
                     if(dp->port_protocol == PROT_U101S)
                     {
@@ -1251,7 +1251,7 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                             asdu.type == S_AR_NA_1
                             )
                         {
-                            //apci.ctrl = LPCI_ACD_S(apci.ctrl);  //???
+                            //apci.ctrl = LPCI_ACD_S(apci.ctrl);  //???????????????
                             TRACE_DEBUG("set ctrl to %02x\n",apci.ctrl);
                         }
                     }
@@ -1259,12 +1259,12 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
                     sendOneApci_101S(dp,&apci);
                     //}
                     /*
-                    else // ?FCB??
+                    else // ???????FCB??????
                     {
                         makeFixApdu_101S(dp,&apci,FUN_CODE_M_CON_BUSY,0);
                         sendOneApci_101S(dp,&apci);
                         dp->cnt_resend = 0;
-                        pout += len;//?
+                        pout += len;//???????
                         continue;
                     }
                     */
@@ -1272,13 +1272,13 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
             }
             else
             {
-                pout += len;//?
+                pout += len;//???????
                 continue;
             }
 
 //            if(dp->flag_wait_ack == 0xaa)
 //            {
-//                pout += len;//?
+//                pout += len;//???????
 //                TRACE_DEBUG("101S has not recv confirm long Frame, so do not parse new long frame.\n");
 //                continue;
 //            }
@@ -1304,7 +1304,7 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
 
             // }
             // TRACE_DEBUG("\n");
-            //·?ASDU?ò????
+            //??¡¦??ASDU??????¨¾????????
             pushAsduToSendQueue_60870(&asdu,&(dp->queue_asdu));
             pout += len;
         }
@@ -1319,7 +1319,7 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
     {
         return 0;
     }
-    //????
+    //????????????
     if(pout < pin)
     {
         memmove(&(buff[0]),&(buff[pout]),(pin-pout));
@@ -1332,7 +1332,7 @@ int dealProcess_LinkLayer_101S(LINK_101S *dp)
     return 0;
 }
 
-/*?·?*/
+/*?????¡¦??*/
 void clearLayerLinkState_101S(LINK_101S *dp)
 {
     dp->cnt_resend = 0;
@@ -1344,17 +1344,17 @@ void clearLayerLinkState_101S(LINK_101S *dp)
     dp->queue_asdu.pt_in = dp->queue_asdu.pt_out = 0;
 }
 
-//·? ???
+//??¡¦?? ???????????
 void sendProcess_LinkLayler_101S(LINK_101S *dp)
 {
-    //????
-    if(dp->port_protocol == PROT_B101S) ///?101
+    //??????
+    if(dp->port_protocol == PROT_B101S) ///???101
     {
         if(dp->flag_wait_ack == 0xaa)
         {
-            if(getPassTimebyMono(dp->cnt_wait_ack) >= dp->dly_wait_ack) // ????1s
+            if(getPassTimebyMono(dp->cnt_wait_ack) >= dp->dly_wait_ack) // ??????1s
             {
-                // ?????
+                // ???????
                 dp->cnt_resend ++;
                 if(dp->cnt_resend > dp->max_resend)
                 {
@@ -1388,15 +1388,15 @@ void * runLayerLink_101S(void *args)
 
     //printThreadAlive(THREAD_PERIOD_PRINT,NULL,"Thread ModProtocal 101S Link");
 
-    //????
+    //??????
     // pthread_detach(pthread_self());
 
-    ///?
+    ///?????
     clearLayerLinkState_101S(dp);
 
     while(1)
     {
-        ///????
+        ///????????????????????
 //        if(dp->enable_esam != 0)
 //        {
 //            ret = sendActiveBuff((UINT8 *)buff);
@@ -1409,12 +1409,12 @@ void * runLayerLink_101S(void *args)
 //                }
 //            }
 //        }
-        recvProcess_LinkLayer_101S(dp);/*????*/
-        dealProcess_LinkLayer_101S(dp);/*·?*/
+        recvProcess_LinkLayer_101S(dp);/*????????????????*/
+        dealProcess_LinkLayer_101S(dp);/*??????¡¦??????*/
         // usleep(200000);
-        ///
+        ///????????
         sendProcess_LinkLayler_101S(dp);
-        ///??
+        ///??????????
         if(dp->flag_connect != FLAG_VISITOR_DISCONNECTED)
         {
             flag_comm[dp->fd_uart] = 1;
@@ -1439,18 +1439,18 @@ void * runLayerLink_101S(void *args)
 
     return NULL;
 }
-///·?
+///??¡¦????????
 
-///?ò??
+///??¨¾??????
 /**
- * @brief   ?ò·??ASDU
+ * @brief   ??¨¾????¡¦???????ASDU
  */
 int getOneAsduFromLayerLink_101S(OBJ_ASDU_60870 *asdu,int idx)
 {
     return pullAsduFromRecvQueue_60870(asdu,&(g_MOD_PROTOCAL_101S[idx].layer_link.queue_asdu));
 }
 
-//?ò? ?ASDU
+//??¨¾? ???????ASDU
 int setOneAsduToLayerLink_101S(OBJ_ASDU_60870 *asdu,int idx)
 {
     LINK_101S *dp = &(g_MOD_PROTOCAL_101S[idx].layer_link);
@@ -1459,7 +1459,7 @@ int setOneAsduToLayerLink_101S(OBJ_ASDU_60870 *asdu,int idx)
     //char buff_raw[SIZE_RECV_BUFF_60870];
     OBJ_APDU_101 apdu;
 
-    if(dp->port_protocol == PROT_B101S) ///?101
+    if(dp->port_protocol == PROT_B101S) ///???101
     {
         makeFlexApdu_101S(dp,&apdu,asdu);
         ret = sendOneApdu_101S(dp,&(apdu));
@@ -1467,7 +1467,7 @@ int setOneAsduToLayerLink_101S(OBJ_ASDU_60870 *asdu,int idx)
         {
             TRACE_DEBUG("101S_%c send err. ret = %d.\n",'A'+dp->fd_uart,ret);
             dp->flag_wait_ack = 0x55;
-            return -2;//?
+            return -2;//???????
         }
         dp->cnt_resend = 0;
         //dp->flag_wait_ack = 0xaa;
@@ -1493,13 +1493,13 @@ int setOneAsduToLayerLink_101S(OBJ_ASDU_60870 *asdu,int idx)
 
         TRACE_DEBUG("101S_%c send err. time out.\n",'A'+dp->fd_uart);
     }
-    else ///?101
+    else ///?????101
     {
         dp->flag_wait_ack = 0x55;//dp->flag_wait_ack = 0xaa;
         dp->cnt_resend = 0;
         cnt = getMonoSec();
-        ///ASDU????1???2???
-        //1
+        ///????ASDU????????????????1???????2?????????
+        //1??????
         TRACE_EXCEPTION_PRINT("asdu->priority[%d]", asdu->priority);
         if(asdu->priority == APDU_PRIORITY_CALL_ALL_INIT           
         || asdu->priority == APDU_PRIORITY_CALL_ALL
@@ -1513,11 +1513,11 @@ int setOneAsduToLayerLink_101S(OBJ_ASDU_60870 *asdu,int idx)
         {
             pushAsduToSendQueue_60870(asdu,&(dp->queue_asdu_r1));
         }
-        else //2
+        else //2??????
         {
             pushAsduToSendQueue_60870(asdu,&(dp->queue_asdu_r2));
         }
-        ///????
+        ///??????
         do
         {
             if(dp->flag_wait_ack == 0x55)
@@ -1540,7 +1540,7 @@ int setOneAsduToLayerLink_101S(OBJ_ASDU_60870 *asdu,int idx)
 
     return 0;
 }
-//?ò? ????
+//??¨¾? ????????
 UINT8 getFlagConnect_101S(int idx)
 {
     return g_MOD_PROTOCAL_101S[idx].layer_link.flag_connect;
@@ -1551,7 +1551,7 @@ VOID setFlagConnect_101S(UINT8 flag_connect,int idx)
     g_MOD_PROTOCAL_101S[idx].layer_link.flag_connect = flag_connect;
 }
 
-//
+//????
 void * runLayerApp_101S(void *args)
 {
     APP_60870 *dp = (APP_60870 *)args;
@@ -1576,19 +1576,19 @@ void CS101_protocolLinkLayer(void *args)
     LINK_101S *dp = (LINK_101S *)args;
 
     TRACE_DEBUG("CS101_protocolLinkLayer is running");
-    clearLayerLinkState_101S(dp);   //?cs101·?
+    clearLayerLinkState_101S(dp);   //???cs101??¡¦??
 
     while (1)
     {
-        //
-        recvProcess_LinkLayer_101S(dp); //?????????
+        //????????
+        recvProcess_LinkLayer_101S(dp); //???????????????????????
         
-        dealProcess_LinkLayer_101S(dp); //·?
+        dealProcess_LinkLayer_101S(dp); //??????¡¦??????
         // usleep(100000);
-        ///
+        ///????????
         sendProcess_LinkLayler_101S(dp);
         
-        /*???*/
+        /*?????????*/
         if(dp->flag_connect != FLAG_VISITOR_DISCONNECTED)
         {
             flag_comm[dp->fd_uart] = 1;
@@ -1630,14 +1630,14 @@ void* CS101_protocolAppLayer(void *args)
 
 
 /**
- * @brief   ?101???
+ * @brief   ?????101???????
  */
 void * runProtocal_101S(void *args)
 {
-    LINK_101S *dp = &(((MOD_PROTOCAL_101S *)args)->layer_link); /*·*/
-    APP_60870 *lp = &(((MOD_PROTOCAL_101S *)args)->layer_app);  /*?ò*/
+    LINK_101S *dp = &(((MOD_PROTOCAL_101S *)args)->layer_link); /*??¡¦?????*/
+    APP_60870 *lp = &(((MOD_PROTOCAL_101S *)args)->layer_app);  /*??¨¾????*/
 
-    clearLayerLinkState_101S(dp);   //?cs101·?
+    clearLayerLinkState_101S(dp);   //???cs101??¡¦??
     Uint16 cnt = 0;
 
     //sleep(5);
@@ -1645,7 +1645,7 @@ void * runProtocal_101S(void *args)
 
     while(1)
     {
-        //????
+        //????????????
         // cnt++;
         // if(cnt >= 60)
         // {
@@ -1657,18 +1657,18 @@ void * runProtocal_101S(void *args)
             TRACE_DEBUG("+++ ClockSyncExpired");
             lp->p_data->ucClockSyncExpired = 1;
         }
-        //
+        //????????
         // pthread_mutex_lock(&uart_lock);
-        recvProcess_LinkLayer_101S(dp); //?????????
+        recvProcess_LinkLayer_101S(dp); //???????????????????????
         // pthread_mutex_unlock(&uart_lock);
 
-        if(dealProcess_LinkLayer_101S(dp) != 0) continue;   //·?
+        if(dealProcess_LinkLayer_101S(dp) != 0) continue;   //??????¡¦??????
 
         // usleep(100000);
-        ///
+        ///????????
         sendProcess_LinkLayler_101S(dp);
         
-        /*???*/
+        /*?????????*/
         if(dp->flag_connect != FLAG_VISITOR_DISCONNECTED)
         {
             flag_comm[dp->fd_uart] = 1;
@@ -1686,7 +1686,7 @@ void * runProtocal_101S(void *args)
         }
 
         writeOutVarVal(&(flag_comm[dp->fd_uart]));
-        ///?ò?
+        ///??????¨¾?
         runLayerApp_60870(lp);
         usleep(50000);
         pthread_testcancel();
@@ -1696,10 +1696,10 @@ void * runProtocal_101S(void *args)
 }
 
 
-///?ò?
+///??¨¾???????
 
 
-///?
+///?????????
 MOD_PROTOCAL_101S * newModProtocal_101S(MOD_PROTOCAL_101S *dp,Component *Parent,const char *Name,int idx)
 {
     dp->type_name = "IecB101S";
@@ -1718,7 +1718,7 @@ MOD_PROTOCAL_101S * newModProtocal_101S(MOD_PROTOCAL_101S *dp,Component *Parent,
     defineParameter((Component*)dp, (void*)&(dp->layer_link.len_addr),"len_addr type=cu min=1 max=2 default=1");
 
     defineParameter((Component*)dp, (void*)&(dp->layer_link.flag_init_double),"flag_init_double type=cu min=0 max=1 default=0");
-    defineParameter((Component*)dp, (void*)&(dp->layer_link.port_protocol),"port_protocol type=sl default=IEC103 option=1  list=IEC103 MODBUS DNP DLT645 ?101 ?101 3 4 5 6");
+    defineParameter((Component*)dp, (void*)&(dp->layer_link.port_protocol),"port_protocol type=sl default=IEC103 option=1  list=IEC103 MODBUS DNP DLT645 balance_101 unbalanced_101 res3 res4 res5 res6");
 
     //defineSignalOut((Component*)dp, (void*)&(dp->layer_link.flag_connect),"flag_connect type=cu");
 
@@ -1731,7 +1731,7 @@ MOD_PROTOCAL_101S * newModProtocal_101S(MOD_PROTOCAL_101S *dp,Component *Parent,
 
     defineSignalOut((Component*)dp, (void*)&(flag_comm[idx]),"flag_comm type=b");
 
-    // /*IEC62351-5???*/
+    // /*IEC62351-5???????????*/
 
     TRACE_EXCEPTION_PRINT("enable_security_ex = %d", dp->p_data->enable_security_ex);
     if (1)       //dp->p_data->enable_security_ex == 1
@@ -1754,28 +1754,28 @@ MOD_PROTOCAL_101S * newModProtocal_101S(MOD_PROTOCAL_101S *dp,Component *Parent,
 
     return dp;
 }
-//?
+//?????
 int initModProtocal_101S(MOD_PROTOCAL_101S *dp,int idx)
 {
     dp->p_data = &g_MOD_DATAMANAGE_60870;
 
     pthread_mutex_init(&uart_lock, NULL);
 
-    dp->layer_link.fd_uart = E_UART_01+idx; /*ô??*/
+    dp->layer_link.fd_uart = E_UART_01+idx; /*????????*/
     TRACE_DEBUG("B101S_%c prot = %d, uart = %d dev_addr=%d max_resend=%d dly_wait_ack=%d\n",'A'+idx,dp->layer_link.port_protocol,dp->layer_link.fd_uart,dp->layer_link.addr_device,dp->layer_link.max_resend,dp->layer_link.dly_wait_ack);//esam_en=%d dp->layer_link.enable_esam,
 
-    dp->layer_app.str_asdu.pt_cot = 0;  /*?ASDU???*/
-    dp->layer_app.str_asdu.pt_com_addr = dp->layer_app.str_asdu.pt_cot + dp->layer_app.str_asdu.len_cot;    /*?ASDU???*/
-    dp->layer_app.str_asdu.pt_msg = dp->layer_app.str_asdu.pt_com_addr + dp->layer_app.str_asdu.len_com_addr;   /*?ASDU??? */
+    dp->layer_app.str_asdu.pt_cot = 0;  /*?????????ASDU???????*/
+    dp->layer_app.str_asdu.pt_com_addr = dp->layer_app.str_asdu.pt_cot + dp->layer_app.str_asdu.len_cot;    /*?????????ASDU???????*/
+    dp->layer_app.str_asdu.pt_msg = dp->layer_app.str_asdu.pt_com_addr + dp->layer_app.str_asdu.len_com_addr;   /*??????????ASDU??????? */
     initLayerApp_60870(&(dp->layer_app),dp->layer_link.CAA,&(dp->layer_app.str_asdu),getOneAsduFromLayerLink_101S,setOneAsduToLayerLink_101S,getFlagConnect_101S,idx);
     TRACE_DEBUG("B101S_%c uart = %d len_link_addr = %d len_cot = %d len_com_addr = %d len_msg_addr = %d\n",'A'+idx,dp->layer_link.fd_uart,dp->layer_link.len_addr,dp->layer_app.str_asdu.len_cot,dp->layer_app.str_asdu.len_com_addr,dp->layer_app.str_asdu.len_msg_addr);
 
-    /*?·?*/
+    /*?????¡¦??*/
     clearLayerLinkState_101S(&(dp->layer_link));
 
     TRACE_DEBUG("dp->layer_link.port_protocol = %d", dp->layer_link.port_protocol);
 
-    if(dp->layer_link.port_protocol == PROT_B101S)  //?101
+    if(dp->layer_link.port_protocol == PROT_B101S)  //???101
     {
         if(newThread(0,41,runLayerLink_101S,&(dp->layer_link)))
         {
@@ -1788,9 +1788,9 @@ int initModProtocal_101S(MOD_PROTOCAL_101S *dp,int idx)
             return -1;
         }
     }
-    else if(dp->layer_link.port_protocol == PROT_U101S)  //?101
+    else if(dp->layer_link.port_protocol == PROT_U101S)  //?????101
     {   
-        if(newThread(0,30,runProtocal_101S,dp)) /*?101*/
+        if(newThread(0,30,runProtocal_101S,dp)) /*?????????101??????*/
         {
             TRACE_DEBUG("runProtocal_101S_%c newThread failed\n",'A'+idx);
             return -1;
@@ -1809,4 +1809,4 @@ int initModProtocal_101S(MOD_PROTOCAL_101S *dp,int idx)
     return 0;
 }
 
-///
+///??????????
